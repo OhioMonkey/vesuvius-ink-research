@@ -82,3 +82,19 @@ The [rules](https://scrollprize.org/prizes) favour early releases that people us
 - Proof that someone else used it. Ask one First Letters hunter to try it.
 
 Awards run from $250 to $20,000. ScribblePU and Reader V4 together won [$1,000](https://scrollprize.org/winners). A small honest gain might fit the low end, but nothing is guaranteed. The 31 December deadline is too soon; aim for the end of January if the monthly prizes continue.
+
+### Prize notes, 23 December 2026
+From the [prize page](https://scrollprize.org/prizes), as pasted by Matthias:
+
+| Prize | Fit for us now |
+|---|---|
+| **Progress Prizes**, $250–$20,000, monthly | **Best fit**, if the result becomes something people can use |
+| First Letters, $50,000 per scroll | Maybe later. It needs 10 letters within 4 cm² on an eligible scroll |
+| 3D Ink Detection, $150,000 | No. Argus V3 needs a page that is already found and flattened. This prize wants ink found straight from a raw 3D cube |
+| PHerc. Paris. 4 title, $50,000 | No. A different problem |
+| 2027 Grand Prize, $1 million in total | No. It means unrolling and reading a full scroll |
+
+- **More scrolls:** for ink detection, they ask for before-and-after pictures on several different scrolls. Step 2 covers only 1447, so more scrolls would need a separate plan and Matthias's yes. 0841 stays closed until the final test.
+- **License question, still open:** winners must release their method under a permissive license, but the [1447 labels](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces) are CC BY-NC (non-commercial). Ask the organizers whether models trained on them can be released. Not verified.
+- **Best Submission of the Month:** $20,000, guaranteed every month.
+- **Dates:** the next deadline is 31 December 2026. The page as pasted doesn't list January's.
