@@ -153,3 +153,9 @@ cd ink-swarm
 INK_DATA=~/scrolls/step-01/data ../venv/bin/python prep_1447.py w058 w060
 INK_DATA=~/scrolls/step-01/data ../venv/bin/python ../time_check.py   # copy in scripts/step1_time_check.py
 ```
+
+Step 1 scoring, inside `~/scrolls/step-01/ink-swarm`:
+
+```bash
+INK_DATA=~/scrolls/step-01/data caffeinate -i ../venv/bin/python -u ~/claude-tasks/vesuvius-ink-research/scripts/step1_score.py ../argus-v3.pth ../results
+```

@@ -1,0 +1,5 @@
+2d887d2bffaadcefae1507bea269e04e1e79c47a6320cce6071d701b4089bbe3  argus-v3.pth
+a70ecd38fd639be0abd45c3cf923f2b5c1e168122f4e47cc27ce7c611db5e660  results/pherc1447-w058-native-rev.npy
+57ee4a880e04bbf09f9c78a0f88fbc053cf5c3a2cf3d784e137cb45438a886dc  results/pherc1447-w058-native.npy
+568cbfbfe74b1eb2ccc7395c7c47d326e75b539aae33f824789fd87a89a7a464  results/pherc1447-w060-native-rev.npy
+05498cba93923ed5710581c3be8b857873c9c2e3823ddcd137ca9c4598de6bda  results/pherc1447-w060-native.npy

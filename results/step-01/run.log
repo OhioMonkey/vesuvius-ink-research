@@ -1,0 +1,6 @@
+/Users/matthias/scrolls/step-01/ink-swarm/train.py:354: UserWarning: CUDA is not available or torch_xla is imported. Disabling autocast.
+  with torch.autocast("cuda", dtype=torch.bfloat16, enabled=a.amp == "bf16"):
+pherc1447-w058-native {"auc": 0.4804907211035175, "auc_all_pixels": 0.4796484708786011, "bacc": 0.45909294580354476, "dice": 0.22346849399038632, "background_marked": 0.7680064074459885, "finite": true, "seconds": 134.8}
+pherc1447-w058-native-rev {"auc": 0.8597536827938251, "auc_all_pixels": 0.8601890206336975, "bacc": 0.7789893951853935, "dice": 0.6661370247121482, "background_marked": 0.25462005719370556, "finite": true, "seconds": 130.2}
+pherc1447-w060-native {"auc": 0.5086042054502928, "auc_all_pixels": 0.5105513334274292, "bacc": 0.5020376639324309, "dice": 0.2341714023500609, "background_marked": 0.8128259937998407, "finite": true, "seconds": 220.0}
+pherc1447-w060-native-rev {"auc": 0.7914010321497148, "auc_all_pixels": 0.7908132672309875, "bacc": 0.6791904148425852, "dice": 0.557916844766663, "background_marked": 0.3976898380325542, "finite": true, "seconds": 226.0}

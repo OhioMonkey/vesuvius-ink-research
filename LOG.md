@@ -134,3 +134,10 @@ Newest entry last. Times are Pacific.
 - **Checked on the Mac:** Argus V3's SHA-256 matches, all its weights load, and `prep_1447.py` works with zarr 2.18.7. Data is in `~/scrolls/step-01`.
 - **Timing only, no scores yet:** 1,916 tiles, 8 copies each. The Mac takes 0.337 seconds per batch of 8, so about 11 minutes for everything.
 - **GPUs:** every Runpod GPU under $0.50 an hour was sold out. Waiting for Matthias to choose the Mac or a Pod.
+
+## 2026-12-24, 12:16 PM: step 1 matches
+
+- **Why:** step 2 only makes sense if we can get the same scores as Argus V3's author.
+- **Result:** w058 0.8598 (target 0.860), w060 0.7914 (target 0.791). Both are well within 0.002. Nothing was tuned.
+- **Where:** on the Mac, $0, no Pod. All four scorings took about 12 minutes.
+- **Details and pictures:** `results/step-01/`.
