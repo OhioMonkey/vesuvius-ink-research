@@ -1,0 +1,299 @@
+{
+ "rule": "1 letter = first in the list, 3 letters = first three, all = every letter",
+ "order": {
+  "w058": {
+   "1": [
+    10,
+    2,
+    9,
+    7,
+    4,
+    1,
+    8,
+    5,
+    3,
+    6
+   ],
+   "2": [
+    2,
+    1,
+    5,
+    7,
+    6,
+    10,
+    4,
+    3,
+    9,
+    8
+   ],
+   "3": [
+    1,
+    9,
+    3,
+    4,
+    10,
+    8,
+    7,
+    6,
+    2,
+    5
+   ],
+   "4": [
+    4,
+    7,
+    10,
+    8,
+    2,
+    9,
+    6,
+    1,
+    3,
+    5
+   ],
+   "5": [
+    8,
+    1,
+    4,
+    10,
+    7,
+    3,
+    9,
+    2,
+    5,
+    6
+   ]
+  },
+  "w060": {
+   "1": [
+    9,
+    5,
+    12,
+    4,
+    2,
+    1,
+    6,
+    10,
+    7,
+    11,
+    3,
+    8
+   ],
+   "2": [
+    6,
+    10,
+    1,
+    9,
+    5,
+    3,
+    7,
+    8,
+    4,
+    11,
+    12,
+    2
+   ],
+   "3": [
+    11,
+    9,
+    2,
+    12,
+    3,
+    8,
+    1,
+    6,
+    10,
+    4,
+    7,
+    5
+   ],
+   "4": [
+    12,
+    6,
+    9,
+    4,
+    10,
+    5,
+    8,
+    11,
+    3,
+    2,
+    1,
+    7
+   ],
+   "5": [
+    3,
+    9,
+    2,
+    4,
+    8,
+    5,
+    10,
+    1,
+    12,
+    11,
+    6,
+    7
+   ]
+  }
+ },
+ "letters": {
+  "w058": [
+   {
+    "number": 1,
+    "looks_like": "E",
+    "ink_px": 89173,
+    "checked_px": 272456,
+    "left_out_share": 0.0
+   },
+   {
+    "number": 2,
+    "looks_like": "A",
+    "ink_px": 96253,
+    "checked_px": 368855,
+    "left_out_share": 0.06
+   },
+   {
+    "number": 3,
+    "looks_like": "stroke, maybe I",
+    "ink_px": 44854,
+    "checked_px": 154451,
+    "left_out_share": 0.1
+   },
+   {
+    "number": 4,
+    "looks_like": "E",
+    "ink_px": 89002,
+    "checked_px": 238964,
+    "left_out_share": 0.153
+   },
+   {
+    "number": 5,
+    "looks_like": "L or A",
+    "ink_px": 100837,
+    "checked_px": 417652,
+    "left_out_share": 0.091
+   },
+   {
+    "number": 6,
+    "looks_like": "K",
+    "ink_px": 94348,
+    "checked_px": 436373,
+    "left_out_share": 0.021
+   },
+   {
+    "number": 7,
+    "looks_like": "A",
+    "ink_px": 99228,
+    "checked_px": 472413,
+    "left_out_share": 0.0
+   },
+   {
+    "number": 8,
+    "looks_like": "Z",
+    "ink_px": 99649,
+    "checked_px": 346492,
+    "left_out_share": 0.0
+   },
+   {
+    "number": 9,
+    "looks_like": "T or other",
+    "ink_px": 97285,
+    "checked_px": 514842,
+    "left_out_share": 0.002
+   },
+   {
+    "number": 10,
+    "looks_like": "D",
+    "ink_px": 125276,
+    "checked_px": 639726,
+    "left_out_share": 0.097
+   }
+  ],
+  "w060": [
+   {
+    "number": 1,
+    "looks_like": "T or G",
+    "ink_px": 41275,
+    "checked_px": 154213,
+    "left_out_share": 0.0
+   },
+   {
+    "number": 2,
+    "looks_like": "E or C",
+    "ink_px": 51552,
+    "checked_px": 211923,
+    "left_out_share": 0.0
+   },
+   {
+    "number": 3,
+    "looks_like": "N",
+    "ink_px": 60222,
+    "checked_px": 215962,
+    "left_out_share": 0.0
+   },
+   {
+    "number": 4,
+    "looks_like": "hook",
+    "ink_px": 68541,
+    "checked_px": 271118,
+    "left_out_share": 0.0
+   },
+   {
+    "number": 5,
+    "looks_like": "C",
+    "ink_px": 58786,
+    "checked_px": 244609,
+    "left_out_share": 0.0
+   },
+   {
+    "number": 6,
+    "looks_like": "O",
+    "ink_px": 75422,
+    "checked_px": 297868,
+    "left_out_share": 0.0
+   },
+   {
+    "number": 7,
+    "looks_like": "O",
+    "ink_px": 78018,
+    "checked_px": 267769,
+    "left_out_share": 0.0
+   },
+   {
+    "number": 8,
+    "looks_like": "O or U",
+    "ink_px": 51595,
+    "checked_px": 190381,
+    "left_out_share": 0.0
+   },
+   {
+    "number": 9,
+    "looks_like": "D",
+    "ink_px": 79903,
+    "checked_px": 296750,
+    "left_out_share": 0.145
+   },
+   {
+    "number": 10,
+    "looks_like": "D",
+    "ink_px": 109897,
+    "checked_px": 390877,
+    "left_out_share": 0.14
+   },
+   {
+    "number": 11,
+    "looks_like": "L or A",
+    "ink_px": 98370,
+    "checked_px": 370441,
+    "left_out_share": 0.026
+   },
+   {
+    "number": 12,
+    "looks_like": "E",
+    "ink_px": 67879,
+    "checked_px": 319174,
+    "left_out_share": 0.247
+   }
+  ]
+ }
+}

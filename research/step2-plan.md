@@ -101,3 +101,8 @@ We publish the result either way.
 
 ## Later changes
 None yet.
+
+**24 December 2026, added by the runs session, before any runs:**
+- **Money limit:** Matthias raised it from $5 to $10. We stop and ask if the estimate after two runs goes over $10.
+- **Letters:** outlined as 10 on w058 and 12 on w060, as planned ([pictures and seed lists](../configs/step-02/)). A Greek reader hasn't checked them yet.
+- **Details the plan didn't set:** Argus's own learning-rate curve (falls to zero by step 500), and a random 30% of the old-scroll pages, like Argus. AUC uses every checked pixel. The step 1 match uses Argus's 400,000-pixel sample.

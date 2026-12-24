@@ -141,3 +141,13 @@ Newest entry last. Times are Pacific.
 - **Result:** w058 0.8598 (target 0.860), w060 0.7914 (target 0.791). Both are well within 0.002. Nothing was tuned.
 - **Where:** on the Mac, $0, no Pod. All four scorings took about 12 minutes.
 - **Details and pictures:** `results/step-01/`.
+
+## 2026-12-24, afternoon: Mac froze, layer order confirmed, step 2 prepared
+
+- **What went wrong:** the fine-tuning speed test froze Matthias's Mac, so there is no speed result. No more training on the Mac. Nothing from it was left running. Before the freeze it showed that the Mac and CPU gradients agree to 0.03%.
+- **Layer order:** `prep_1447.py` only says the right order is the one that scores well, so we compared our maps with Argus's published pictures. Its "Argus V3" picture of w058 matches our reversed-layer map (0.86, against 0.31 for the other). Its "depth reversed" picture matches our stored-order map (0.93 against 0.60). w060, from the Argus V2 page, agrees (0.70 against 0.39, and 0.75 against 0.46). So 0.8598 and 0.7914 use the published order.
+- **Letters:** 10 and 12, split and numbered in `configs/step-02/`. The strip near the other page is 4.8% and 5.8%, as measured before.
+- **Repeatable seeds:** Argus's training code mixes in the clock. `scripts/step2_run.py` removes that.
+- **Real download:** about 9.8 GB: 7.2 GB of old-scroll scans, 1.1 GB of their labels, 1.1 GB of 1447, and 0.3 GB for the model.
+- **Tested on the Mac without any model:** hidden letters stay hidden, the left-out strip is unused, the same seed gives the same patches, tiles equal Argus's, and the analysis finds planted gains. **Not tested:** training itself, and speed on the Pod.
+- **GPUs:** the A5000 came back at 12:27 PM, then sold out again.

@@ -1,0 +1,1 @@
+{'first_loss_cpu': 1.6479010581970215, 'first_gradnorm_cpu': 2.442009210586548, 'first_loss_mps': 1.6479010581970215, 'first_gradnorm_mps': 2.4419872760772705, 'gradient_relative_difference': 0.00029724498745054007}

@@ -23,3 +23,24 @@ Matthias's project website reads this file. Each session edits only its own sect
 - Step 1: $0 of $2.
 - Step 2: $0 of $5.
 - Run 01 isn't counted here. Its cost is in [COSTS.md](COSTS.md).
+
+## Runs (CodeBot)
+
+**Updated:** 2026-12-24 12:36 Pacific
+
+### Now
+- No Pod is rented and nothing is training.
+- Step 1 used the layer order Argus V3 published. We checked it against Argus's own pictures.
+- Step 2 is ready to start: letter outlines, 5 seed lists, and the training and scoring code are on GitHub.
+
+### Next
+- Rent one Pod, score the original Argus V3, time two runs, then do the other 28.
+
+### Blocked
+- Matthias's yes to the Pod price.
+- The RTX A5000 is sold out again. The cheapest card in stock is the RTX PRO 4000, at $0.57 an hour.
+
+### Spent
+- Run 01: $1.41.
+- Step 1: $0.
+- Step 2: $0 of $10.
