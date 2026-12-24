@@ -1,12 +1,24 @@
 # Start here
 
-**Status, 23 December 2026: plan ready, waiting for Matthias's yes.** Nothing has been trained or spent on this angle.
+**Status, 23 December 2026**
+- **Step 1 is approved, up to $2.** It waits until Run 01 is finished and its Pod is terminated. Then Matthias sees the price and says yes before anything is rented.
+- **Step 2 is waiting for a yes.** Nothing has been trained or spent on this project yet.
 
-> **Question: can blending help a strong ink model learn a few letters from a new scroll without making it worse?**
+> **Question: how many labeled letters does an ink model need before training on a new scroll helps, and is blending safer when there are only a few?**
 
-**My updated advice: a careful yes, but only to the cheap first test (about $3).** The new search made the idea weaker. Someone has already blended weights this way, and on the new scroll the blend scored *lower* than normal fine-tuning.
+**Matthias's prediction, written before any runs:** blending wins with 1 to 3 letters. Normal training wins with more.
 
-## Your 5 checks
+## Has anyone measured this by number of letters? Partly.
+
+| Who | Letters tested | Result | How ours differs |
+|---|---|---|---|
+| [stichos](https://github.com/lucaswiman/stichos/blob/main/EXPERIMENTS.md), the closest | 1, 3, 10 and about 50–100 | 1 letter was unreliable. 3 helped in all 7 areas. 10 gave most of the gain | Its letters came from another model's map, not a person. Weak starting model, Scroll 1 only, no blending in that test |
+| [Lilian Devarieux](https://github.com/liliandevarieux/vesuvius-841/blob/main/PREREGISTRATIONS.md) (PR-41) | 0, 6–7 and 13 | Tiny gain in finding ink; letter shapes got worse | Older starting model, one 5-letter test page, no blending |
+| [khj1222](https://github.com/khj1222/vesuvius-challenge/blob/main/docs/15_loso_cross_scroll.md) | Counted area, not letters | Half the labels kept 89% of the gain | Older starting model, no blending |
+
+**What still looks new:** a strong model, letters checked by a person, and original, normal and blend compared at each letter count. I found nobody who did that, but I can't prove nobody has.
+
+## Earlier checks
 
 ### 1. Did Argus V3 or Reader V3 train on 1447 or 0841? No.
 - **Reader V3:** neither scroll is in its [training settings](https://github.com/DomRusso2/reader-v3/blob/main/train_config.json) or its [list of 70 labelled segments](https://huggingface.co/datasets/domenicor046/reader-v2-labels). I checked both.
@@ -25,18 +37,7 @@ I measured the [published surfaces](https://huggingface.co/datasets/YoussefMoNad
 They are neighbouring layers, not far-apart pages. The model reads 17 layers at a time, so a few inputs could overlap. **Fix:** leave out training pixels within 23 voxels of the other page's checked area. That removes about 5%. [Numbers](measurements/1447-distance.txt)
 
 ### 3. What counts as a real gain?
-We compare three things on the same pixels:
-- **A. Original:** unchanged Argus V3
-- **B. Normal:** fine-tuned Argus V3
-- **C. Blend:** part A, part B
-
-Use **5 seeds**, not 3. Then **bar = 0.95 × the spread (standard deviation) of the gain between seeds**. This is a standard one-sided 95% test for 5 runs.
-
-- C must beat A by more than its bar, *and* beat B by more than its bar.
-- The gain must also survive redrawing the test letters at random: at least 95% of redraws stay above zero. Seeds alone don't show whether we got lucky with the letters.
-- False ink on blank papyrus must not rise by more than its own seed bar.
-
-For scale: a similar fine-tune had a seed spread of about 0.005 to 0.007 AUC ([PR-48](https://github.com/liliandevarieux/vesuvius-841/blob/main/PREREGISTRATIONS.md)). That would put the bar near 0.005 to 0.006. We'll use our own number.
+The bar comes from the spread between 5 seeds, not a fixed number. Each seed also picks different letters. Full rules: [step2-plan.md](step2-plan.md).
 
 ### 4. Is 0841 enough for the final test? Only for a big gain.
 - It has **18 checked letters**: 7, 6 and 5. We'd train on 5 and test on **13**, because two pages nearly touch and must stay together.
@@ -58,24 +59,18 @@ For scale: a similar fine-tune had a seed spread of about 0.005 to 0.007 AUC ([P
 
 **What still looks new:** a flat-page reader, only a few letters from the target scroll, several seeds, and all three versions compared. I found nobody who did all four, but I can't prove nobody has.
 
-## The plan, if you say yes
+## The plan
 
-| Step | What | GPU hours | Cost |
-|---|---|---:|---:|
-| 1 | Reproduce Argus V3 on **1447 only**: 0.860 and 0.791 | 4–6 | $1–2 |
-| 2 | Tune on one 1447 page and test on the other, both ways, 5 seeds: 10 runs. Blend at 25, 50 and 75% | 8–10 | $2–3 |
-| 3 | Only if step 2 passes: repeat with 3 letters, plus one check with letters in the wrong place | 10–12 | $3–4 |
-| 4 | Lock everything. Test once on 0841 with 5 seeds | 6–8 | about $2 |
+| Step | What | Runs | GPU hours | Cost | Approved? |
+|---|---|---:|---:|---:|---|
+| 1 | Reproduce Argus V3's two 1447 scores: 0.860 and 0.791 | 0 | 2–5 | Up to $2 | **Yes, after Run 01** |
+| 2, full | 1, 3, 6 and all letters | 40 | 12–20 | $3.40–5.70 | No |
+| 2, smaller | 1, 3 and all letters | 30 | 10–16 | $2.80–4.50 | No |
+| 3 | One final test on 0841, planned after step 2 | – | – | – | No |
 
-**Total:** 28–36 hours, $8–11. Costs are my estimates at $0.284 an hour. Keep $15 aside.
+Hours and costs are my estimates at $0.284 an hour. **I suggest the smaller step 2**, because the full one could pass $5. It keeps all 5 seeds. If the winner changes between 3 letters and all, we can add 6 letters for about $1.
 
-**How we pick the blend:** choose the best amount in one direction (w058 → w060) and score it in the other, then swap. That way we don't grade the blend on the page that picked it.
-
-**Stop after step 2 if:**
-- **Neither B nor C beats A:** letters don't help. Switch to "fewer false letters".
-- **B beats C:** blending isn't needed for the new scroll. Tell the community, and don't open 0841 for this idea.
-
-**My guess:** about 1 in 4 that the blend wins everything. Before this search I said 1 in 3.
+**0841 stays closed** until the final test.
 
 ## Basics to remember
 1. **AUC** measures how well ink is told from blank: 0.5 is guessing, 1.0 is perfect.

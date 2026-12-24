@@ -24,7 +24,7 @@ Source: the [public data bucket](https://vesuvius-challenge-open-data.s3.us-east
 
 Total: 28 segments, about 126 cm². Almost 90% is from two scrolls.
 
-**Another set:** [PHerc. 1447, by Youssef Nader](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces), at 8.64 µm. Labels exist for w058 (2.9 cm² checked, 9 big ink shapes) and w060 (2.4 cm², 9 big ink shapes). Areas and shapes are measured. Licence: CC BY-NC 4.0.
+**Another set:** [PHerc. 1447, by Youssef Nader](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces), at 8.64 µm. Labels exist for w058 (2.9 cm² checked, 9 big ink shapes) and w060 (2.4 cm², 9 big ink shapes). Areas and shapes are measured. Some shapes hold several touching letters: by eye I count about 10 letters on w058 and 12 on w060 ([picture](measurements/1447-letters.png)). Licence: CC BY-NC 4.0.
 
 [HercuLabels](https://github.com/Dreamskid/herculabels) collects many community labels and records where each came from. Check each set's source and licence before using it.
 

@@ -13,6 +13,8 @@
 | [Lilian Devarieux, PR-39 to PR-41](https://github.com/liliandevarieux/vesuvius-841/blob/main/PREREGISTRATIONS.md) | On 0841, training on 6–7 of its letters scored only 0.0075 AUC higher than training on other scrolls. Letters stayed blobs | Older starting model; tiny test |
 | [Nieuwlaar](https://huggingface.co/Nieuwlaar/ink9um-dense-native) | A few labels from one scroll made a good model worse | Didn't keep the old training mix |
 
+**Also found later:** [stichos](https://github.com/lucaswiman/stichos/blob/main/EXPERIMENTS.md) tested 1, 3, 10 and about 50–100 letters on Scroll 1 with a weak model. Three helped in all 7 areas; one was unreliable. We now test this with a strong model and blending: [step2-plan.md](step2-plan.md).
+
 **The pattern:** weak models gain from a few labels. Strong models can lose. So the better question is:
 
 > **"How can we teach a strong ink model a few letters from a new scroll without making it worse?"**
@@ -23,7 +25,7 @@ Costs are **my estimates**, using $0.284 an hour for our A5000 and up to one hou
 
 | Rank | Angle | GPU hours | Cost | Difficulty | Chance of a useful result |
 |---:|---|---:|---:|---|---|
-| 1 | Safe few-letter tuning | 28–36 | $8–11 | Medium | About 1 in 4 for a gain |
+| 1 | Safe few-letter tuning, now joined with angle 3 | See [plan](step2-plan.md) | See plan | Medium | About 1 in 4 for a gain |
 | 2 | Fewer false letters | 25–40 | $7–12 | Medium | About 1 in 3 |
 | 3 | Letters-needed curve for a strong model | 40–60 | $12–17 | Medium | Good for an answer, low for a prize |
 | 4 | Which letters to label first | 40–60 | $12–17 | Medium | About 1 in 5 |
