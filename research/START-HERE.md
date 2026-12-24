@@ -1,8 +1,10 @@
 # Start here
 
-> **Question: how many labeled letters does an ink model need before training on a new scroll helps, and is blending safer when there are only a few?**
+> **Question since 24 December 2026: when does blending a fine-tuned ink detection model with its original make it worse instead of better?**
 
-**Matthias's prediction, written before any runs:** blending wins with 1 to 3 letters. Normal training wins with more.
+**Matthias's prediction** (24 December, after seeing step 2's main results, before any new runs): too much training makes blending hurt the most, because the model drifts too far from the original.
+
+**The old question, kept on record:** how many labeled letters does an ink model need before training on a new scroll helps, and is blending safer when there are only a few? Its prediction was half right. See the [locked plan](step2-plan.md), [results](../results/step-02/README.md) and [check](step2-check.md).
 
 ## Status, 24 December 2026
 
@@ -11,8 +13,8 @@
 | Run 01 | CodeBot's tutorial run. It made **Tephra v0** | Finished, $1.41, Pod terminated |
 | 1 | Reproduce Argus V3's two 1447 scores | **Done and checked.** 0.860 and 0.791, on the Mac, $0. [Results](../results/step-01/README.md) |
 | 2 | 30 runs on 1447 only | **Done and checked.** Prediction half right, $1.27. [Results](../results/step-02/README.md) · [my check](step2-check.md) |
-| Next | Confirm the 1-letter result on a new scroll | **Waiting for Matthias's yes.** Two options below |
-| 3 | One final test on 0841 | Not approved. 0841 stays closed |
+| 3 | Training length and harmful blends, on PHerc. 0846A | **Proposed, not locked.** 44 runs, about 7.4 hours and $4.25. Waiting for Matthias's yes. [Plan](step3-plan.md) |
+| Later | One final test on 0841 | Not approved. 0841 stays closed |
 
 No Pods are running, and 0841 is still closed.
 
@@ -26,14 +28,17 @@ No Pods are running, and 0841 is still closed.
 
 **Step 1 check:** the research session recalculated both scores from CodeBot's saved maps with its own copy of the labels: 0.8602 and 0.7908 using every checked pixel. For step 2, use every checked pixel instead of a 400,000-pixel sample, and score all versions on the same type of machine.
 
+## First look at harmful blends (exploratory)
+Made from step 2's saved predictions, after the question changed, so it can't confirm anything. [Every run](blend-harm-exploratory.md).
+- No blend was worse than both the original and normal tuning.
+- Worse than the original: only with 1 letter, and never clearly.
+- Worse than normal tuning: mostly with more letters, when normal tuning worked well.
+
 ## What to do next, in order
-Nothing here starts without Matthias's yes.
-1. **Forgetting check** on the Mac: score the 10 one-letter runs on old scrolls. $0, no training.
-2. **Confirm the 1-letter result.** Details in [step2-check.md](step2-check.md):
-   - **Option A (my pick): PHerc. 0846A.** 20 one-letter runs plus 5 zero-letter controls, about $1.20, limit $3.
-   - **Option B: PHerc. 0306B and 0343.** 37 runs, about $1.60, limit $4.
-3. **Lock a new plan** before any run. Show the Pod price again and get his yes.
-4. **Prize:** a 31 December entry is a long shot. It needs option A to pass, a small tool, pictures and a public repo.
+1. **Wait for Matthias's yes** to the [step 3 plan](step3-plan.md).
+2. Finish its "Before locking" list: final letters, pages, layer order, seeds and code. Then lock it.
+3. Show the GPU, price, time and total again, and get his yes to rent. Limit $5.
+4. The older idea of confirming the 1-letter result on 0846A is **paused**.
 
 Matthias also decides whether to post the [Discord draft](discord-draft.md). Never post it for him.
 
@@ -77,7 +82,9 @@ python seg_eval.py --tta 8 --patch 256 --offs 0 \
 - **Tephra v0 is the Run 01 model.** It's a practice model trained on one segment of PHerc. Paris. 4 with the settings from the Vesuvius Challenge [tutorial](https://scrollprize.org/tutorial5), using their [code](https://github.com/ScrollPrize/villa) and [data](https://scrollprize.org/data). **Steps 1 and 2 don't use it.** They use Argus V3. Its folder is still called `run-01`.
 
 ## Files
-- **Plan:** [step2-plan.md](step2-plan.md)
+- **Step 3 plan (proposed):** [step3-plan.md](step3-plan.md)
+- **Step 2 plan (locked):** [step2-plan.md](step2-plan.md)
+- **Harmful blends, exploratory:** [blend-harm-exploratory.md](blend-harm-exploratory.md)
 - **Step 2 check, next options and prize view:** [step2-check.md](step2-check.md)
 - **Checks behind it:** [earlier-checks.md](earlier-checks.md)
 - **Research:** [history](history.md) · [training guide](training-guide.md) · [data](data.md) · [mistakes](mistakes.md) · [angles](angles.md) · [how we win](how-we-win.md)
