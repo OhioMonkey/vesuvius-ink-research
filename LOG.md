@@ -94,3 +94,5 @@ Newest entry last. Times are Pacific.
 - **Training:** no errors. Average loss went from 0.61 in the first 500 iterations to about 0.48 by iteration 4,500.
 - **What went wrong:** the trainer saved no preview images. Cause, from its code (`training/train.py`): when a segment has no validation mask, it moves on before writing any previews. The tutorial says this segment should still get training previews.
 - **Plan:** after training, make our own previews by predicting the small area with the saved checkpoints.
+
+**11:12 PM:** Matthias approved making previews from the checkpoints after training. `scripts/05_predict.sh` is queued on the Pod and waits for training to end. It predicts one crop with the 5k, 10k, 15k and 20k checkpoints so we can compare them, then the whole small area with the final one. Not tested yet.
