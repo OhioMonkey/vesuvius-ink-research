@@ -11,6 +11,8 @@ apt-get update -qq
 bash villa/volume-cartographer/scripts/install_build_deps.sh minimal-build
 # The host shows 96 cores but the Pod gets about 8 and 50 GB RAM. Unlimited build jobs ran out of memory.
 export CMAKE_BUILD_PARALLEL_LEVEL=6 UV_CONCURRENT_BUILDS=1 MAKEFLAGS=-j6
+# Compile CUDA code for the RTX A5000 (Ampere, 8.6). The old default target fails: "__match_any_sync" is undefined.
+export CUDAARCHS=86
 cd villa/vesuvius
 uv sync --extra models
 uv run --extra models python -c "import torch; print(torch.__version__, '| cuda:', torch.cuda.is_available()); assert torch.cuda.is_available(); print(torch.cuda.get_device_name(0))"

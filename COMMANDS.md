@@ -75,3 +75,11 @@ tmux new-session -d -s setup    "bash /root/scripts/01_setup_pod.sh > /root/logs
 tmux new-session -d -s download "bash /root/scripts/02_download_segment.sh > /root/logs/02_download.log 2>&1"
 tmux new-session -d -s speed    "bash /root/scripts/03_speed_test.sh > /root/logs/03_speed.log 2>&1"      # starts when both finish
 ```
+
+Third install failure, retry (on the Pod):
+
+```bash
+rm -rf /root/villa/vc_reader/build/cp314-cp314-linux_x86_64
+export CUDAARCHS=86    # set inside 01_setup_pod.sh
+tmux new-session -d -s setup "bash /root/scripts/01_setup_pod.sh > /root/logs/01_setup.log 2>&1"
+```

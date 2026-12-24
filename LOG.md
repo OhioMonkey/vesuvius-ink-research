@@ -47,3 +47,11 @@ Newest entry last. Times are Pacific.
 - Added a second download pass, because training on missing chunks could go wrong without an error.
 
 **Lesson:** on a rented Pod, check the real CPU and memory limits, not what `nproc` says.
+
+## 2026-12-23, 9:45 PM: third install failure, CUDA target
+
+- **Happened:** with the 6-job cap there were no new out-of-memory kills, but the build failed later, in `vc-reader`: `identifier "__match_any_sync" is undefined`.
+- **Why:** the compiler targets an old GPU type by default, and that type lacks this function.
+- **Fix being tried:** `export CUDAARCHS=86`, the type our RTX A5000 uses, plus deleting the failed `vc_reader` build folder. The build settings now show 86. Not yet confirmed.
+- **Fallback:** the villa README's CPU-only switch, `VC_READER_ENABLE_CUDA=OFF`.
+- The download kept running: 20.4 GB so far.
