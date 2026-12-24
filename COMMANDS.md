@@ -167,3 +167,9 @@ create-pod name=vesuvius-step-02 image=runpod/pytorch:1.0.2-cu1281-torch280-ubun
            gpu="NVIDIA RTX PRO 4000 Blackwell" x1 minCudaVersion=12.8 disk=50 ports=22/tcp startSsh=true stopAt=2026-12-25T13:00:00Z
 bash /root/scripts/step2_setup.sh      # on the Pod, in tmux
 ```
+
+```
+python step2_tiny_test.py $ARGS; python step2_check_old.py; python step2_run.py $ARGS     # on the Pod, in ink-swarm, in tmux
+ARGS="--weights /root/argus-v3.pth --letters /root/letters --out /root/runs --price 0.577 --pod_start 1798144675 --limit 10"
+scripts/step2_copy.sh                                                                    # on the Mac
+```

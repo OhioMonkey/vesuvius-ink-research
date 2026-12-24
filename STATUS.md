@@ -26,16 +26,16 @@ Matthias's project website reads this file. Each session edits only its own sect
 
 ## Runs (CodeBot)
 
-**Updated:** 2026-12-24 12:40 Pacific
+**Updated:** 2026-12-24 13:03 Pacific
 
 ### Now
-- One Pod is rented for step 2: an RTX PRO 4000 at about $0.577 an hour, since 12:37 PM on December 24.
-- It is setting up. No training has started.
-- Step 1 used the layer order Argus V3 published. We checked it against Argus's own pictures.
-- Step 2 is ready to start: letter outlines, 5 seed lists, and the training and scoring code are on GitHub.
+- Step 2 is running on one Pod: an RTX PRO 4000 at about $0.577 an hour, since 12:37 PM on December 24.
+- The tiny test passed: it trains only on the chosen letters, hides the others, and a 0% blend scores exactly like the original.
+- The baseline passed: the original Argus V3 scores 0.860 on w058 and 0.791 on w060, as published.
 
 ### Next
-- A tiny test of the training code, then the original Argus V3's score, two timed runs, and the other 28.
+- Time the first two runs and update the estimate.
+- Then the other 28 runs.
 
 ### Blocked
 - Nothing.
@@ -43,4 +43,4 @@ Matthias's project website reads this file. Each session edits only its own sect
 ### Spent
 - Run 01: $1.41.
 - Step 1: $0.
-- Step 2: started, limit $10.
+- Step 2: running, limit $10.

@@ -159,3 +159,10 @@ Newest entry last. Times are Pacific.
 - **Frozen before any run:** letter outlines and seed lists, commit `3ebea58`. The Pod's copies have the same SHA-256.
 - **Small setup problem:** Ubuntu's Python refused `pip install`; allowed it with `PIP_BREAK_SYSTEM_PACKAGES=1`.
 - **If a bug turns up partway:** stop, fix it, and restart all 30 runs. Bad scores are reported, never a reason to change settings.
+
+## 2026-12-24, 1:10 PM: tiny test and baseline pass, 30 runs started
+
+- **Data:** all 16,118 old-scroll blocks arrived, and none of the 9,853 blocks with checked papyrus is blank.
+- **Tiny test, 16 of 16 checks:** it trains only on chosen letters. Flipping every hidden letter's labels doesn't change the trained model at all, but flipping a chosen letter's labels does. A 0% blend gives exactly the original's weights, pixels and score. The same seed repeats exactly.
+- **Baseline on the Pod:** 0.8598 on w058 and 0.7914 on w060, the same as on the Mac to four decimals. Step 2's own score uses every checked pixel: 0.8602 and 0.7908.
+- **Started:** all 30 runs, with `scripts/step2_run.py` (SHA-256 starts `cfd444a5`).
