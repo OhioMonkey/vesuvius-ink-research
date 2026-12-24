@@ -89,3 +89,10 @@ On the Mac, replacing the earlier wait loop:
 ```bash
 scripts/setup_watch.sh 22:15
 ```
+
+Checking the segment's real size (on the Mac):
+
+```bash
+python3 scripts/list_remote.py remote.tsv      # 147785 files, 92.02 GB
+scripts/download_watch.sh 22:15
+```

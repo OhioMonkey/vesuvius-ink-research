@@ -57,3 +57,13 @@ Newest entry last. Times are Pacific.
 - The download kept running: 20.4 GB so far.
 
 **9:48 PM, limits from Matthias:** if the A5000 fix fails, switch straight to the CPU-only build. If the install isn't working by 10:15 PM, copy the logs to the Mac and terminate the Pod. Once it works, save the built packages and setup script on the Mac so the next Pod can skip compiling. `scripts/setup_watch.sh` handles the switch, the time limit and starting the speed test. The download was at 21.2 GB, moving at about 22 MB/s.
+
+## 2026-12-23, 9:58 PM: the segment is 92 GB, not 25 GB
+
+- **Checked:** Hugging Face's own file list against the Pod's files, by name and size.
+- **Found:** the whole folder is 147,785 files, 92.02 GB. The tutorial says about 25 GB. At 9:56 PM we had 50,009 files, 34.60 GB, with no wrong sizes and no extra or partial files.
+- **Problem:** the 57.4 GB left won't fit. The disk was 50% full with 51 GB free.
+- **What we need:** the config uses `volume_scale: 0`, so only the full-size image (67.4 GB) and the labels matter. The smaller copies, levels 1 to 5, are about 24 GB we can skip.
+- **For training alone:** the labelled area plus a wide margin is about 9.9 GB, of which 5.6 GB was still missing.
+- **Limits:** `scripts/download_watch.sh` stops the download if the disk passes 85%, and applies the 10:15 PM limit to it.
+- **Waiting on Matthias:** which part to download.
