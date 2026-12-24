@@ -1,6 +1,6 @@
 # Tephra v1 plan
 
-**Written 24 December 2026 by the runs session. Not approved yet: nothing is rented and nothing has been trained.**
+**Written 24 December 2026 by the runs session. Stage 1 approved by Matthias the same day, with a $3 limit and his rules built in below. This version was locked before any stage 1 training.** Stages 2 and 3 each need their own yes.
 
 **Goal:** the strongest ink model we can make for up to **$15**, in three stages. We stop as soon as a stage doesn't beat the model we started from.
 
@@ -49,7 +49,7 @@ The gains are **my guesses** on 1447, based on the evidence listed.
 Reading three depths helps Argus V3 too. We always score both models the same way, so it can't make Tephra look better than it is.
 
 ## 3. Data
-**Never in training:** 1447, 0841 and 0846A. I also leave out **0846B**, because its name suggests it's part of the same roll as 0846A (not verified).
+**Never in training:** 1447, 0841, 0846A and **0846B**. 0846B is Tephra v1's final test (section 5).
 
 | Data | Scrolls | Labeled segments | Full size | What we'd download |
 |---|---|---|---|---|
@@ -82,23 +82,73 @@ Same settings as step 2 and Argus V3 unless stated: batch 8, learning rate 0.000
 - Each stage needs its own yes from Matthias, with the price shown again.
 - We time the first run, and stop if the estimate passes that stage's limit.
 
-### Pass rule, the same for every stage
-1. Before scoring, we name **one** candidate: the average of that stage's new runs. In stage 2 we choose between 256 and 384 px using held-out pieces of training scrolls, never 1447.
-2. We score it once on 1447 against Argus V3, with step 1's scoring.
-3. **It passes if** its average AUC gain over both pages stays above zero in at least 95% of 1,000 letter redraws, and its false ink is no higher.
-4. From stage 2 on, it must also score higher than the last stage's model.
-5. **If it fails, we stop**, keep the last model that passed, and publish the bad result too. If stage 1 fails, there is no Tephra v1 yet.
+### Stage 1 exactly
+- **Six runs from Argus V3:** seeds 1, 2 and 3, each with the new scrolls and again without them (control). Both use the same seeds.
+- **New mix:** 8 scrolls with equal chances, so a quarter of the patches come from 1667 and Paris 4. **Control:** the 6 old scrolls with equal chances.
+- **New pages:** 1667 w013, w018, w023, w028, w029, w031 and Paris 4 w00, w02, w03, w09. They are converted to look like 9 µm scans with Argus's own converter. w029's held-out area never trains.
+- **Old pages:** a 20% share of Argus's 70 pages, picked with seed 1.
+- **Settings:** 8,000 steps, batch 8, 256 px, 17 layers, learning rate 0.00025 with a 100-step warm-up, falling to 0. The last step is used, never a "best" step.
+- **Code:** `scripts/tephra1_setup.sh`, `scripts/tephra1_run.py`, `scripts/tephra1_analyse.py`. Label files are fixed by `configs/tephra-1/SHA256SUMS`.
+- **No trained model is scored on 1447 until all six runs are finished.**
 
-In step 2, a gain of 0.004 was too small for this test to confirm, and 0.009 was enough. So a real but tiny gain could still fail.
+### Pass rule
+**1447 is the practice test.** We use it to decide at every stage, so it can't also be the final proof.
 
-## 5. Final comparison
+We test both versions:
+- **Normal:** each of the 3 new-mix runs alone. Every seed is reported.
+- **Averaged:** the average of those 3 runs' weights. **This is the one candidate**, named in advance, so we can't pick the luckier version afterwards.
+
+**Stage 1 passes only if all four are true:**
+1. **Big enough:** the averaged model beats Argus V3 by at least the bar. The bar is the larger of **0.005** average AUC and **3 times the spread between seeds** in stage 1.
+2. **Not just a few letters:** the gain is above zero in at least 95% of 1,000 letter redraws.
+3. **Not only from averaging:** the normal runs also beat Argus V3 on average.
+4. **No extra false ink:** the averaged model's false ink, averaged over both pages, isn't higher than Argus V3's.
+
+**Where 0.005 comes from:** in step 2, five seeds of the same training spread by about 0.0017 AUC. Three times that is 0.005. The spread in stage 1 is measured within each mix over all six runs, and it can only raise the bar.
+
+**Did the new scrolls help?** The averaged new mix must beat the averaged control by the same bar and in 95% of redraws. This is reported separately. If stage 1 passes but the control does just as well, extra training did the work, not the new scrolls.
+
+**If it fails, we stop**, explain why and publish the bad result. There is then no Tephra v1 yet. Later stages use the same rule and must also beat the last stage's model.
+
+## 5. Tests
 | Test | Used when | Models |
 |---|---|---|
-| **1447**, w058 and w060 | After each stage | Argus V3, Tephra v1, and Reader V5 as a rival |
-| **0846A** prize sheet | Once, at the end | Argus V3, Tephra v1. Reader V5 trained on this scroll, so it can't be compared fairly |
-| **0841** | Closed. Once at most, only with a separate yes | Argus V3, Tephra v1 |
+| **1447**, w058 and w060: practice test | After each stage | Argus V3, Tephra v1, and Reader V5 as a rival |
+| **0846B**: final test | **Once, at the very end** | Argus V3 and the finished Tephra v1 |
 
-1447 gets looked at up to three times, and we already used it in step 2. That makes it a bit less independent, which is why 0846A waits until the end. Its page still has to be prepared.
+0841 and 0846A aren't used for Tephra v1. The research session (BoT) needs them.
+
+### The final test: PHerc. 0846B
+- **Main score:** VSkinox's page, with 167 ink strokes and 190 "surely blank" strokes, all drawn by hand (CC BY-NC 4.0). It has the most checked blank papyrus of the 0846B sets.
+- **Shown separately:** the Chens' two hand-labeled sheets (MIT). Jeff Chen later wrote that he didn't think he had labels for these sheets, so they don't decide the result.
+- **Argus V3 didn't train on it:** its training list has 0139, 0814, 0500P2, 0009B, 0343P and 0172, plus 1667 and Paris 4 in one run. **Tephra v1 won't either.**
+- **Final claim:** Tephra v1 is better only if it beats Argus V3 by at least the stage 1 bar and in 95% of stroke redraws.
+
+**Why it's still fair if 0846A and 0846B are the same roll.** The names suggest they are. I found no source that confirms or rules it out, so I assume they are.
+- **Nothing leaks through training.** A shared roll is a problem when a model trains on one part and is tested on the other. Neither Argus V3 nor Tephra v1 trains on either part. BoT does train on 0846A, but its models stay separate and never go into Tephra.
+- **Both models face the same page**, so an easy or hard roll affects both.
+- **The remaining risk is us.** BoT's 0846A results could hint at what works on this roll. So the recipe is locked first (next section).
+- **What we can't claim:** 0846A and 0846B together don't count as two independent scrolls.
+
+**One weakness:** VSkinox could see other models' ink maps while drawing, and those models aren't named. If Reader V3 was one of them, the labels could lean toward its family. Argus V3 and Tephra v1 both come from it, so this affects both.
+
+### Recipe lock against BoT's 0846A results
+- **The recipe in this plan is locked now**, before BoT has run anything on 0846A: the starting model, all three stages, their settings and the pass rule.
+- **Choices still open** are stage 2's exact label files and tile size. They are decided only with quality checks, licenses and held-out pieces of training scrolls.
+- **This session won't open BoT's 0846A results** until Tephra v1's final weights are chosen and their fingerprint is on GitHub.
+- If a result is seen by accident, or the recipe must change after that, the log says so and the final test is no longer called blind.
+
+### Is there a cleaner scroll?
+Not that I found. I checked every scroll in the [HercuLabels](https://github.com/Dreamskid/herculabels) catalogue that Argus V3 didn't train on:
+
+| Scroll | Problem |
+|---|---|
+| 0306B | A different roll by number, with lots of checked blank. But Jeff Chen, who made the labels, warns against using them for 3D work: early tests with unfixed jumps between sheets |
+| 0343 | Hand-drawn strokes, MIT. But Argus trained on 0343**P**, which may be the same roll |
+| 0358 | A different roll by number. But the ink was proposed by Studio and Reader V3 and only accepted by eye, and little blank is checked. **Best backup** |
+| 0211 | One small page of a model's own output, with no checked blank |
+
+If better labels appear before the end, we can switch, but only before anyone has scored 0846B.
 
 ### Tephra v0 can't be scored fairly on 1447
 I checked the settings and didn't run it.
@@ -112,7 +162,7 @@ I checked the settings and didn't run it.
 
 - **Why it isn't fair:** strokes would look 3.6 times smaller than anything Tephra learned, and 40 of its 64 layers would be missing. Enlarging the scan would only invent detail. A low score would show the wrong input, not how good Tephra is.
 - **No sharper scan exists:** the public 1447 scans are 8.64 and 8.14 µm.
-- **A fairer test:** the held-out area of **1667 page w029**, which has a 2.4 µm scan. Tephra v0 never saw 1667 and would read the sharp scan, while Argus V3 would read the same spot at 9.6 µm. Argus trained on other parts of 1667, which helps it. Tephra v1 would have that same advantage.
+- **A fairer test, being run now:** the held-out area of **1667 page w029**, which has a 2.4 µm scan. Tephra v0 never saw 1667 and would read the sharp scan, while Argus V3 would read the same spot at 9.6 µm. Argus trained on other parts of 1667, which helps it. Tephra v1 would have that same advantage.
 
 ## 6. Rules
 - No test page in training, and no setting chosen on a test page.
@@ -120,9 +170,10 @@ I checked the settings and didn't run it.
 - Training never runs on the Mac.
 - Every run is reported, including bad ones. Results are copied and checked before a Pod is terminated.
 - Data lists, seeds and this plan are locked on GitHub before stage 1 starts.
+- Only one Pod at a time across all sessions. We check with Runpod right before renting.
 
 ## 7. Not verified yet
 - Reader V5's score with our own scoring code.
-- Quality of the stage 2 labels, and whether 0846A and 0846B are the same roll.
+- Quality of the stage 2 labels, and whether 0846A and 0846B are the same roll (section 5).
 - Time for a 31 GB download, and the exact speed at 384 px.
 - Whether non-commercial weights fit the Progress Prize rules.
