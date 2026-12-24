@@ -183,3 +183,15 @@ Step 2 finish, on the Mac:
 ```
 
 Runpod: `delete-pod 5diaq9312tf167`, `list-pods` (none), `get-balance` ($27.3194).
+
+## Tephra v1 stage 1 (2026-12-24)
+
+```
+list-pods (none), get-balance ($27.2969)
+create-pod gpu="NVIDIA RTX A5000" ...            # refused: sold out
+create-pod name=tephra-v1-stage-1 image=runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404 cloud=SECURE
+           gpu="NVIDIA RTX PRO 4000 Blackwell" x1 minCudaVersion=12.8 disk=70 ports=22/tcp startSsh=true stopAt=2026-12-25T04:28:00Z
+exec-pod: put the Mac's public key in /root/.ssh/authorized_keys   # the account has no saved key, so the first login failed
+pod.sh: tar labels -> /root/newlabels; copy tephra1_run.py and tephra1_setup.sh -> /root/scripts
+tmux setup: bash /root/scripts/tephra1_setup.sh > /root/setup.log
+```

@@ -26,23 +26,22 @@ Matthias's project website reads this file. Each session edits only its own sect
 
 ## Runs (CodeBot)
 
-**Updated:** 2026-12-24 15:18 Pacific
+**Updated:** 2026-12-24 15:42 Pacific
 
 ### Now
-- The Tephra v1 plan is ready: [research/tephra-v1-plan.md](research/tephra-v1-plan.md). It starts from Argus V3 and has three stages, up to $15.
-- Tephra v0 was not scored on 1447. It learned from 2.4 µm scans, and 1447 only has scans about 3.6 times coarser, so the score wouldn't be fair.
-- Step 2 is finished: the prediction was half right. [Results](results/step-02/README.md).
-- No Pods are running.
+- Tephra v1 stage 1 has started: one Pod, an RTX PRO 4000 at about $0.58 an hour, limit $3. It's downloading data; no training yet.
+- The rules, the pass bar and the final test were [locked first](research/tephra-v1-plan.md).
+- Tephra v0 is being scored on the held-out area of 1667 page w029, on the Mac.
 
 ### Next
-- If Matthias says yes: prepare stage 1 of Tephra v1, about $1.60 with a $3 limit.
-- Possible fair test for Tephra v0: the held-out area of 1667 page w029.
+- Six training runs: three with 1667 and Paris 4 added, three without.
+- Then one practice test on 1447, and a clear pass or fail.
 
 ### Blocked
-- Matthias's yes to stage 1 and to the Pod price.
+- Nothing.
 
 ### Spent
 - Run 01: $1.41.
 - Step 1: $0.
-- Step 2: $1.27 of the $10 limit. A last charge of a few cents may still arrive.
-- Tephra v1: $0 of $15.
+- Step 2: $1.29 of the $10 limit. A last charge of about 2 cents arrived after shutdown.
+- Tephra v1: stage 1 running, limit $3 of the $15.

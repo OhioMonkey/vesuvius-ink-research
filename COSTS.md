@@ -22,3 +22,5 @@ Prices seen on 2026-12-23 (Secure Cloud, On-Demand). Disk is 100 GB at $0.10/GB/
 | 2026-12-24 noon | Step 1 prepared on the Mac | $0 |
 | 2026-12-24 12:37 PM | Step 2 Pod started: RTX PRO 4000, about $0.577/hour with a 50 GB disk. Balance $28.5855 | running |
 | 2026-12-24 2:52 PM | Step 2 Pod terminated after about 2.2 hours. Balance $27.3194. A last charge of a few cents may still arrive | **Step 2 is $1.27** of the $10 limit |
+| 2026-12-24 3:20 PM | Step 2's last charge arrived. Balance $27.2969 | **Step 2 is $1.29** |
+| 2026-12-24 3:36 PM | Tephra v1 stage 1 Pod `qf0zxmevbmjqca` started: RTX PRO 4000, $0.57/hour plus a 70 GB disk. Stops by itself at 8:28 PM. The cheaper RTX A5000 sold out as we asked for it | running, limit $3 |
