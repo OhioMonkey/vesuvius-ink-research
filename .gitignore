@@ -1,0 +1,19 @@
+# secrets
+.env*
+*.pem
+*.key
+id_*
+*token*
+# big data and model files (kept in ~/scrolls on the Mac)
+ink-dataset/
+*.zarr/
+*.zarr
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.npy
+*.npz
+*.tif
+*.tiff
+.DS_Store

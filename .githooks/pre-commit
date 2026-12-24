@@ -1,0 +1,10 @@
+#!/bin/bash
+# Refuses commits containing likely secrets or files over 10 MB.
+bad=0
+while IFS= read -r -d '' f; do
+  size=$(git cat-file -s ":$f")
+  if [ "$size" -gt 10485760 ]; then echo "BLOCKED, over 10 MB: $f"; bad=1; fi
+  if git show ":$f" | LC_ALL=C grep -aqE 'hf_[A-Za-z0-9]{20,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|rpa_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9_-]{24,}|BEGIN [A-Z ]*PRIVATE KEY'; then
+    echo "BLOCKED, looks like a secret: $f"; bad=1; fi
+done < <(git diff --cached --name-only --diff-filter=ACMR -z)
+exit $bad
