@@ -41,5 +41,5 @@ A leak means the model has already seen part of the test.
 
 ## 5. Broken files and settings
 - Half-size copies of 18 public volumes were wrong ([report](https://github.com/EhimenNathan/vesuvius-ink-generalization)).
-- The surface may be a few layers too high or low. Five layers one way cost 0.14–0.17 F1 ([docs/30](https://github.com/khj1222/vesuvius-challenge/blob/main/docs/30_surface_offset_robust_ink.md)).
+- The surface may be a few layers too high or low. Five layers one way cost 0.14–0.17 F1 ([docs/31](https://github.com/khj1222/vesuvius-challenge/blob/main/docs/31_wide_depth_jitter.md)).
 - **First test, always:** reproduce a published score. If you can't, stop and find out why.

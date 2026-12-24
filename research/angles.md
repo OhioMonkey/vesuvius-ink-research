@@ -10,7 +10,7 @@
 |---|---|---|
 | [khj1222](https://github.com/khj1222/vesuvius-challenge/blob/main/docs/15_loso_cross_scroll.md) | On Paris 4, 50% of one segment's labels kept 89% of the gain; 13.5% kept 56% | One scroll, older starting model |
 | [ScribblePU](https://github.com/DomRusso2/scribble-pu) | Lines on 0.73% of ink pixels gave 97% of the full gain | One seed, one fragment, a weak starting model |
-| [Lilian Devarieux, PR-39 to PR-41](https://github.com/liliandevarieux/vesuvius-841/blob/main/PREREGISTRATIONS.md) | On 0841, 6–7 letters added 0.0075 AUC. Letters stayed blobs | Older starting model; tiny test |
+| [Lilian Devarieux, PR-39 to PR-41](https://github.com/liliandevarieux/vesuvius-841/blob/main/PREREGISTRATIONS.md) | On 0841, training on 6–7 of its letters scored only 0.0075 AUC higher than training on other scrolls. Letters stayed blobs | Older starting model; tiny test |
 | [Nieuwlaar](https://huggingface.co/Nieuwlaar/ink9um-dense-native) | A few labels from one scroll made a good model worse | Didn't keep the old training mix |
 
 **The pattern:** weak models gain from a few labels. Strong models can lose. So the better question is:
@@ -70,7 +70,7 @@ Costs are **my estimates**, using $0.284 an hour for our A5000 and up to one hou
 - **What could go wrong:** Reader V3 already reads a page region in [14 seconds](https://github.com/DomRusso2/reader-v3), so few people may need it.
 
 ## The case against my top pick
-1. **The evidence leans against a big gain.** With full labels from two neighbouring sheets, v8-in still got slightly worse on 1447 ([dataset card](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces)).
+1. **The evidence leans against a big gain.** After training on two neighbouring sheets, v8-in still got slightly worse on the third 1447 sheet ([dataset card](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces)).
 2. **Mixing may only undo damage.** The best mix could be 0% new, meaning "don't fine-tune".
 3. **The final test is tiny:** 18 letters in all of 0841, and only 13 in our test part.
 4. **Better AUC may not mean readable letters.** That already happened on 0841 ([issue 1907](https://github.com/ScrollPrize/villa/issues/1907)).

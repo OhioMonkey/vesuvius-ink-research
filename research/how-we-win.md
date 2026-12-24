@@ -2,16 +2,16 @@
 
 **Honest answer:** we can't realistically beat the best general ink readers. We might beat *normal fine-tuning* when only a few letters are available. My guess is a 1 in 3 chance of a real gain over the unchanged model.
 
-**False ink** below means: the share of blank papyrus marked as ink, at the setting where 80% of real ink is found. Lower is better.
+**False ink** below means: the share of a blank page (0139 w053) marked as ink, at the setting where 80% of the real ink on another 0139 page (w047) is found. Lower is better.
 
 ## 1. The strongest models
 
-Scores from different rows are **not** directly comparable, because the authors used different test settings.
+Scores from different rows are **not** directly comparable. The authors used different settings, and even different answer keys: on 0841, Reader V5 is scored against [a sharper-scan model's map](https://github.com/DomRusso2/reader-v5/blob/main/BENCHMARKS.md), while Argus is scored against [the team's labels](https://huggingface.co/ruiconte/argus-v3).
 
 | Model | Score and test | Training cost | Public? | Known weakness |
 |---|---|---|---|---|
 | [Reader V5](https://github.com/DomRusso2/reader-v5) | Mean AUC 0.858 on 5 pages of 0841 and 1447; V3 got 0.825 there | Not verified | Weights yes (non-commercial); training script not found in the repo | More false ink than V3: 8.8% vs 5.6% |
-| [Argus V3](https://huggingface.co/ruiconte/argus-v3) | AUC 0.924, 0.837, 0.855 on 0841; 0.860, 0.791 on 1447 | 4 runs of 12,000 steps; dollars not verified | Weights yes (MIT), [code](https://github.com/ruiconte/ink-swarm) linked, not checked | Small gains on faint ink |
+| [Argus V3](https://huggingface.co/ruiconte/argus-v3) | AUC 0.924, 0.837, 0.855 on 0841; 0.860, 0.791 on 1447 | 4 runs of 12,000 steps; dollars not verified | Weights yes (MIT), [code](https://github.com/ruiconte/ink-swarm) public, not run by us | Small gains on faint ink |
 | [Reader V3](https://github.com/DomRusso2/reader-v3) | Own test: AUC 0.881, 0.826, 0.837 on 0841; false ink 5.5% | 50,000 more steps after v2; dollars not verified | Weights and settings yes (MIT) | One seed; faintest 1447 page unreadable |
 | [Hecate](https://huggingface.co/scrollprize/hecate) (official) | In Reader V3's test: mean AUC 0.857 on 0841, 0.743 on 1447 | Not verified | Weights yes | False ink 57.6% in [that test](https://github.com/DomRusso2/reader-v3) |
 | [ink_9um](https://huggingface.co/scrollprize/ink_9um) (official) | In Reader V3's test: mean AUC 0.776 on 0841 | [~5 h on an H100](https://scrollprize.org/tutorial5) | Weights, labels and settings yes | Checkpoints vary a lot |
@@ -29,8 +29,9 @@ Scores from different rows are **not** directly comparable, because the authors 
 1. Download Argus V3 and check its published SHA-256 code.
 2. Get the same five native segments: 0841 (3) and 1447 (w058, w060).
 3. Use the card's settings: 256 px tiles and 8 turned or flipped copies averaged.
-4. Score AUC inside the checked area only.
-5. **Pass:** each segment is within 0.01 AUC of [the card](https://huggingface.co/ruiconte/argus-v3). Otherwise fix the setup before training. The 0.01 limit is my choice.
+4. Resample the 0841 labels onto the 9.366 µm scan, as the card describes. This step is easy to get wrong.
+5. Score AUC inside the checked area only.
+6. **Pass:** each segment is within 0.01 AUC of [the card](https://huggingface.co/ruiconte/argus-v3). Otherwise fix the setup before training. The 0.01 limit is my choice.
 
 The three 0841 scores will be visible here. That's fine: they are already public, and we make no choices from them.
 
