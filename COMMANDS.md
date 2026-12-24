@@ -159,3 +159,11 @@ Step 1 scoring, inside `~/scrolls/step-01/ink-swarm`:
 ```bash
 INK_DATA=~/scrolls/step-01/data caffeinate -i ../venv/bin/python -u ~/claude-tasks/vesuvius-ink-research/scripts/step1_score.py ../argus-v3.pth ../results
 ```
+
+## 2026-12-24: step 2 Pod
+
+```
+create-pod name=vesuvius-step-02 image=runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404 cloud=SECURE
+           gpu="NVIDIA RTX PRO 4000 Blackwell" x1 minCudaVersion=12.8 disk=50 ports=22/tcp startSsh=true stopAt=2026-12-25T13:00:00Z
+bash /root/scripts/step2_setup.sh      # on the Pod, in tmux
+```

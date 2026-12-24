@@ -52,7 +52,9 @@ class Mixed(torch.utils.data.IterableDataset):          # whole batches: 4 patch
 OLD = ("n0500p2", "n0009b", "n0343p")
 def old_segments():
     r = [T.Segment(n) for n in sorted(os.listdir(T.ROOT)) if n.startswith(OLD) and os.path.exists(f"{T.ROOT}/{n}/done_tiles.npy")]
-    r = [s for s in r if len(s.centres)]; c = {o: sum(s.scroll == o for s in r) for o in OLD}; print("old pages", c, flush=True); assert all(c.values()), c; return r
+    r = [s for s in r if len(s.centres)]
+    for s in r: s.sup = s.val = s.ink_eval = None                         # not used by training crops; saves memory on a 24 GB Pod
+    c = {o: sum(s.scroll == o for s in r) for o in OLD}; print("old pages", c, flush=True); assert all(c.values()), c; return r
 
 def fine_tune(view, seed, steps=STEPS):
     torch.manual_seed(seed); np.random.seed(seed); random.seed(seed)

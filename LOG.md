@@ -151,3 +151,11 @@ Newest entry last. Times are Pacific.
 - **Real download:** about 9.8 GB: 7.2 GB of old-scroll scans, 1.1 GB of their labels, 1.1 GB of 1447, and 0.3 GB for the model.
 - **Tested on the Mac without any model:** hidden letters stay hidden, the left-out strip is unused, the same seed gives the same patches, tiles equal Argus's, and the analysis finds planted gains. **Not tested:** training itself, and speed on the Pod.
 - **GPUs:** the A5000 came back at 12:27 PM, then sold out again.
+
+## 2026-12-24, 12:37 PM: step 2 Pod rented
+
+- **Matthias said yes** to one Pod, up to $10 in total. The A5000 was sold out, so it is an RTX PRO 4000 (24 GB) with a 50 GB disk, about $0.577 an hour. Pod `5diaq9312tf167`.
+- **Safety net:** Runpod stops it at 5:00 AM on December 25, before it could cost $10.
+- **Frozen before any run:** letter outlines and seed lists, commit `3ebea58`. The Pod's copies have the same SHA-256.
+- **Small setup problem:** Ubuntu's Python refused `pip install`; allowed it with `PIP_BREAK_SYSTEM_PACKAGES=1`.
+- **If a bug turns up partway:** stop, fix it, and restart all 30 runs. Bad scores are reported, never a reason to change settings.

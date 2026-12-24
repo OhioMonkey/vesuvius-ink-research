@@ -26,21 +26,21 @@ Matthias's project website reads this file. Each session edits only its own sect
 
 ## Runs (CodeBot)
 
-**Updated:** 2026-12-24 12:36 Pacific
+**Updated:** 2026-12-24 12:40 Pacific
 
 ### Now
-- No Pod is rented and nothing is training.
+- One Pod is rented for step 2: an RTX PRO 4000 at about $0.577 an hour, since 12:37 PM on December 24.
+- It is setting up. No training has started.
 - Step 1 used the layer order Argus V3 published. We checked it against Argus's own pictures.
 - Step 2 is ready to start: letter outlines, 5 seed lists, and the training and scoring code are on GitHub.
 
 ### Next
-- Rent one Pod, score the original Argus V3, time two runs, then do the other 28.
+- A tiny test of the training code, then the original Argus V3's score, two timed runs, and the other 28.
 
 ### Blocked
-- Matthias's yes to the Pod price.
-- The RTX A5000 is sold out again. The cheapest card in stock is the RTX PRO 4000, at $0.57 an hour.
+- Nothing.
 
 ### Spent
 - Run 01: $1.41.
 - Step 1: $0.
-- Step 2: $0 of $10.
+- Step 2: started, limit $10.

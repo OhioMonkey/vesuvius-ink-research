@@ -2,6 +2,7 @@
 # Runs ON THE POD (PyTorch template). First copy configs/step-02 to /root/letters and scripts/step2_*.py to /root/scripts.
 set -euo pipefail
 cd /root; export INK_DATA=/root/data
+export PIP_BREAK_SYSTEM_PACKAGES=1 OMP_NUM_THREADS=8
 pip install -q "zarr<3" "numcodecs<0.16" scipy pillow requests safetensors tifffile
 [ -d ink-swarm ] || git clone -q https://github.com/ruiconte/ink-swarm; git -C ink-swarm checkout -q 0adb666f1f6d079c74b36a5440538e144258cd18
 wget -q -O argus-v3.pth https://huggingface.co/ruiconte/argus-v3/resolve/main/argus-v3.pth
