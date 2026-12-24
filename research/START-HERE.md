@@ -10,26 +10,35 @@
 |---|---|---|
 | Run 01 | CodeBot's tutorial run. It made **Tephra v0** | Finished, $1.41, Pod terminated |
 | 1 | Reproduce Argus V3's two 1447 scores | **Done and checked.** 0.860 and 0.791, on the Mac, $0. [Results](../results/step-01/README.md) |
-| 2 | 30 runs on 1447 only | **Approved, up to $5, but not ready.** Needs the letter outlines, seed lists, a repeatable-seed fix and a yes to the Pod price |
+| 2 | 30 runs on 1447 only | **Done and checked.** Prediction half right, $1.27. [Results](../results/step-02/README.md) · [my check](step2-check.md) |
+| Next | Confirm the 1-letter result on a new scroll | **Waiting for Matthias's yes.** Two options below |
 | 3 | One final test on 0841 | Not approved. 0841 stays closed |
 
-Nothing has been rented for steps 1 or 2, and no step 2 training has been done.
+No Pods are running, and 0841 is still closed.
+
+## What step 2 showed
+- **With 1 letter, blending is safer than normal training, on both pages separately.** It beat normal training in 9 of 10 runs.
+- It doesn't always help: 3 of 10 blends were slightly worse than the original. On w058 alone, its gain over the original isn't clear.
+- **With 3 letters** the two are tied. **With all letters** normal training looks better, but it missed the locked rule.
+- All scores were recalculated from the saved maps. No bug or leaked test letter was found.
+- **Forgetting on old scrolls was not measured.** The saved models let us check it on the Mac for $0.
+- **Missing control:** no run trained on old scrolls only, with zero letters.
 
 **Step 1 check:** the research session recalculated both scores from CodeBot's saved maps with its own copy of the labels: 0.8602 and 0.7908 using every checked pixel. For step 2, use every checked pixel instead of a 400,000-pixel sample, and score all versions on the same type of machine.
 
 ## What to do next, in order
-1. ~~Wait for CodeBot.~~ Done.
-2. ~~Show the price for step 1.~~ Not needed; it ran on the Mac.
-3. ~~Run step 1.~~ Done, and the scores match.
-4. **Prepare step 2 without a Pod:** outline the letters, make the 5 seeds' letter lists, and push both.
-5. **Show the price again if a new Pod is needed**, and get his yes.
-6. **Run step 2** exactly as [step2-plan.md](step2-plan.md) says. Time the first two runs.
-7. **Copy the results to the Mac, then terminate our own Pod.** Report the result, good or bad.
+Nothing here starts without Matthias's yes.
+1. **Forgetting check** on the Mac: score the 10 one-letter runs on old scrolls. $0, no training.
+2. **Confirm the 1-letter result.** Details in [step2-check.md](step2-check.md):
+   - **Option A (my pick): PHerc. 0846A.** 20 one-letter runs plus 5 zero-letter controls, about $1.20, limit $3.
+   - **Option B: PHerc. 0306B and 0343.** 37 runs, about $1.60, limit $4.
+3. **Lock a new plan** before any run. Show the Pod price again and get his yes.
+4. **Prize:** a 31 December entry is a long shot. It needs option A to pass, a small tool, pictures and a public repo.
 
 Matthias also decides whether to post the [Discord draft](discord-draft.md). Never post it for him.
 
 ## Rules from Matthias
-- Rent nothing without his yes to the price. Never touch CodeBot's Pod.
+- Rent nothing without his yes to the price. No training on the Mac: a speed test froze it. Never touch CodeBot's Pod.
 - Don't score, map or tune on 0841.
 - The main blend is 50/50. 25% and 75% are extras. Never choose a blend using the test page.
 - Don't edit the locked part of the plan (locked in commit `d31a027`). Add dated notes under "Later changes".
@@ -40,7 +49,7 @@ Matthias also decides whether to post the [Discord draft](discord-draft.md). Nev
 ## Step 1 details
 **Target:** AUC **0.860** on w058 and **0.791** on w060, each within 0.002 ([Argus card](https://huggingface.co/ruiconte/argus-v3)).
 
-It needs only standard Python packages, not the C++ build that slowed down Run 01. I estimate 1–3 GPU hours, under $1. These commands come from reading the code. **They haven't been run yet.**
+It needs only standard Python packages, not the C++ build that slowed down Run 01. I estimate 1–3 GPU hours, under $1. CodeBot has since run step 1 on the Mac; its own notes are in [results/step-01](../results/step-01/README.md).
 
 ```bash
 git clone https://github.com/ruiconte/ink-swarm && cd ink-swarm
@@ -69,6 +78,7 @@ python seg_eval.py --tta 8 --patch 256 --offs 0 \
 
 ## Files
 - **Plan:** [step2-plan.md](step2-plan.md)
+- **Step 2 check, next options and prize view:** [step2-check.md](step2-check.md)
 - **Checks behind it:** [earlier-checks.md](earlier-checks.md)
 - **Research:** [history](history.md) · [training guide](training-guide.md) · [data](data.md) · [mistakes](mistakes.md) · [angles](angles.md) · [how we win](how-we-win.md)
 - **Measurements:** [measurements/](measurements/)
