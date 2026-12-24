@@ -1,0 +1,2 @@
+w058 mask 2.88 cm2, ink 0.242, 9 shapes over 1 mm2
+w060 mask 2.41 cm2, ink 0.260, 9 shapes over 1 mm2
