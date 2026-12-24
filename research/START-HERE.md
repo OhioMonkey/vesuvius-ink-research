@@ -13,7 +13,7 @@
 | Run 01 | CodeBot's tutorial run. It made **Tephra v0** | Finished, $1.41, Pod terminated |
 | 1 | Reproduce Argus V3's two 1447 scores | **Done and checked.** 0.860 and 0.791, on the Mac, $0. [Results](../results/step-01/README.md) |
 | 2 | 30 runs on 1447 only | **Done and checked.** Prediction half right, $1.27. [Results](../results/step-02/README.md) · [my check](step2-check.md) |
-| 3 | Training length and harmful blends, on PHerc. 0846A | **Approved, being prepared, not locked yet.** Limit $5. Nothing rented. [Plan](step3-plan.md) |
+| 3 | Training length and harmful blends, on PHerc. 0846A | **Locked, no runs yet.** 46 runs, about 7.5 hours and $4.33, limit $5. Waiting for Matthias's yes to rent. [Plan](step3-plan.md) |
 | Later | One final test on 0841 | Not approved. 0841 stays closed |
 
 No Pods are running, and 0841 is still closed.
@@ -38,15 +38,16 @@ Made from step 2's saved predictions, after the question changed, so it can't co
 **Matthias approved the [step 3 plan](step3-plan.md) on 24 December 2026, with these changes:**
 - The expert-read page (the prize sheet) alone decides the verdict. The second page is shown separately.
 - The longest training must really overtrain. Check that on 1447 only, never on 0846A.
-- If fewer than 20 training shapes are left after removing overlaps, tell him **before** locking.
+- If fewer than 20 training shapes are left after removing overlaps, tell him before locking. **Exactly 20 are left.**
 - Save the exact letters, lengths and seeds before any runs.
 - Go easy on the Mac, because other sessions use it. No training on it.
 - Only one Pod at a time. CodeBot may be using one for Tephra v1, so wait until it's terminated.
 
 **Steps:**
-1. Prepare the letters and page files on the Mac, for free. Work folder: `~/scrolls/step-03`. Final files: `configs/step-03`.
-2. Lock the plan.
-3. Show the GPU, price, time and total. Then wait for his yes to rent.
+1. ~~Prepare the letters and pages, and lock the plan.~~ **Done.** Letters, masks, seeds and scripts: `configs/step-03`. Cut pages, on this Mac only: `~/scrolls/step-03/data`.
+2. **Wait for Matthias's yes to rent** one RTX PRO 4000 (about 7.5 hours, $4.33, limit $5).
+3. Write and test the run and analysis code before renting, starting from `scripts/step2_run.py`. It must pool patches from sheets A and B evenly, measure drift, and start with the 1447 overtraining check.
+4. Check that no other Pod is running, then run.
 
 The older idea of confirming the 1-letter result on 0846A is **paused**.
 
@@ -92,7 +93,7 @@ python seg_eval.py --tta 8 --patch 256 --offs 0 \
 - **Tephra v0 is the Run 01 model.** It's a practice model trained on one segment of PHerc. Paris. 4 with the settings from the Vesuvius Challenge [tutorial](https://scrollprize.org/tutorial5), using their [code](https://github.com/ScrollPrize/villa) and [data](https://scrollprize.org/data). **Steps 1 and 2 don't use it.** They use Argus V3. Its folder is still called `run-01`.
 
 ## Files
-- **Step 3 plan (proposed):** [step3-plan.md](step3-plan.md)
+- **Step 3 plan (locked):** [step3-plan.md](step3-plan.md)
 - **Step 2 plan (locked):** [step2-plan.md](step2-plan.md)
 - **Harmful blends, exploratory:** [blend-harm-exploratory.md](blend-harm-exploratory.md)
 - **Step 2 check, next options and prize view:** [step2-check.md](step2-check.md)
