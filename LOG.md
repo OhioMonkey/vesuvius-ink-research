@@ -111,3 +111,8 @@ Newest entry last. Times are Pacific.
 
 - Copied `ckpt_010000.pth` to the Mac; its SHA-256 matches the Pod's copy.
 - No errors. Average loss over each 1,000 iterations: 0.59 at the start, 0.42 from 5,000, 0.30 from 8,000. This is only on the labelled training areas.
+
+## 2026-12-24, about 12:50 AM: 15,000 iterations
+
+- Copied `ckpt_015000.pth` to the Mac; its SHA-256 matches the Pod's copy.
+- `scripts/finish_watch.sh` now waits for the final checkpoint and the predictions, then copies them.
