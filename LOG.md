@@ -55,3 +55,5 @@ Newest entry last. Times are Pacific.
 - **Fix being tried:** `export CUDAARCHS=86`, the type our RTX A5000 uses, plus deleting the failed `vc_reader` build folder. The build settings now show 86. Not yet confirmed.
 - **Fallback:** the villa README's CPU-only switch, `VC_READER_ENABLE_CUDA=OFF`.
 - The download kept running: 20.4 GB so far.
+
+**9:48 PM, limits from Matthias:** if the A5000 fix fails, switch straight to the CPU-only build. If the install isn't working by 10:15 PM, copy the logs to the Mac and terminate the Pod. Once it works, save the built packages and setup script on the Mac so the next Pod can skip compiling. `scripts/setup_watch.sh` handles the switch, the time limit and starting the speed test. The download was at 21.2 GB, moving at about 22 MB/s.

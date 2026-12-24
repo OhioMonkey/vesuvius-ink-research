@@ -83,3 +83,9 @@ rm -rf /root/villa/vc_reader/build/cp314-cp314-linux_x86_64
 export CUDAARCHS=86    # set inside 01_setup_pod.sh
 tmux new-session -d -s setup "bash /root/scripts/01_setup_pod.sh > /root/logs/01_setup.log 2>&1"
 ```
+
+On the Mac, replacing the earlier wait loop:
+
+```bash
+scripts/setup_watch.sh 22:15
+```
