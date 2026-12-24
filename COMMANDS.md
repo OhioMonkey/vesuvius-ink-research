@@ -141,3 +141,15 @@ uvx --from huggingface_hub python /root/scripts/fetch_manifest.py /root/manifest
 ```
 
 Runpod: `delete-pod u1ld143ea9gw2o`, `list-pods` (none), `get-balance` ($8.60).
+
+## 2026-12-24: step 1 preparation, on the Mac
+
+```bash
+cd ~/scrolls/step-01   # ink-swarm cloned here at commit 0adb666f1f6d079c74b36a5440538e144258cd18
+uv venv --python 3.12 venv
+uv pip install --python venv/bin/python torch numpy "zarr<3" "numcodecs<0.16" scipy pillow requests safetensors tifffile imagecodecs
+curl -sSL -o argus-v3.pth https://huggingface.co/ruiconte/argus-v3/resolve/main/argus-v3.pth && shasum -a 256 argus-v3.pth
+cd ink-swarm
+INK_DATA=~/scrolls/step-01/data ../venv/bin/python prep_1447.py w058 w060
+INK_DATA=~/scrolls/step-01/data ../venv/bin/python ../time_check.py   # copy in scripts/step1_time_check.py
+```

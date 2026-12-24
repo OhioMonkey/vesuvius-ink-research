@@ -125,3 +125,12 @@ Newest entry last. Times are Pacific.
 - **Result:** clear letters. In the final area, 93% of labelled ink and 4% of labelled blank papyrus were marked as ink. These are training labels, so this is not a test score. Letter-like shapes also appear where there were no labels.
 - **2:18 AM:** 31 files matched the Pod's checksums and opened. Terminated the Pod; no Pods are running. Cost: $1.40.
 - **Full notes:** `results/run-01/notes.md`.
+
+## 2026-12-24, about noon: step 1 prepared on the Mac, nothing rented
+
+- **Pods:** none running, no saved volumes. Balance $8.5855. It was $8.6027 right after Run 01, so Run 01's final cost is **$1.41**, not $1.40.
+- **Real download:** about 1.1 GB for w058 and w060 (layers and labels) plus 273 MB for Argus V3. The test data takes 2.2 GB once built.
+- **Saved Run 01 build:** not needed. The Argus scoring code only uses standard Python packages.
+- **Checked on the Mac:** Argus V3's SHA-256 matches, all its weights load, and `prep_1447.py` works with zarr 2.18.7. Data is in `~/scrolls/step-01`.
+- **Timing only, no scores yet:** 1,916 tiles, 8 copies each. The Mac takes 0.337 seconds per batch of 8, so about 11 minutes for everything.
+- **GPUs:** every Runpod GPU under $0.50 an hour was sold out. Waiting for Matthias to choose the Mac or a Pod.
