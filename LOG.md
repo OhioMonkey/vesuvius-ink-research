@@ -87,3 +87,10 @@ Newest entry last. Times are Pacific.
 - **Started training at 10:14 PM** in tmux with the unchanged tutorial settings, under the approval given earlier.
 - **Saved for next time:** the compiled `vc-reader` package (46 MB) is on the Mac in `~/scrolls/build-cache/villa-61a1a0b/`. It installed and imported in a clean environment on the Pod. `scripts/01c_setup_from_saved.sh` uses it, but that full script hasn't been tried on a new Pod.
 - **Next:** copy a checkpoint and previews every 5,000 iterations, then predict the small area.
+
+## 2026-12-23, 11:08 PM: first checkpoint copied, no previews
+
+- **Copied:** `ckpt_005000.pth` (1.13 GB) to `~/scrolls/run-01/checkpoints`. Its SHA-256 matches the Pod's copy.
+- **Training:** no errors. Average loss went from 0.61 in the first 500 iterations to about 0.48 by iteration 4,500.
+- **What went wrong:** the trainer saved no preview images. Cause, from its code (`training/train.py`): when a segment has no validation mask, it moves on before writing any previews. The tutorial says this segment should still get training previews.
+- **Plan:** after training, make our own previews by predicting the small area with the saved checkpoints.

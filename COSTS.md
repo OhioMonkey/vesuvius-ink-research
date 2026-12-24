@@ -16,3 +16,4 @@ Prices seen on 2026-12-23 (Secure Cloud, On-Demand). Disk is 100 GB at $0.10/GB/
 | 2026-12-23 9:19 PM | RTX A5000 Pod started, $0.27/hour + disk | running |
 | 2026-12-23 10:14 PM | Setup finished, 55 minutes | about $0.26 so far |
 | 2026-12-23 10:14 PM | Estimate for all of Run 01, with 1 hour for prediction and copying | about $1.58 |
+| 2026-12-23 11:08 PM | Training at 5,240 of 20,000 iterations | about $0.52 so far |
