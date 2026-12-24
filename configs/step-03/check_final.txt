@@ -1,0 +1,11 @@
+prize used cm2 3.36 ink share 0.119 val px 3834704
+abf2 used cm2 3.2 ink share 0.1 val px 3696574
+A used cm2 1.21 ink share 0.084 val px 0
+B used cm2 2.2 ink share 0.146 val px 0
+used A to checked prize min 37.0 share under 23: 0.0
+used A to checked abf2 min inf share under 23: 0.0
+used B to checked prize min 25.0 share under 23: 0.0
+used B to checked abf2 min inf share under 23: 0.0
+used A to used B min 25.0
+smallest training areas [('B15', 25954), ('B13', 78632), ('A15', 97377), ('B14', 102861)]
+fingerprints saved

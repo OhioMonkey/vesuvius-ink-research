@@ -1,0 +1,38 @@
+{
+ "prize": {
+  "volume": "054e4f3c3ac07794589696d315641e6caa75ffb6f8870882b40f0c4174a74773",
+  "labels": "7ab5d4298402d1fcd2b1657a66e6ca4f8524d16c0b4cf510897ebd9a1783bee1",
+  "shape": [
+   24,
+   2081,
+   5841
+  ]
+ },
+ "abf2": {
+  "volume": "c916370fa8845882a9a68bfce68752647e79f02cfc155b9e6a48ed7f434071f8",
+  "labels": "6c51299ad8bf33e671ab7b8904aa93f4208ccbba41fbd3cc236fb7bce8be194e",
+  "shape": [
+   24,
+   3101,
+   5001
+  ]
+ },
+ "A": {
+  "volume": "a91d2928f93e734cf5955cb1b0253d58aaa9478d077e6ae923054fc77132e99a",
+  "labels": "e2671be7989c35ec8e4ab3d804788759b898674de9377ef9f5b5fff9fd4a7895",
+  "shape": [
+   24,
+   3041,
+   3661
+  ]
+ },
+ "B": {
+  "volume": "7d49d62abd5a75bbf1aba6cd0c1cbf6a5019bab28ed032fe8fe671c1eb9d3a11",
+  "labels": "fd22609c18510066537b36256a8cb8b063616d0fa4f7784229514bcd1de6a963",
+  "shape": [
+   24,
+   3941,
+   2861
+  ]
+ }
+}

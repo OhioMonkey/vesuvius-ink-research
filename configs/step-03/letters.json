@@ -1,0 +1,1562 @@
+{
+ "rule": "main test: first 3 letters of each seed's list. Side tests: first 1 and first 10. Wrong labels: ink of the first 3 letters moved by shift (rows, columns), 80 pixels = 0.75 mm",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "lengths": [
+  100,
+  500,
+  2000,
+  8000
+ ],
+ "pool": [
+  "A1",
+  "A2",
+  "A3",
+  "A4",
+  "A15",
+  "A24",
+  "B4",
+  "B6",
+  "B7",
+  "B8",
+  "B10",
+  "B11",
+  "B12",
+  "B13",
+  "B14",
+  "B15",
+  "B16",
+  "B17",
+  "B19",
+  "B20"
+ ],
+ "order": {
+  "1": [
+   "B8",
+   "B15",
+   "B13",
+   "B11",
+   "B16",
+   "A4",
+   "B10",
+   "A15",
+   "B6",
+   "B20",
+   "B14",
+   "A1",
+   "A24",
+   "A2",
+   "B7",
+   "B17",
+   "B4",
+   "B12",
+   "A3",
+   "B19"
+  ],
+  "2": [
+   "B4",
+   "B20",
+   "B16",
+   "A24",
+   "B6",
+   "B19",
+   "A1",
+   "B11",
+   "A3",
+   "B7",
+   "A15",
+   "B10",
+   "B12",
+   "A2",
+   "A4",
+   "B13",
+   "B15",
+   "B17",
+   "B14",
+   "B8"
+  ],
+  "3": [
+   "B14",
+   "B7",
+   "B15",
+   "B4",
+   "B10",
+   "B17",
+   "B6",
+   "B20",
+   "B19",
+   "A2",
+   "B13",
+   "B8",
+   "A1",
+   "B12",
+   "A15",
+   "A3",
+   "A4",
+   "B16",
+   "B11",
+   "A24"
+  ],
+  "4": [
+   "B12",
+   "B20",
+   "B4",
+   "B6",
+   "B17",
+   "B7",
+   "B11",
+   "A15",
+   "B14",
+   "B10",
+   "A3",
+   "A24",
+   "B19",
+   "A2",
+   "B15",
+   "B16",
+   "A1",
+   "B8",
+   "A4",
+   "B13"
+  ],
+  "5": [
+   "B8",
+   "B13",
+   "B20",
+   "B4",
+   "B12",
+   "A2",
+   "B14",
+   "B6",
+   "A3",
+   "B7",
+   "A1",
+   "B15",
+   "B19",
+   "B10",
+   "A4",
+   "B17",
+   "B11",
+   "A24",
+   "A15",
+   "B16"
+  ],
+  "6": [
+   "B19",
+   "A15",
+   "A2",
+   "B11",
+   "A1",
+   "B16",
+   "B20",
+   "A4",
+   "B14",
+   "A3",
+   "B8",
+   "A24",
+   "B10",
+   "B17",
+   "B6",
+   "B15",
+   "B7",
+   "B4",
+   "B12",
+   "B13"
+  ],
+  "7": [
+   "B16",
+   "A1",
+   "B10",
+   "B11",
+   "B13",
+   "A3",
+   "A15",
+   "A4",
+   "B12",
+   "A2",
+   "B6",
+   "B8",
+   "B15",
+   "B17",
+   "B19",
+   "A24",
+   "B4",
+   "B7",
+   "B20",
+   "B14"
+  ],
+  "8": [
+   "B13",
+   "B4",
+   "A15",
+   "A2",
+   "B7",
+   "B12",
+   "B16",
+   "A24",
+   "B15",
+   "A4",
+   "B10",
+   "A3",
+   "B20",
+   "B11",
+   "B17",
+   "B8",
+   "B14",
+   "A1",
+   "B6",
+   "B19"
+  ]
+ },
+ "wrong_label_shift": {
+  "1": [
+   0,
+   -80
+  ],
+  "2": [
+   0,
+   -80
+  ],
+  "3": [
+   0,
+   80
+  ]
+ },
+ "letters": {
+  "prize": [
+   {
+    "number": 1,
+    "id": "prize13",
+    "looks_like": "\u03a4",
+    "shapes": [
+     13
+    ],
+    "ink_px": 17844,
+    "certainty": "sure",
+    "dropped_because": [],
+    "checked_px": 276813,
+    "hidden_share": 0.004
+   },
+   {
+    "number": 2,
+    "id": "prize14",
+    "looks_like": "\u039f",
+    "shapes": [
+     14
+    ],
+    "ink_px": 26709,
+    "certainty": "sure",
+    "dropped_because": [],
+    "checked_px": 220950,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 3,
+    "id": "prize15",
+    "looks_like": "\u03a5",
+    "shapes": [
+     15
+    ],
+    "ink_px": 15840,
+    "certainty": "sure",
+    "dropped_because": [],
+    "checked_px": 186966,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 4,
+    "id": "prize17",
+    "looks_like": "\u03a4",
+    "shapes": [
+     17
+    ],
+    "ink_px": 17085,
+    "certainty": "sure",
+    "dropped_because": [],
+    "checked_px": 191575,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 5,
+    "id": "prize16",
+    "looks_like": "\u039f",
+    "shapes": [
+     16
+    ],
+    "ink_px": 25989,
+    "certainty": "sure",
+    "dropped_because": [],
+    "checked_px": 162720,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 6,
+    "id": "prize18",
+    "looks_like": "\u03a5",
+    "shapes": [
+     18
+    ],
+    "ink_px": 16961,
+    "certainty": "sure",
+    "dropped_because": [],
+    "checked_px": 139081,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 7,
+    "id": "prize19",
+    "looks_like": "\u0391",
+    "shapes": [
+     19
+    ],
+    "ink_px": 24621,
+    "certainty": "uncertain",
+    "dropped_because": [],
+    "checked_px": 162349,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 8,
+    "id": "prize20",
+    "looks_like": "\u039d",
+    "shapes": [
+     20
+    ],
+    "ink_px": 25004,
+    "certainty": "sure",
+    "dropped_because": [],
+    "checked_px": 220763,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 9,
+    "id": "prize21",
+    "looks_like": "\u0398",
+    "shapes": [
+     21
+    ],
+    "ink_px": 38123,
+    "certainty": "sure",
+    "dropped_because": [],
+    "checked_px": 191110,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 10,
+    "id": "prize22",
+    "looks_like": "\u03a1",
+    "shapes": [
+     22
+    ],
+    "ink_px": 21728,
+    "certainty": "sure",
+    "dropped_because": [],
+    "checked_px": 147838,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 11,
+    "id": "prize24",
+    "looks_like": "\u03a9",
+    "shapes": [
+     24
+    ],
+    "ink_px": 30221,
+    "certainty": "sure",
+    "dropped_because": [],
+    "checked_px": 278841,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 12,
+    "id": "prize23",
+    "looks_like": "\u03a0",
+    "shapes": [
+     23
+    ],
+    "ink_px": 26856,
+    "certainty": "uncertain",
+    "dropped_because": [],
+    "checked_px": 298437,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 13,
+    "id": "prize25",
+    "looks_like": "\u0394",
+    "shapes": [
+     25
+    ],
+    "ink_px": 26663,
+    "certainty": "uncertain",
+    "dropped_because": [],
+    "checked_px": 205451,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 14,
+    "id": "prize30",
+    "looks_like": "\u0399",
+    "shapes": [
+     30
+    ],
+    "ink_px": 7672,
+    "certainty": "sure",
+    "dropped_because": [],
+    "checked_px": 95806,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 15,
+    "id": "prize28",
+    "looks_like": "\u0391",
+    "shapes": [
+     28
+    ],
+    "ink_px": 23349,
+    "certainty": "uncertain",
+    "dropped_because": [],
+    "checked_px": 165460,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 16,
+    "id": "prize27",
+    "looks_like": "\u0398",
+    "shapes": [
+     27
+    ],
+    "ink_px": 38768,
+    "certainty": "uncertain",
+    "dropped_because": [],
+    "checked_px": 216157,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 17,
+    "id": "prize31",
+    "looks_like": "\u0395",
+    "shapes": [
+     31,
+     35
+    ],
+    "ink_px": 26344,
+    "certainty": "sure",
+    "dropped_because": [],
+    "checked_px": 210091,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 18,
+    "id": "prize32",
+    "looks_like": "\u03a3",
+    "shapes": [
+     32
+    ],
+    "ink_px": 18201,
+    "certainty": "sure",
+    "dropped_because": [],
+    "checked_px": 147857,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 19,
+    "id": "prize33",
+    "looks_like": "\u0399",
+    "shapes": [
+     33
+    ],
+    "ink_px": 8812,
+    "certainty": "sure",
+    "dropped_because": [],
+    "checked_px": 111312,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 20,
+    "id": "prize34",
+    "looks_like": "\u03a3",
+    "shapes": [
+     34
+    ],
+    "ink_px": 19033,
+    "certainty": "uncertain",
+    "dropped_because": [],
+    "checked_px": 209814,
+    "hidden_share": 0.012
+   },
+   {
+    "number": 21,
+    "id": "prize1",
+    "looks_like": "line 1",
+    "shapes": [
+     1
+    ],
+    "ink_px": 22698,
+    "certainty": "not approved",
+    "dropped_because": [
+     "not one of the 20 letters the experts read"
+    ],
+    "checked_px": 246768,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 22,
+    "id": "prize2",
+    "looks_like": "line 1",
+    "shapes": [
+     2
+    ],
+    "ink_px": 26901,
+    "certainty": "not approved",
+    "dropped_because": [
+     "not one of the 20 letters the experts read"
+    ],
+    "checked_px": 253571,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 23,
+    "id": "prize3",
+    "looks_like": "line 1",
+    "shapes": [
+     3
+    ],
+    "ink_px": 27426,
+    "certainty": "not approved",
+    "dropped_because": [
+     "not one of the 20 letters the experts read"
+    ],
+    "checked_px": 217049,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 24,
+    "id": "prize4",
+    "looks_like": "line 1",
+    "shapes": [
+     4
+    ],
+    "ink_px": 25672,
+    "certainty": "not approved",
+    "dropped_because": [
+     "not one of the 20 letters the experts read"
+    ],
+    "checked_px": 253585,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 25,
+    "id": "prize5",
+    "looks_like": "line 1",
+    "shapes": [
+     5
+    ],
+    "ink_px": 16529,
+    "certainty": "not approved",
+    "dropped_because": [
+     "not one of the 20 letters the experts read"
+    ],
+    "checked_px": 214146,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 26,
+    "id": "prize6",
+    "looks_like": "line 1",
+    "shapes": [
+     6
+    ],
+    "ink_px": 24612,
+    "certainty": "not approved",
+    "dropped_because": [
+     "not one of the 20 letters the experts read"
+    ],
+    "checked_px": 183933,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 27,
+    "id": "prize7",
+    "looks_like": "line 1",
+    "shapes": [
+     7
+    ],
+    "ink_px": 18695,
+    "certainty": "not approved",
+    "dropped_because": [
+     "not one of the 20 letters the experts read"
+    ],
+    "checked_px": 200811,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 28,
+    "id": "prize8",
+    "looks_like": "line 1",
+    "shapes": [
+     8
+    ],
+    "ink_px": 9081,
+    "certainty": "not approved",
+    "dropped_because": [
+     "not one of the 20 letters the experts read"
+    ],
+    "checked_px": 90512,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 29,
+    "id": "prize9",
+    "looks_like": "line 1",
+    "shapes": [
+     9
+    ],
+    "ink_px": 19749,
+    "certainty": "not approved",
+    "dropped_because": [
+     "not one of the 20 letters the experts read"
+    ],
+    "checked_px": 124505,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 30,
+    "id": "prize10",
+    "looks_like": "line 1",
+    "shapes": [
+     10
+    ],
+    "ink_px": 14564,
+    "certainty": "not approved",
+    "dropped_because": [
+     "not one of the 20 letters the experts read"
+    ],
+    "checked_px": 150916,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 31,
+    "id": "prize11",
+    "looks_like": "line 1",
+    "shapes": [
+     11
+    ],
+    "ink_px": 13350,
+    "certainty": "not approved",
+    "dropped_because": [
+     "not one of the 20 letters the experts read"
+    ],
+    "checked_px": 129652,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 32,
+    "id": "prize12",
+    "looks_like": "line 1",
+    "shapes": [
+     12
+    ],
+    "ink_px": 25002,
+    "certainty": "not approved",
+    "dropped_because": [
+     "not one of the 20 letters the experts read"
+    ],
+    "checked_px": 273956,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 33,
+    "id": "prize26",
+    "looks_like": "line 3, outside the approved word",
+    "shapes": [
+     26
+    ],
+    "ink_px": 22576,
+    "certainty": "not approved",
+    "dropped_because": [
+     "not one of the 20 letters the experts read"
+    ],
+    "checked_px": 211973,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 34,
+    "id": "prize29",
+    "looks_like": "line 3, outside the approved word",
+    "shapes": [
+     29
+    ],
+    "ink_px": 7989,
+    "certainty": "not approved",
+    "dropped_because": [
+     "not one of the 20 letters the experts read"
+    ],
+    "checked_px": 169711,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 35,
+    "id": "prize36",
+    "looks_like": "line 3, outside the approved word",
+    "shapes": [
+     36
+    ],
+    "ink_px": 20576,
+    "certainty": "not approved",
+    "dropped_because": [
+     "not one of the 20 letters the experts read"
+    ],
+    "checked_px": 283309,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 36,
+    "id": "prize37",
+    "looks_like": "line 3, outside the approved word",
+    "shapes": [
+     37
+    ],
+    "ink_px": 23920,
+    "certainty": "not approved",
+    "dropped_because": [
+     "not one of the 20 letters the experts read"
+    ],
+    "checked_px": 306440,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 37,
+    "id": "prize38",
+    "looks_like": "line 3, outside the approved word",
+    "shapes": [
+     38
+    ],
+    "ink_px": 16465,
+    "certainty": "not approved",
+    "dropped_because": [
+     "not one of the 20 letters the experts read"
+    ],
+    "checked_px": 159955,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 38,
+    "id": "prize39",
+    "looks_like": "line 3, outside the approved word",
+    "shapes": [
+     39
+    ],
+    "ink_px": 7770,
+    "certainty": "not approved",
+    "dropped_because": [
+     "not one of the 20 letters the experts read"
+    ],
+    "checked_px": 144911,
+    "hidden_share": 1.0
+   }
+  ],
+  "abf2": [
+   {
+    "number": 1,
+    "id": "abf21",
+    "looks_like": "two bars",
+    "shapes": [
+     1,
+     5
+    ],
+    "ink_px": 14551,
+    "dropped_because": [],
+    "checked_px": 225946,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 2,
+    "id": "abf22",
+    "looks_like": "O",
+    "shapes": [
+     2
+    ],
+    "ink_px": 22690,
+    "dropped_because": [],
+    "checked_px": 175918,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 3,
+    "id": "abf23",
+    "looks_like": "N",
+    "shapes": [
+     3
+    ],
+    "ink_px": 40676,
+    "dropped_because": [],
+    "checked_px": 424466,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 4,
+    "id": "abf24",
+    "looks_like": "T",
+    "shapes": [
+     4
+    ],
+    "ink_px": 20079,
+    "dropped_because": [],
+    "checked_px": 320967,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 5,
+    "id": "abf26",
+    "looks_like": "N and O, joined",
+    "shapes": [
+     6
+    ],
+    "ink_px": 59799,
+    "dropped_because": [],
+    "checked_px": 492456,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 6,
+    "id": "abf27",
+    "looks_like": "L",
+    "shapes": [
+     7
+    ],
+    "ink_px": 24814,
+    "dropped_because": [],
+    "checked_px": 294130,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 7,
+    "id": "abf28",
+    "looks_like": "A",
+    "shapes": [
+     8
+    ],
+    "ink_px": 28015,
+    "dropped_because": [],
+    "checked_px": 201763,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 8,
+    "id": "abf29",
+    "looks_like": "O",
+    "shapes": [
+     9
+    ],
+    "ink_px": 26200,
+    "dropped_because": [],
+    "checked_px": 152182,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 9,
+    "id": "abf210",
+    "looks_like": "hook",
+    "shapes": [
+     10
+    ],
+    "ink_px": 14617,
+    "dropped_because": [],
+    "checked_px": 114265,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 10,
+    "id": "abf211",
+    "looks_like": "hook or G",
+    "shapes": [
+     11
+    ],
+    "ink_px": 15449,
+    "dropped_because": [],
+    "checked_px": 188426,
+    "hidden_share": 0.097
+   },
+   {
+    "number": 11,
+    "id": "abf212",
+    "looks_like": "P",
+    "shapes": [
+     12
+    ],
+    "ink_px": 32125,
+    "dropped_because": [],
+    "checked_px": 293778,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 12,
+    "id": "abf213",
+    "looks_like": "Y",
+    "shapes": [
+     13
+    ],
+    "ink_px": 22278,
+    "dropped_because": [],
+    "checked_px": 309487,
+    "hidden_share": 0.001
+   },
+   {
+    "number": 13,
+    "id": "abf214",
+    "looks_like": "M",
+    "shapes": [
+     14
+    ],
+    "ink_px": 35080,
+    "dropped_because": [],
+    "checked_px": 336179,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 14,
+    "id": "abf215",
+    "looks_like": "I",
+    "shapes": [
+     15
+    ],
+    "ink_px": 7515,
+    "dropped_because": [],
+    "checked_px": 211729,
+    "hidden_share": 0.121
+   }
+  ],
+  "A": [
+   {
+    "number": 1,
+    "id": "A1",
+    "looks_like": "C",
+    "shapes": [
+     1
+    ],
+    "ink_px": 20178,
+    "near_test_share": 0.0,
+    "clash_share": 0.0,
+    "assumed_around": 0.0,
+    "dropped_because": [],
+    "checked_px": 317475,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 2,
+    "id": "A2",
+    "looks_like": "L or hook",
+    "shapes": [
+     2
+    ],
+    "ink_px": 18639,
+    "near_test_share": 0.0,
+    "clash_share": 0.0,
+    "assumed_around": 0.0,
+    "dropped_because": [],
+    "checked_px": 339148,
+    "hidden_share": 0.335
+   },
+   {
+    "number": 3,
+    "id": "A3",
+    "looks_like": "E",
+    "shapes": [
+     3,
+     5
+    ],
+    "ink_px": 23718,
+    "near_test_share": 0.0,
+    "clash_share": 0.0,
+    "assumed_around": 0.0,
+    "dropped_because": [],
+    "checked_px": 275879,
+    "hidden_share": 0.266
+   },
+   {
+    "number": 4,
+    "id": "A4",
+    "looks_like": "slanted stroke",
+    "shapes": [
+     4
+    ],
+    "ink_px": 13028,
+    "near_test_share": 0.0,
+    "clash_share": 0.0,
+    "assumed_around": 0.0,
+    "dropped_because": [],
+    "checked_px": 229696,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 5,
+    "id": "A6",
+    "looks_like": "U or broken O",
+    "shapes": [
+     6,
+     7
+    ],
+    "ink_px": 20238,
+    "near_test_share": 0.0,
+    "clash_share": 0.4944,
+    "assumed_around": 0.0,
+    "dropped_because": [
+     "same strip is on sheet B, whose copy is used"
+    ],
+    "checked_px": 309968,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 6,
+    "id": "A8",
+    "looks_like": "X",
+    "shapes": [
+     8
+    ],
+    "ink_px": 30346,
+    "near_test_share": 0.9347,
+    "clash_share": 0.0,
+    "assumed_around": 0.0055,
+    "dropped_because": [
+     "within 23 voxels of a test page"
+    ],
+    "checked_px": 177344,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 7,
+    "id": "A9",
+    "looks_like": "E",
+    "shapes": [
+     9,
+     10
+    ],
+    "ink_px": 26364,
+    "near_test_share": 0.4947,
+    "clash_share": 0.6137,
+    "assumed_around": 0.0152,
+    "dropped_because": [
+     "within 23 voxels of a test page",
+     "same strip is on sheet B, whose copy is used"
+    ],
+    "checked_px": 203318,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 8,
+    "id": "A11",
+    "looks_like": "part of a letter",
+    "shapes": [
+     11
+    ],
+    "ink_px": 8493,
+    "near_test_share": 0.0,
+    "clash_share": 0.7458,
+    "assumed_around": 0.203,
+    "dropped_because": [
+     "same strip is on sheet B, whose copy is used",
+     "next to an area the authors marked as assumed"
+    ],
+    "checked_px": 138355,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 9,
+    "id": "A12",
+    "looks_like": "E",
+    "shapes": [
+     12,
+     18
+    ],
+    "ink_px": 30719,
+    "near_test_share": 0.0,
+    "clash_share": 0.4791,
+    "assumed_around": 0.1276,
+    "dropped_because": [
+     "same strip is on sheet B, whose copy is used",
+     "next to an area the authors marked as assumed"
+    ],
+    "checked_px": 111553,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 10,
+    "id": "A13",
+    "looks_like": "cross-like",
+    "shapes": [
+     13
+    ],
+    "ink_px": 56246,
+    "near_test_share": 0.0,
+    "clash_share": 0.4562,
+    "assumed_around": 0.76,
+    "dropped_because": [
+     "same strip is on sheet B, whose copy is used",
+     "next to an area the authors marked as assumed"
+    ],
+    "checked_px": 71240,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 11,
+    "id": "A14",
+    "looks_like": "A",
+    "shapes": [
+     14
+    ],
+    "ink_px": 46968,
+    "near_test_share": 0.0,
+    "clash_share": 0.7943,
+    "assumed_around": 0.0086,
+    "dropped_because": [
+     "same strip is on sheet B, whose copy is used"
+    ],
+    "checked_px": 222296,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 12,
+    "id": "A15",
+    "looks_like": "G or P",
+    "shapes": [
+     15
+    ],
+    "ink_px": 11845,
+    "near_test_share": 0.0,
+    "clash_share": 0.0,
+    "assumed_around": 0.0,
+    "dropped_because": [],
+    "checked_px": 97377,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 13,
+    "id": "A16",
+    "looks_like": "I",
+    "shapes": [
+     16
+    ],
+    "ink_px": 10781,
+    "near_test_share": 0.0,
+    "clash_share": 0.3103,
+    "assumed_around": 0.0,
+    "dropped_because": [
+     "same strip is on sheet B, whose copy is used"
+    ],
+    "checked_px": 124549,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 14,
+    "id": "A17",
+    "looks_like": "M",
+    "shapes": [
+     17
+    ],
+    "ink_px": 30159,
+    "near_test_share": 0.2011,
+    "clash_share": 0.0,
+    "assumed_around": 0.0,
+    "dropped_because": [
+     "within 23 voxels of a test page"
+    ],
+    "checked_px": 302846,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 15,
+    "id": "A19",
+    "looks_like": "N or H",
+    "shapes": [
+     19
+    ],
+    "ink_px": 36574,
+    "near_test_share": 0.0,
+    "clash_share": 0.0,
+    "assumed_around": 0.296,
+    "dropped_because": [
+     "next to an area the authors marked as assumed"
+    ],
+    "checked_px": 159764,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 16,
+    "id": "A20",
+    "looks_like": "two joined letters",
+    "shapes": [
+     20
+    ],
+    "ink_px": 77585,
+    "near_test_share": 0.0,
+    "clash_share": 0.8036,
+    "assumed_around": 0.7703,
+    "dropped_because": [
+     "same strip is on sheet B, whose copy is used",
+     "next to an area the authors marked as assumed"
+    ],
+    "checked_px": 129324,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 17,
+    "id": "A21",
+    "looks_like": "three bars, maybe X",
+    "shapes": [
+     21,
+     22,
+     23
+    ],
+    "ink_px": 26528,
+    "near_test_share": 0.0,
+    "clash_share": 0.0111,
+    "assumed_around": 0.0289,
+    "dropped_because": [
+     "same strip is on sheet B, whose copy is used"
+    ],
+    "checked_px": 287768,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 18,
+    "id": "A24",
+    "looks_like": "R or A",
+    "shapes": [
+     24
+    ],
+    "ink_px": 29323,
+    "near_test_share": 0.0,
+    "clash_share": 0.0,
+    "assumed_around": 0.0,
+    "dropped_because": [],
+    "checked_px": 331752,
+    "hidden_share": 0.021
+   }
+  ],
+  "B": [
+   {
+    "number": 1,
+    "id": "B1",
+    "looks_like": "Y or K",
+    "shapes": [
+     1
+    ],
+    "ink_px": 31159,
+    "near_test_share": 0.9927,
+    "clash_share": 0.0,
+    "assumed_around": 0.0,
+    "dropped_because": [
+     "within 23 voxels of a test page"
+    ],
+    "checked_px": 392423,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 2,
+    "id": "B2",
+    "looks_like": "M",
+    "shapes": [
+     2
+    ],
+    "ink_px": 27035,
+    "near_test_share": 0.9862,
+    "clash_share": 0.0,
+    "assumed_around": 0.0,
+    "dropped_because": [
+     "within 23 voxels of a test page"
+    ],
+    "checked_px": 333421,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 3,
+    "id": "B3",
+    "looks_like": "O",
+    "shapes": [
+     3
+    ],
+    "ink_px": 33505,
+    "near_test_share": 0.0103,
+    "clash_share": 0.1623,
+    "assumed_around": 0.0,
+    "dropped_because": [
+     "within 23 voxels of a test page",
+     "within 8 voxels of sheet A, which marks it blank"
+    ],
+    "checked_px": 366633,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 4,
+    "id": "B4",
+    "looks_like": "G",
+    "shapes": [
+     4
+    ],
+    "ink_px": 18531,
+    "near_test_share": 0.0,
+    "clash_share": 0.0,
+    "assumed_around": 0.0,
+    "dropped_because": [],
+    "checked_px": 282452,
+    "hidden_share": 0.215
+   },
+   {
+    "number": 5,
+    "id": "B5",
+    "looks_like": "M or S",
+    "shapes": [
+     5
+    ],
+    "ink_px": 30648,
+    "near_test_share": 0.3149,
+    "clash_share": 0.0,
+    "assumed_around": 0.0,
+    "dropped_because": [
+     "within 23 voxels of a test page"
+    ],
+    "checked_px": 309235,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 6,
+    "id": "B6",
+    "looks_like": "T",
+    "shapes": [
+     6
+    ],
+    "ink_px": 22227,
+    "near_test_share": 0.0,
+    "clash_share": 0.0,
+    "assumed_around": 0.0,
+    "dropped_because": [],
+    "checked_px": 306266,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 7,
+    "id": "B7",
+    "looks_like": "E, T or joined",
+    "shapes": [
+     7,
+     9
+    ],
+    "ink_px": 49156,
+    "near_test_share": 0.0,
+    "clash_share": 0.0,
+    "assumed_around": 0.0158,
+    "dropped_because": [],
+    "checked_px": 137843,
+    "hidden_share": 0.001
+   },
+   {
+    "number": 8,
+    "id": "B8",
+    "looks_like": "G or L",
+    "shapes": [
+     8
+    ],
+    "ink_px": 19564,
+    "near_test_share": 0.0,
+    "clash_share": 0.0,
+    "assumed_around": 0.0,
+    "dropped_because": [],
+    "checked_px": 269435,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 9,
+    "id": "B10",
+    "looks_like": "T",
+    "shapes": [
+     10
+    ],
+    "ink_px": 28238,
+    "near_test_share": 0.0,
+    "clash_share": 0.0,
+    "assumed_around": 0.0,
+    "dropped_because": [],
+    "checked_px": 232177,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 10,
+    "id": "B11",
+    "looks_like": "A or joined",
+    "shapes": [
+     11
+    ],
+    "ink_px": 43586,
+    "near_test_share": 0.0,
+    "clash_share": 0.0,
+    "assumed_around": 0.0898,
+    "dropped_because": [],
+    "checked_px": 102945,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 11,
+    "id": "B12",
+    "looks_like": "K",
+    "shapes": [
+     12
+    ],
+    "ink_px": 31475,
+    "near_test_share": 0.0,
+    "clash_share": 0.0,
+    "assumed_around": 0.0,
+    "dropped_because": [],
+    "checked_px": 336899,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 12,
+    "id": "B13",
+    "looks_like": "H or T",
+    "shapes": [
+     13
+    ],
+    "ink_px": 20450,
+    "near_test_share": 0.0,
+    "clash_share": 0.0,
+    "assumed_around": 0.0956,
+    "dropped_because": [],
+    "checked_px": 78632,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 13,
+    "id": "B14",
+    "looks_like": "P",
+    "shapes": [
+     14
+    ],
+    "ink_px": 26028,
+    "near_test_share": 0.0,
+    "clash_share": 0.0,
+    "assumed_around": 0.0,
+    "dropped_because": [],
+    "checked_px": 102861,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 14,
+    "id": "B15",
+    "looks_like": "I",
+    "shapes": [
+     15
+    ],
+    "ink_px": 9273,
+    "near_test_share": 0.0,
+    "clash_share": 0.0,
+    "assumed_around": 0.0034,
+    "dropped_because": [],
+    "checked_px": 25954,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 15,
+    "id": "B16",
+    "looks_like": "P",
+    "shapes": [
+     16
+    ],
+    "ink_px": 22388,
+    "near_test_share": 0.0,
+    "clash_share": 0.0,
+    "assumed_around": 0.0,
+    "dropped_because": [],
+    "checked_px": 185948,
+    "hidden_share": 0.0
+   },
+   {
+    "number": 16,
+    "id": "B17",
+    "looks_like": "L",
+    "shapes": [
+     17
+    ],
+    "ink_px": 24380,
+    "near_test_share": 0.0,
+    "clash_share": 0.0,
+    "assumed_around": 0.0317,
+    "dropped_because": [],
+    "checked_px": 195450,
+    "hidden_share": 0.138
+   },
+   {
+    "number": 17,
+    "id": "B18",
+    "looks_like": "O",
+    "shapes": [
+     18
+    ],
+    "ink_px": 21381,
+    "near_test_share": 0.0,
+    "clash_share": 0.0,
+    "assumed_around": 0.1015,
+    "dropped_because": [
+     "next to an area the authors marked as assumed"
+    ],
+    "checked_px": 69468,
+    "hidden_share": 1.0
+   },
+   {
+    "number": 18,
+    "id": "B19",
+    "looks_like": "P",
+    "shapes": [
+     19
+    ],
+    "ink_px": 20686,
+    "near_test_share": 0.0,
+    "clash_share": 0.0,
+    "assumed_around": 0.0819,
+    "dropped_because": [],
+    "checked_px": 163192,
+    "hidden_share": 0.076
+   },
+   {
+    "number": 19,
+    "id": "B20",
+    "looks_like": "N",
+    "shapes": [
+     20
+    ],
+    "ink_px": 31260,
+    "near_test_share": 0.0,
+    "clash_share": 0.0,
+    "assumed_around": 0.0402,
+    "dropped_because": [],
+    "checked_px": 246877,
+    "hidden_share": 0.227
+   },
+   {
+    "number": 20,
+    "id": "B21",
+    "looks_like": "I",
+    "shapes": [
+     21
+    ],
+    "ink_px": 13343,
+    "near_test_share": 0.0012,
+    "clash_share": 0.0,
+    "assumed_around": 0.0,
+    "dropped_because": [
+     "within 23 voxels of a test page"
+    ],
+    "checked_px": 225033,
+    "hidden_share": 1.0
+   }
+  ]
+ }
+}
