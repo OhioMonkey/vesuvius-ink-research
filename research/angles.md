@@ -13,7 +13,7 @@
 | [Lilian Devarieux, PR-39 to PR-41](https://github.com/liliandevarieux/vesuvius-841/blob/main/PREREGISTRATIONS.md) | On 0841, training on 6–7 of its letters scored only 0.0075 AUC higher than training on other scrolls. Letters stayed blobs | Older starting model; tiny test |
 | [Nieuwlaar](https://huggingface.co/Nieuwlaar/ink9um-dense-native) | A few labels from one scroll made a good model worse | Didn't keep the old training mix |
 
-**Also found later:** [stichos](https://github.com/lucaswiman/stichos/blob/main/EXPERIMENTS.md) tested 1, 3, 10 and about 50–100 letters on Scroll 1 with a weak model. Three helped in all 7 areas; one was unreliable. We now test this with a strong model and blending: [step2-plan.md](step2-plan.md).
+**Also found later:** [stichos](https://github.com/lucaswiman/stichos/blob/experiments/EXPERIMENTS.md) tested 1, 3, 10 and about 50–100 letters on Scroll 1 with a weak model. Three helped in all 7 areas; one was unreliable. We now test this with a strong model and blending: [step2-plan.md](step2-plan.md).
 
 **The pattern:** weak models gain from a few labels. Strong models can lose. So the better question is:
 

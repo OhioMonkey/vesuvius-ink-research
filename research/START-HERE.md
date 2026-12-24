@@ -2,7 +2,7 @@
 
 **Status, 23 December 2026**
 - **Step 1 is approved, up to $2.** It waits until Run 01 is finished and its Pod is terminated. Then Matthias sees the price and says yes before anything is rented.
-- **Step 2 is waiting for a yes.** Nothing has been trained or spent on this project yet.
+- **Step 2 is waiting for a yes.** Nothing has been trained or spent on this idea yet. Run 01 is separate and has its own $4 limit.
 
 > **Question: how many labeled letters does an ink model need before training on a new scroll helps, and is blending safer when there are only a few?**
 
@@ -12,7 +12,7 @@
 
 | Who | Letters tested | Result | How ours differs |
 |---|---|---|---|
-| [stichos](https://github.com/lucaswiman/stichos/blob/main/EXPERIMENTS.md), the closest | 1, 3, 10 and about 50–100 | 1 letter was unreliable. 3 helped in all 7 areas. 10 gave most of the gain | Its letters came from another model's map, not a person. Weak starting model, Scroll 1 only, no blending in that test |
+| [stichos](https://github.com/lucaswiman/stichos/blob/experiments/EXPERIMENTS.md), the closest | 1, 3, 10 and about 50–100 | 1 letter was unreliable. 3 helped in all 7 areas. 10 gave most of the gain | Its letters came from another model's map, not a person. Weak starting model, Scroll 1 only, no blending in that test |
 | [Lilian Devarieux](https://github.com/liliandevarieux/vesuvius-841/blob/main/PREREGISTRATIONS.md) (PR-41) | 0, 6–7 and 13 | Tiny gain in finding ink; letter shapes got worse | Older starting model, one 5-letter test page, no blending |
 | [khj1222](https://github.com/khj1222/vesuvius-challenge/blob/main/docs/15_loso_cross_scroll.md) | Counted area, not letters | Half the labels kept 89% of the gain | Older starting model, no blending |
 
