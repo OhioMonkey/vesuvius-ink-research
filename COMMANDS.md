@@ -128,3 +128,16 @@ Saving the build and watching (on the Mac):
 rsync -a vpod:/root/build-cache/ ~/scrolls/build-cache/villa-61a1a0b/
 scripts/train_watch.sh 5000
 ```
+
+## 2026-12-24: predictions and shutdown
+
+```bash
+# on the Mac
+scripts/train_watch.sh 10000; scripts/train_watch.sh 15000; scripts/finish_watch.sh
+uv run --no-project --with numpy --with tifffile --with imagecodecs --with pillow python scripts/make_images.py ~/scrolls/run-01 <folder with ink.tif and mask.tif> ~/scrolls/run-01/previews
+shasum -a 256 -c POD_SHA256SUMS
+# on the Pod, in tmux
+uvx --from huggingface_hub python /root/scripts/fetch_manifest.py /root/manifests/level3.tsv /root/manifests/roi.tsv && bash /root/scripts/05_predict.sh
+```
+
+Runpod: `delete-pod u1ld143ea9gw2o`, `list-pods` (none), `get-balance` ($8.60).

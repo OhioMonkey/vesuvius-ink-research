@@ -1,6 +1,6 @@
 # Costs
 
-**Limit for run 01: $4. Pod running since 9:19 PM on 2026-12-23 at about $0.284/hour.**
+**Limit for run 01: $4. Final cost: $1.40.**
 
 Prices seen on 2026-12-23 (Secure Cloud, On-Demand). Disk is 100 GB at $0.10/GB/month, about $0.014/hour.
 
@@ -17,3 +17,4 @@ Prices seen on 2026-12-23 (Secure Cloud, On-Demand). Disk is 100 GB at $0.10/GB/
 | 2026-12-23 10:14 PM | Setup finished, 55 minutes | about $0.26 so far |
 | 2026-12-23 10:14 PM | Estimate for all of Run 01, with 1 hour for prediction and copying | about $1.58 |
 | 2026-12-23 11:08 PM | Training at 5,240 of 20,000 iterations | about $0.52 so far |
+| 2026-12-24 2:18 AM | Pod terminated after about 5 hours. Balance $10.00 to $8.60 | **$1.40 total** |

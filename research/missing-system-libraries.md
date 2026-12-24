@@ -102,3 +102,5 @@ The full folder doesn't fit on a 100 GB disk with the software installed. For tr
 ## Result, 10:08 PM: the install works
 
 Problems 2, 3 and 4 are fixed. The full recipe is in `scripts/01_setup_pod.sh`: the system libraries, a cap on build jobs, `CUDAARCHS=86`, and skipping the two unneeded packages. The final install ran with 8 jobs, because only one package was left to build. PyTorch sees the RTX A5000, and the 2.5D training and prediction code imports correctly.
+
+**Correction to problem 5 (2026-12-24):** prediction also needs level 3 of the image (1.14 GB), even at full size. `infer.py` uses it to find papyrus. Without it, the output is completely blank, with only a warning in the log. Training doesn't need it.

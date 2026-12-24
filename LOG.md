@@ -116,3 +116,12 @@ Newest entry last. Times are Pacific.
 
 - Copied `ckpt_015000.pth` to the Mac; its SHA-256 matches the Pod's copy.
 - `scripts/finish_watch.sh` now waits for the final checkpoint and the predictions, then copies them.
+
+## 2026-12-24, 2:20 AM: Run 01 finished
+
+- **1:37 AM:** all 20,000 iterations done, no errors. Average loss over the last iterations: about 0.09.
+- **What went wrong:** the first predictions were completely blank and took only seconds. Cause: I had skipped the small image copies, but the predictor reads level 3 to find where there is papyrus. Missing files read as blank, so it skipped everything. The chunk check only covered training. Fetched level 3 (1,634 files, 1.14 GB), checked sizes, and ran it again.
+- **Lesson:** a missing file can look like blank papyrus. Check what each step reads, not just training.
+- **Result:** clear letters. In the final area, 93% of labelled ink and 4% of labelled blank papyrus were marked as ink. These are training labels, so this is not a test score. Letter-like shapes also appear where there were no labels.
+- **2:18 AM:** 31 files matched the Pod's checksums and opened. Terminated the Pod; no Pods are running. Cost: $1.40.
+- **Full notes:** `results/run-01/notes.md`.
