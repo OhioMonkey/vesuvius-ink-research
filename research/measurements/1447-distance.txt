@@ -1,0 +1,8 @@
+PHerc. 1447 pages w058 and w060, 8.64 um voxels, measured from the published tifxyz surfaces (23 Dec 2026).
+Nearest-vertex distances; grid step is 4 voxels, so true gaps can be up to about 3 voxels smaller.
+Whole pages:      median 26 voxels (227 um); 4.7% of w058 within 15 voxels; 0.13% within 5; closest 0.2
+Checked areas:    closest 14 voxels (122 um); 1% within 19.5; median 188
+Inked labels:     closest 15 voxels (129 um)
+Checked area within 17 voxels of the other page's checked area: 0.2% (w058), 0.3% (w060); within 23: 4.8%, 5.7%
+Big ink shapes partly within 23 voxels: w058 4 of 9 (4-9% of each); w060 2 of 8 (21% and 27%)
+(Diagonal pixels joined here, so w060 has 8 big shapes; without joining it has 9.)

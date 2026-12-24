@@ -1,6 +1,6 @@
 # How a student could win at one narrow thing
 
-**Honest answer:** we can't realistically beat the best general ink readers. We might beat *normal fine-tuning* when only a few letters are available. My guess is a 1 in 3 chance of a real gain over the unchanged model.
+**Honest answer:** we can't realistically beat the best general ink readers. We might beat *normal fine-tuning* when only a few letters are available. My guess is a 1 in 4 chance that blending beats both the unchanged model and normal fine-tuning.
 
 **False ink** below means: the share of a blank page (0139 w053) marked as ink, at the setting where 80% of the real ink on another 0139 page (w047) is found. Lower is better.
 
@@ -25,15 +25,14 @@ Scores from different rows are **not** directly comparable. The authors used dif
 
 **Second baseline:** normal fine-tuning of Argus V3 with the same letters.
 
-**Reproduce it first:**
+**Reproduce it first, on 1447 only:**
 1. Download Argus V3 and check its published SHA-256 code.
-2. Get the same five native segments: 0841 (3) and 1447 (w058, w060).
+2. Get 1447 w058 and w060 with their labels.
 3. Use the card's settings: 256 px tiles and 8 turned or flipped copies averaged.
-4. Resample the 0841 labels onto the 9.366 µm scan, as the card describes. This step is easy to get wrong.
-5. Score AUC inside the checked area only.
-6. **Pass:** each segment is within 0.01 AUC of [the card](https://huggingface.co/ruiconte/argus-v3). Otherwise fix the setup before training. The 0.01 limit is my choice.
+4. Score AUC inside the checked area only.
+5. **Pass:** we get [the card's](https://huggingface.co/ruiconte/argus-v3) 0.860 and 0.791 when rounded, or can explain the difference.
 
-The three 0841 scores will be visible here. That's fine: they are already public, and we make no choices from them.
+We don't run 0841 here. It stays closed until the final test.
 
 ## 3. Where big teams are weak
 
@@ -52,7 +51,7 @@ Costs are estimates at $0.284/h. "New" means letters from the target scroll.
 
 | Rank | Change | Why it might work | Tried before? | Cheapest test | Cost | Quit if |
 |---:|---|---|---|---|---:|---|
-| 1 | **Mix weights:** 25, 50 or 75% new | [Kept old skills](https://arxiv.org/abs/2109.01903) in image models | Half-and-half by [ScribblePU](https://github.com/DomRusso2/scribble-pu), without target letters | Reuse finished fine-tunes; no new training | ~$1 | Best mix gains under 0.01 AUC on 1447 |
+| 1 | **Mix weights:** 25, 50 or 75% new | [Kept old skills](https://arxiv.org/abs/2109.01903) in image models | Yes, on a 3D model: [the blend scored below normal tuning](https://github.com/Jonathan8520/vesuvius-3d-ink-labels/blob/main/docs/report.md) on the target scroll, but was safer elsewhere | Reuse finished fine-tunes; no new training | ~$1 | The best mix doesn't pass the seed bar on 1447 |
 | 2 | **Train only the decoder** | Fewer parts can be damaged | [ScribblePU](https://github.com/DomRusso2/scribble-pu), one seed | 6 runs on 1447 | ~$2 | No better than change 1 |
 | 3 | **ScribblePU loss** | Unmarked ink isn't taught as blank | Yes, one seed; not with target letters on Argus | 6 runs on 1447 | ~$2 | False ink rises over 1 point |
 | 4 | **Average three seeds** that share one start | [Argus V3](https://huggingface.co/ruiconte/argus-v3) was made this way | Yes, but not with few letters | Reuse finished runs | ~$0.50 | No better than the middle seed |
@@ -66,42 +65,12 @@ Costs are estimates at $0.284/h. "New" means letters from the target scroll.
 | 4. Average seeds | Medium | Very low | Medium |
 | 5. More blank | Low to medium | Low | High |
 
-## 5. What "better" means (fixed before we run anything)
+## 5. What "better" means, and 6. the plan
 
-**Main score:** mean AUC over the unseen test segments.
-
-We win only if **all** of these are true on 0841:
-1. The average of 3 seeds beats unchanged Argus V3 by **at least 0.02 AUC**.
-2. **All 3 seeds** beat it.
-3. It also beats normal fine-tuning.
-4. False ink on blank papyrus rises by **no more than 1 point**.
-5. When we redraw the test letters at random 1,000 times, at least 95% of the redraws still show a gain.
-
-**Why 0.02?** Three seeds of a similar fine-tune differed by 0.010–0.013 on the average of the three 0841 segments ([PR-48](https://github.com/liliandevarieux/vesuvius-841/blob/main/PREREGISTRATIONS.md)). A smaller gain could be luck.
-
-**Extra luck check:** train once with the letter shapes moved onto blank papyrus. That should *not* help.
-
-**Limit:** 13 test letters can support only a careful claim.
-
-## 6. Four-week plan
-
-**Fixed split**
-- **Practice:** 1447. Train on w058 and test on w060, then swap.
-- **Hidden final:** 0841. Train on segment B (5 letters), test on w00 and segment A (13 letters). Mask the small area where B passes close to w00. Don't train on w00 or A for this test, because they nearly touch each other.
-- **Blank test:** 0139 w053, the page Reader V3 used.
-
-| Week | Do | GPU hours | Stop or go |
-|---|---|---:|---|
-| 1 | Finish Run 01. Reproduce the five Argus V3 scores. Write the plan and rules in GitHub with a date | 6–8 | Go if scores match within 0.01 |
-| 2 | **Can letters help at all?** Normal fine-tune with all ~9 letters: 2 directions × 3 seeds = 6 runs. Save at 0, 100, 250, 500, 1,000 steps | 6–8 | See below |
-| 3 | Test the weight mixes on those runs. Then repeat with only 3 letters (6 runs), and one moved-letters check. Choose **one** recipe and lock it | 9–12 | Go if the locked recipe gains 0.01 or more on 1447 |
-| 4 | Run the locked recipe on 0841 with 3 seeds, **once**. Make pictures, write up, release | 6–8 | Report the result, good or bad |
-
-**Week 2 decision:** if every checkpoint *and* every weight mix gains less than 0.01, stop. Switch to "fewer false letters" and publish the short negative result.
-
-**Total:** about 27–36 GPU hours, or $8–10. Keep $15 aside for mistakes. A new Pod needs your OK first.
-
-**One change at a time:** weeks 2 and 3 change only the mix, then only the number of letters. ScribblePU and decoder-only wait for a second project.
+**These two parts now live in [START-HERE.md](START-HERE.md)**, so there is only one set of rules. The main changes:
+- The bar comes from the spread between 5 seeds, not a fixed 0.01 or 0.02.
+- We compare the original, normal tuning and the blend.
+- 0841 stays closed until the final test.
 
 ## 7. What would make it good enough for a Progress Prize?
 

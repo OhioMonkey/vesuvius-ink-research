@@ -63,6 +63,8 @@ Total: 28 segments, about 126 cm². Almost 90% is from two scrolls.
 
 **1447: the best practice scroll.** The same models never trained on it, and it has the scan type (8.64 µm, 116 keV) used by [11 of the 22 First Letters scrolls](https://github.com/DomRusso2/reader-v2).
 
+**How separate are the 1447 pages?** w058 and w060 are neighbouring layers, typically 26 voxels (0.23 mm) apart. Their checked areas never come closer than 14 voxels ([measured](measurements/1447-distance.txt)).
+
 **My pick:** practise on 1447, then test once on 0841. This works with Reader V3 or Argus V3, not with HercUeNet.
 
 ## Traps in the files
