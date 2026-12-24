@@ -2,7 +2,9 @@
 
 Training ink detection models for the [Vesuvius Challenge](https://scrollprize.org), which reads burned Roman scrolls from X-ray scans.
 
-**Status:** Run 01 is finished and worked: clear letters for $1.40. See [the notes](results/run-01/notes.md) and [the comparison picture](previews/run-01/previews_compared.png).
+**Status:** Step 2 is finished: 30 runs on how many labeled letters a model needs. The prediction was half right. See [the results](results/step-02/README.md).
+
+Run 01 is finished and worked: clear letters for $1.41. See [the notes](results/run-01/notes.md) and [the comparison picture](previews/run-01/previews_compared.png).
 
 | Where | What |
 |---|---|

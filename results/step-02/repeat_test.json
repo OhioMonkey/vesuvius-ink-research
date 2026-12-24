@@ -1,0 +1,13 @@
+{
+ "identical": true,
+ "difference_vs_learned": 0.0,
+ "seconds": 13.1,
+ "gpu": "NVIDIA RTX PRO 4000 Blackwell",
+ "max_gpu_gb": 3.444539392,
+ "torch": "2.8.0+cu128",
+ "cuda": "12.8",
+ "numpy": "2.1.2",
+ "zarr": "2.18.7",
+ "scipy": "1.18.1",
+ "python": "3.12.3"
+}

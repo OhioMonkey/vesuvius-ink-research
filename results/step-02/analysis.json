@@ -1,0 +1,183 @@
+{
+ "gain_over_original": {
+  "normal": {
+   "1": {
+    "per_seed": [
+     -0.01806,
+     0.01576,
+     -0.00199,
+     -0.00828,
+     -0.00055
+    ],
+    "mean": -0.0026237308979034425,
+    "bar": 0.011758047859898183,
+    "share_of_redraws_above_zero": 0.279,
+    "real_gain": false
+   },
+   "3": {
+    "per_seed": [
+     0.0133,
+     0.02756,
+     0.00673,
+     0.01027,
+     0.0126
+    ],
+    "mean": 0.014089906215667724,
+    "bar": 0.007554480615757895,
+    "share_of_redraws_above_zero": 0.999,
+    "real_gain": true
+   },
+   "all": {
+    "per_seed": [
+     0.02105,
+     0.02022,
+     0.0242,
+     0.02067,
+     0.0199
+    ],
+    "mean": 0.02120727300643921,
+    "bar": 0.0016408613467978372,
+    "share_of_redraws_above_zero": 1.0,
+    "real_gain": true
+   }
+  },
+  "blend50": {
+   "1": {
+    "per_seed": [
+     -0.00177,
+     0.01739,
+     0.01311,
+     0.00735,
+     0.00916
+    ],
+    "mean": 0.009048640727996826,
+    "bar": 0.006818562278881285,
+    "share_of_redraws_above_zero": 0.999,
+    "real_gain": true
+   },
+   "3": {
+    "per_seed": [
+     0.01263,
+     0.01941,
+     0.01264,
+     0.01018,
+     0.01665
+    ],
+    "mean": 0.014302897453308105,
+    "bar": 0.0034953080722222186,
+    "share_of_redraws_above_zero": 1.0,
+    "real_gain": true
+   },
+   "all": {
+    "per_seed": [
+     0.01668,
+     0.01631,
+     0.01831,
+     0.01642,
+     0.01612
+    ],
+    "mean": 0.016766637563705444,
+    "bar": 0.0008435213558570861,
+    "share_of_redraws_above_zero": 1.0,
+    "real_gain": true
+   }
+  }
+ },
+ "training_helps": {
+  "1": true,
+  "3": true,
+  "all": true
+ },
+ "prediction": {
+  "few_letters_blend_minus_normal": {
+   "per_seed": [
+    0.00781,
+    -0.00326,
+    0.01051,
+    0.00777,
+    0.00688
+   ],
+   "mean": 0.005942681431770324,
+   "bar": 0.005052306312220837,
+   "share_of_redraws_above_zero": 0.985,
+   "real_gain": true
+  },
+  "all_letters_normal_minus_blend": {
+   "per_seed": [
+    0.00437,
+    0.00392,
+    0.00588,
+    0.00425,
+    0.00378
+   ],
+   "mean": 0.004440635442733765,
+   "bar": 0.0007995562190473285,
+   "share_of_redraws_above_zero": 0.9,
+   "real_gain": false
+  },
+  "few": "passes",
+  "more": "can't tell",
+  "verdict": "half right"
+ },
+ "blending_safer": {
+  "1": {
+   "worst_seed_blend": 0.8237459659576416,
+   "worst_seed_normal": 0.8074618279933929,
+   "false_ink_blend": 0.2904388728771384,
+   "false_ink_normal": 0.3169407933216804,
+   "safer": true
+  },
+  "3": {
+   "worst_seed_blend": 0.835701048374176,
+   "worst_seed_normal": 0.8322483897209167,
+   "false_ink_blend": 0.2883412523387921,
+   "false_ink_normal": 0.28524200609191175,
+   "safer": false
+  },
+  "all": {
+   "worst_seed_blend": 0.8416351974010468,
+   "worst_seed_normal": 0.8454131186008453,
+   "false_ink_blend": 0.2780326737969038,
+   "false_ink_normal": 0.2610834439821762,
+   "safer": false
+  }
+ },
+ "original": {
+  "w058": {
+   "auc": 0.8602378368377686,
+   "false_ink": 0.2544388047185833,
+   "auc_argus_sample": 0.8598001169291557,
+   "bacc": 0.7792446290729671,
+   "dice": 0.6662233521974366
+  },
+  "w060": {
+   "auc": 0.7907969355583191,
+   "false_ink": 0.3979220929220427,
+   "auc_argus_sample": 0.7913902701614683,
+   "bacc": 0.6796659059057755,
+   "dice": 0.5584228433336513
+  }
+ },
+ "extras_mean_auc": {
+  "extra_blend25": {
+   "1": 0.8331568956375122,
+   "3": 0.8347598731517791,
+   "all": 0.8355806350708008
+  },
+  "extra_blend75": {
+   "1": 0.8306370973587036,
+   "3": 0.8412014603614807,
+   "all": 0.8458510935306549
+  },
+  "extra_step100": {
+   "1": 0.8257572114467621,
+   "3": 0.8343433618545533,
+   "all": 0.8410011231899261
+  },
+  "extra_step250": {
+   "1": 0.8219379723072052,
+   "3": 0.838948768377304,
+   "all": 0.8438875377178192
+  }
+ }
+}

@@ -26,21 +26,21 @@ Matthias's project website reads this file. Each session edits only its own sect
 
 ## Runs (CodeBot)
 
-**Updated:** 2026-12-24 13:14 Pacific
+**Updated:** 2026-12-24 14:53 Pacific
 
 ### Now
-- Step 2 is running on one Pod: an RTX PRO 4000 at about $0.577 an hour, since 12:37 PM on December 24.
-- 2 of 30 runs are done, at about 5 minutes each. The rest should finish around 3:45 PM.
-- The tiny test and the baseline both passed: the original Argus V3 scores 0.860 and 0.791, as published.
+- Step 2 is finished: all 30 runs are done, and the prediction is half right.
+- With few letters, the blend beat normal training. With all letters we can't tell: normal led in all 5 seeds but missed the locked rule.
+- With 1 letter, only the blend helped. With 3 or all, both helped.
+- No Pods are running. The files were checked on the Mac first. Full results are in [results/step-02](results/step-02/README.md).
 
 ### Next
-- Finish the other 28 runs, check the files on the Mac, and terminate the Pod.
-- Then work out the answer with the rules locked in the plan, and report every run.
+- Matthias and the research session read the results and decide on the next step.
 
 ### Blocked
-- Nothing.
+- A Greek reader's check of the letter outlines, before sharing the result widely.
 
 ### Spent
 - Run 01: $1.41.
 - Step 1: $0.
-- Step 2: about $0.35 so far. New estimate: about $2.04 in total, limit $10.
+- Step 2: $1.27 of the $10 limit. A last charge of a few cents may still arrive.

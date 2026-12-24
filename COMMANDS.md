@@ -173,3 +173,13 @@ python step2_tiny_test.py $ARGS; python step2_check_old.py; python step2_run.py 
 ARGS="--weights /root/argus-v3.pth --letters /root/letters --out /root/runs --price 0.577 --pod_start 1798144675 --limit 10"
 scripts/step2_copy.sh                                                                    # on the Mac
 ```
+
+Step 2 finish, on the Mac:
+
+```bash
+# final rsync, then sha256 of all 282 files on both sides, compared with diff
+~/scrolls/step-01/venv/bin/python scripts/step2_analyse.py ~/scrolls/step-02/runs configs/step-02 ~/scrolls/step-01/data ~/scrolls/step-02/analysis/results.json
+~/scrolls/step-01/venv/bin/python scripts/step2_report.py ~/scrolls/step-02/runs configs/step-02 ~/scrolls/step-01/data results/step-02
+```
+
+Runpod: `delete-pod 5diaq9312tf167`, `list-pods` (none), `get-balance` ($27.3194).

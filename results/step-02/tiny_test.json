@@ -1,0 +1,34 @@
+{
+ "checks": {
+  "1 letters: only chosen letters can train": true,
+  "1 letters: 40 real patches, no hidden or left-out pixel": true,
+  "1 letters: batch is 8": true,
+  "1 letters: same seed repeats exactly": true,
+  "1 letters: flipping hidden labels changes nothing": true,
+  "1 letters: flipping a chosen label changes the model": true,
+  "1 letters: training changes the model": true,
+  "3 letters: only chosen letters can train": true,
+  "3 letters: 40 real patches, no hidden or left-out pixel": true,
+  "3 letters: batch is 8": true,
+  "3 letters: same seed repeats exactly": true,
+  "3 letters: flipping hidden labels changes nothing": true,
+  "3 letters: flipping a chosen label changes the model": true,
+  "3 letters: training changes the model": true,
+  "0% blend: weights identical": true,
+  "0% blend: score and every pixel identical": true
+ },
+ "original": {
+  "auc": 0.8602378368377686,
+  "false_ink": 0.2544388047185833,
+  "auc_argus_sample": 0.8598001169291557,
+  "bacc": 0.7792446290729671,
+  "dice": 0.6662233521974366
+ },
+ "blend0": {
+  "auc": 0.8602378368377686,
+  "false_ink": 0.2544388047185833,
+  "auc_argus_sample": 0.8598001169291557,
+  "bacc": 0.7792446290729671,
+  "dice": 0.6662233521974366
+ }
+}

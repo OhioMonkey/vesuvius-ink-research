@@ -172,3 +172,15 @@ Newest entry last. Times are Pacific.
 - 7.5 and 2.9 minutes, so about 5.2 minutes each on average. 500 training steps take 78 seconds; the rest is scoring six versions.
 - **New estimate: about $2.04 in total**, ending around 3:45 PM. Under $10, so the other 28 runs continue.
 - I looked only at the timing here, not the scores.
+
+## 2026-12-24, 2:52 PM: step 2 finished, prediction half right
+
+- **What happened:** all 30 runs finished at 2:50 PM with no errors and no restarts. No setting, letter or rule was changed after the runs started.
+- **Few letters (1 and 3): blend beats normal.** Passes: +0.0059 against a bar of 0.0051, and above zero in 98.5% of letter redraws.
+- **All letters: can't tell.** Normal beat the blend in all 5 seeds (+0.0044), but only in 90% of redraws. The rule needs 95%.
+- **Training helps** from 1 letter, but at 1 letter only with the blend. Normal training on 1 letter made 7 of 10 runs worse than the original.
+- **Blending is safer** at 1 letter only.
+- **Noticed afterwards, not a locked test:** the blend's win comes from 1 letter. At 3 letters the two are tied.
+- **Checks:** 282 files matched by SHA-256 and all 30 runs opened, then the Pod was terminated. No Pods are running. A second, exact AUC method agrees to 0.000002 on the 62 main maps.
+- **Cost:** $1.27 by the balance ($28.5855 to $27.3194). A last charge of a few cents may still arrive, as it did after Run 01.
+- **Details:** `results/step-02/`.

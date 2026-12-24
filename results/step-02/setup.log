@@ -1,0 +1,73 @@
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+argus-v3.pth: OK
+w058 (24, 4512, 8184) 949046 3860002
+w060 (24, 4536, 8488) 841460 3231076
+labels extracted in 71 s
+block sampling seed 1
+n0500p2-20250609204953-z_dbg_gen_00612 244 tiles 0.09 GB 80 s
+n0500p2-20250611132918-z_dbg_gen_00302_inp_hr 234 tiles 0.09 GB 88 s
+n0500p2-20250611133823-z_dbg_gen_00130_inp_hr 194 tiles 0.07 GB 95 s
+n0500p2-20250611134135-z_dbg_gen_00331_inp_hr 368 tiles 0.14 GB 109 s
+n0500p2-20250611153340-z_dbg_gen_00275 151 tiles 0.06 GB 116 s
+n0500p2-20250611153346-z_dbg_gen_00286_inp_hr 265 tiles 0.11 GB 125 s
+n0500p2-20250611153347-z_dbg_gen_00105_inp_hr 152 tiles 0.06 GB 132 s
+n0500p2-20250611154256-z_dbg_gen_00354_inp_hr 410 tiles 0.17 GB 146 s
+n0500p2-20250611161023-z_dbg_gen_00205_inp_hr 34 tiles 0.01 GB 149 s
+n0500p2-20250611161415-z_dbg_gen_00411_inp_hr 310 tiles 0.13 GB 163 s
+n0500p2-20250611170257-z_dbg_gen_00308_inp_hr 489 tiles 0.2 GB 181 s
+n0500p2-20250611171318-z_dbg_gen_00440_inp_hr 187 tiles 0.07 GB 188 s
+n0500p2-20250611171745-z_dbg_gen_00225_inp_hr 193 tiles 0.07 GB 197 s
+n0500p2-20250611172135-z_dbg_gen_00346_inp_hr 338 tiles 0.14 GB 208 s
+n0500p2-20250611173014-z_dbg_gen_00506_inp_hr 327 tiles 0.13 GB 219 s
+n0500p2-20250628074500-500P2_front 659 tiles 0.27 GB 241 s
+n0500p2-20250716055227-z_dbg_gen_00260_inp_hr 98 tiles 0.03 GB 246 s
+n0500p2-20250716055228-z_dbg_gen_00333_inp_hr 110 tiles 0.04 GB 252 s
+n0343p-20250511003658-tifxyz 116 tiles 0.06 GB 259 s
+n0343p-20250902170435--5_b2 196 tiles 0.09 GB 266 s
+n0343p-20250902170441--4_b2 205 tiles 0.1 GB 273 s
+n0343p-20250902170447--3_b2 207 tiles 0.09 GB 283 s
+n0343p-20250902171202--2_b2 139 tiles 0.07 GB 289 s
+n0343p-20250902171204--1_b2 151 tiles 0.07 GB 297 s
+n0009b-20250510172804 733 tiles 0.36 GB 325 s
+n0009b-20250511200236 253 tiles 0.12 GB 338 s
+n0009b-20250919064353 722 tiles 0.32 GB 468 s
+n0009b-20250919123506 1014 tiles 0.49 GB 501 s
+n0009b-20250919124722 745 tiles 0.35 GB 525 s
+n0009b-20250919124917 663 tiles 0.31 GB 550 s
+n0009b-20250919125302 693 tiles 0.31 GB 575 s
+n0009b-20250919125605 1084 tiles 0.51 GB 610 s
+n0009b-20250919130642 613 tiles 0.28 GB 631 s
+n0009b-20250919131352 970 tiles 0.47 GB 664 s
+n0009b-20250919131642 280 tiles 0.12 GB 675 s
+n0009b-20250919132115 1065 tiles 0.51 GB 805 s
+n0009b-20250919135433 793 tiles 0.38 GB 833 s
+n0009b-20250919135915 713 tiles 0.33 GB 859 s
+native data ready: 7.2 GB in 859 s
+6.3G	/root/data
+overlay          50G  7.8G   43G  16% /
+Thu Dec 24 20:54:24 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.112.13             Driver Version: 595.112.13     CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA RTX PRO 4000 Blac...    On  |   00000000:82:00.0 Off |                    0 |
+| 30%   28C    P8              5W /  145W |       2MiB /  24467MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+8
+               total        used        free      shared  buff/cache   available
+Mem:             125          64          50           0          11          61
+2.8.0+cu128 NVIDIA RTX PRO 4000 Blackwell
+SETUP OK
+exit 0

@@ -20,3 +20,5 @@ Prices seen on 2026-12-23 (Secure Cloud, On-Demand). Disk is 100 GB at $0.10/GB/
 | 2026-12-24 2:18 AM | Pod terminated after about 5 hours. Balance $10.00 to $8.60 | **$1.40 total** |
 | 2026-12-24 noon | Balance now $8.5855: a last small charge arrived after shutdown | **Run 01 is $1.41** |
 | 2026-12-24 noon | Step 1 prepared on the Mac | $0 |
+| 2026-12-24 12:37 PM | Step 2 Pod started: RTX PRO 4000, about $0.577/hour with a 50 GB disk. Balance $28.5855 | running |
+| 2026-12-24 2:52 PM | Step 2 Pod terminated after about 2.2 hours. Balance $27.3194. A last charge of a few cents may still arrive | **Step 2 is $1.27** of the $10 limit |
