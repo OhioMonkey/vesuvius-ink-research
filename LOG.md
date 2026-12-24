@@ -106,3 +106,8 @@ Newest entry last. Times are Pacific.
 - **Name check:** Hugging Face search showed no model, dataset or Space called Tephra. GitHub has 144 repos with "tephra" in the name. None of those I looked at is an ink detection or other released AI model, but some are AI apps. I didn't open all 144.
 - **Unchanged:** the `run-01` folders, file names, configs and scripts.
 - **Credit:** the Vesuvius Challenge [tutorial](https://scrollprize.org/tutorial5), [villa code](https://github.com/ScrollPrize/villa) and [scroll data](https://scrollprize.org/data).
+
+## 2026-12-23, about midnight: 10,000 iterations
+
+- Copied `ckpt_010000.pth` to the Mac; its SHA-256 matches the Pod's copy.
+- No errors. Average loss over each 1,000 iterations: 0.59 at the start, 0.42 from 5,000, 0.30 from 8,000. This is only on the labelled training areas.
