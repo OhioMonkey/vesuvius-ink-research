@@ -184,3 +184,11 @@ Newest entry last. Times are Pacific.
 - **Checks:** 282 files matched by SHA-256 and all 30 runs opened, then the Pod was terminated. No Pods are running. A second, exact AUC method agrees to 0.000002 on the 62 main maps.
 - **Cost:** $1.27 by the balance ($28.5855 to $27.3194). A last charge of a few cents may still arrive, as it did after Run 01.
 - **Details:** `results/step-02/`.
+
+## 2026-12-24, late afternoon: Tephra v1 planned, Tephra v0 not scored on 1447
+
+- **Tephra v1:** wrote `research/tephra-v1-plan.md`. Start from Argus V3, three stages, up to $15, first stage limit $3. Nothing rented or trained. Waiting for Matthias's yes.
+- **Why Argus V3:** Reader V5 is probably stronger, but it trained on 0846A and its training code isn't public.
+- **Tephra v0 on 1447:** checked the settings and did not score it. It learned from 2.4 µm scans with 64 layers. The 1447 pages are 8.64 µm with 24 layers, and no sharper public scan exists. A score would measure the wrong input, not the model.
+- **Fairer test, not run:** the held-out area of 1667 page w029, which has a 2.4 µm scan.
+- **Cost:** $0.

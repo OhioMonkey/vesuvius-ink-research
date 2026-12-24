@@ -25,21 +25,23 @@ Matthias's project website reads this file. Each session edits only its own sect
 
 ## Runs (CodeBot)
 
-**Updated:** 2026-12-24 14:53 Pacific
+**Updated:** 2026-12-24 15:18 Pacific
 
 ### Now
-- Step 2 is finished: all 30 runs are done, and the prediction is half right.
-- With few letters, the blend beat normal training. With all letters we can't tell: normal led in all 5 seeds but missed the locked rule.
-- With 1 letter, only the blend helped. With 3 or all, both helped.
-- No Pods are running. The files were checked on the Mac first. Full results are in [results/step-02](results/step-02/README.md).
+- The Tephra v1 plan is ready: [research/tephra-v1-plan.md](research/tephra-v1-plan.md). It starts from Argus V3 and has three stages, up to $15.
+- Tephra v0 was not scored on 1447. It learned from 2.4 µm scans, and 1447 only has scans about 3.6 times coarser, so the score wouldn't be fair.
+- Step 2 is finished: the prediction was half right. [Results](results/step-02/README.md).
+- No Pods are running.
 
 ### Next
-- Matthias and the research session read the results and decide on the next step.
+- If Matthias says yes: prepare stage 1 of Tephra v1, about $1.60 with a $3 limit.
+- Possible fair test for Tephra v0: the held-out area of 1667 page w029.
 
 ### Blocked
-- A Greek reader's check of the letter outlines, before sharing the result widely.
+- Matthias's yes to stage 1 and to the Pod price.
 
 ### Spent
 - Run 01: $1.41.
 - Step 1: $0.
 - Step 2: $1.27 of the $10 limit. A last charge of a few cents may still arrive.
+- Tephra v1: $0 of $15.
