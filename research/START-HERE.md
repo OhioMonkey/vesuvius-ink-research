@@ -13,7 +13,7 @@
 | Run 01 | CodeBot's tutorial run. It made **Tephra v0** | Finished, $1.41, Pod terminated |
 | 1 | Reproduce Argus V3's two 1447 scores | **Done and checked.** 0.860 and 0.791, on the Mac, $0. [Results](../results/step-01/README.md) |
 | 2 | 30 runs on 1447 only | **Done and checked.** Prediction half right, $1.27. [Results](../results/step-02/README.md) · [my check](step2-check.md) |
-| 3 | Training length and harmful blends, on PHerc. 0846A | **Proposed, not locked.** 44 runs, about 7.4 hours and $4.25. Waiting for Matthias's yes. [Plan](step3-plan.md) |
+| 3 | Training length and harmful blends, on PHerc. 0846A | **Approved, being prepared, not locked yet.** Limit $5. Nothing rented. [Plan](step3-plan.md) |
 | Later | One final test on 0841 | Not approved. 0841 stays closed |
 
 No Pods are running, and 0841 is still closed.
@@ -35,10 +35,20 @@ Made from step 2's saved predictions, after the question changed, so it can't co
 - Worse than normal tuning: mostly with more letters, when normal tuning worked well.
 
 ## What to do next, in order
-1. **Wait for Matthias's yes** to the [step 3 plan](step3-plan.md).
-2. Finish its "Before locking" list: final letters, pages, layer order, seeds and code. Then lock it.
-3. Show the GPU, price, time and total again, and get his yes to rent. Limit $5.
-4. The older idea of confirming the 1-letter result on 0846A is **paused**.
+**Matthias approved the [step 3 plan](step3-plan.md) on 24 December 2026, with these changes:**
+- The expert-read page (the prize sheet) alone decides the verdict. The second page is shown separately.
+- The longest training must really overtrain. Check that on 1447 only, never on 0846A.
+- If fewer than 20 training shapes are left after removing overlaps, tell him **before** locking.
+- Save the exact letters, lengths and seeds before any runs.
+- Go easy on the Mac, because other sessions use it. No training on it.
+- Only one Pod at a time. CodeBot may be using one for Tephra v1, so wait until it's terminated.
+
+**Steps:**
+1. Prepare the letters and page files on the Mac, for free. Work folder: `~/scrolls/step-03`. Final files: `configs/step-03`.
+2. Lock the plan.
+3. Show the GPU, price, time and total. Then wait for his yes to rent.
+
+The older idea of confirming the 1-letter result on 0846A is **paused**.
 
 Matthias also decides whether to post the [Discord draft](discord-draft.md). Never post it for him.
 
