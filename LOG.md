@@ -39,3 +39,7 @@ Newest entry last. Times are Pacific.
 **What went wrong**
 - My first connection command failed because zsh treated a saved command as one word. Fixed with `scripts/pod.sh`.
 - `uv sync --extra models` failed: `Could NOT find SQLite3`. The tutorial doesn't mention that the code now builds C++ parts needing system libraries. Fix: run the repo's own `volume-cartographer/scripts/install_build_deps.sh minimal-build` first. Added to `scripts/01_setup_pod.sh`.
+
+**Update, about 9:30 PM**
+- The library fix worked: the SQLite3 error is gone. The install then failed at a later step, compiling `vc-object-store`, because the Pod ran out of memory (99 out-of-memory kills). Not fixed yet. To try: `CMAKE_BUILD_PARALLEL_LEVEL=4 uv sync --extra models`.
+- Both problems are already reported in villa (open PRs #2984 and #2861), so no new issue was drafted. Details: `research/missing-system-libraries.md`.

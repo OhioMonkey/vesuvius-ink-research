@@ -1,0 +1,59 @@
+# Missing system libraries when installing the tutorial 5 code
+
+Checked 2026-12-23, about 9:30 PM Pacific. Villa commit `61a1a0bdab1d43d57ea4982777254d52e16b697d` (latest `main` at the time).
+
+**Status:** the missing-library error is fixed. The full install has not succeeded yet: it now stops later, out of memory.
+
+## Setup
+
+- Pod image: `runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404` (Ubuntu 24.04.3)
+- Pod: RTX A5000, 50 GB RAM limit, about 7.65 CPUs allowed, but the machine reports 96
+- Command: `uv sync --extra models` in `villa/vesuvius`
+
+## Problem 1: missing library (fixed)
+
+```
+CMake Error at
+/usr/share/cmake-3.28/Modules/FindPackageHandleStandardArgs.cmake:230
+(message):
+  Could NOT find SQLite3 (missing: SQLite3_INCLUDE_DIR SQLite3_LIBRARY)
+  (Required is at least version "3.37")
+...
+*** CMake configuration failed
+help: `vc-object-store` was included because `vesuvius[models]` depends
+      on `vc-object-store`
+```
+
+**Cause:** the command also compiles C++ packages. They need system libraries that `uv` can't install and tutorial 5 doesn't mention.
+
+**Fix:** run this first, from the folder containing `villa`:
+
+```bash
+bash villa/volume-cartographer/scripts/install_build_deps.sh minimal-build
+```
+
+On the second attempt the SQLite3 error was gone and compiling started.
+
+## Problem 2: out of memory (not fixed yet)
+
+The second attempt failed while compiling `vc-object-store`, around step 118 of 241:
+
+```
+c++: fatal error: Killed signal terminated program cc1plus
+*** CMake build failed
+```
+
+The Pod's memory counters show 99 out-of-memory kills. Likely cause: the build starts too many compilers at once because it sees 96 CPUs.
+
+**To try, not tested by us:** `CMAKE_BUILD_PARALLEL_LEVEL=4 uv sync --extra models`. The author of PR #2984 hit the same kind of failure with 32 GB and finished with this setting.
+
+## Already reported in ScrollPrize/villa?
+
+Yes, both problems. Neither fix is in the tutorial on `main` yet.
+
+- [#2984](https://github.com/ScrollPrize/villa/pull/2984), open: adds the library list (including SQLite) and the memory tip to tutorial 5. The project's review bot recommends merging.
+- [#2861](https://github.com/ScrollPrize/villa/pull/2861), open: reports the same SQLite3 error and fixes the package list used by the project's automated tests.
+- [#2569](https://github.com/ScrollPrize/villa/pull/2569), closed unmerged: an earlier tutorial fix using the same install script as ours. A bot closed it after 28 days without a merge.
+- [#2131](https://github.com/ScrollPrize/villa/pull/2131), closed unmerged: an earlier tutorial note about the C++ build.
+
+**Decision:** no issue drafted, since it would be a duplicate. Nothing was posted.
