@@ -8,7 +8,7 @@
 
 | Step | What | State |
 |---|---|---|
-| Run 01 | CodeBot's tutorial run, in another session | Still installing at 9:48 PM |
+| Run 01 | CodeBot's tutorial run, in another session. It makes **Tephra v0** | Training at 11:08 PM, expected to end about 1:45 AM |
 | 1 | Reproduce Argus V3's two 1447 scores | **Approved, up to $2.** Waiting for Run 01 |
 | 2 | 30 runs on 1447 only | **Approved, up to $5.** Starts only if step 1 matches |
 | 3 | One final test on 0841 | Not approved. 0841 stays closed |
@@ -61,6 +61,8 @@ python seg_eval.py --tta 8 --patch 256 --offs 0 \
 - **w058 and w060 are neighbouring layers**, typically 0.23 mm apart. We leave out about 5% of the training pixels to keep them separate.
 - **Letters:** about 10 on w058 and 12 on w060, by eye. 0841 has 18.
 - **Three checks are still open:** the Greek letter count, how the 1447 labels were made, and Argus's training logs.
+
+- **Tephra v0 is the Run 01 model.** It's a practice model trained on one segment of PHerc. Paris. 4 with the settings from the Vesuvius Challenge [tutorial](https://scrollprize.org/tutorial5), using their [code](https://github.com/ScrollPrize/villa) and [data](https://scrollprize.org/data). **Steps 1 and 2 don't use it.** They use Argus V3. Its folder is still called `run-01`.
 
 ## Files
 - **Plan:** [step2-plan.md](step2-plan.md)
