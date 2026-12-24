@@ -30,7 +30,7 @@ Matthias also decides whether to post the [Discord draft](discord-draft.md). Nev
 - Rent nothing without his yes to the price. Never touch CodeBot's Pod.
 - Don't score, map or tune on 0841.
 - The main blend is 50/50. 25% and 75% are extras. Never choose a blend using the test page.
-- Don't edit the locked part of the plan. Add dated notes under "Later changes".
+- Don't edit the locked part of the plan (locked in commit `d31a027`). Add dated notes under "Later changes".
 - Other Claude sessions share this repo. Stage only your own files, by name. Never use `git add -A`. Never delete or rewrite another session's files. Pull before you push. If anything conflicts, stop and ask him.
 - Use simple words, link sources, and write "not verified" when you can't confirm something.
 
