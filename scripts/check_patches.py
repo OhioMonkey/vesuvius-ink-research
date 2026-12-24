@@ -2,14 +2,15 @@
 Finds the trainer's own patches, then checks that every image chunk they read exists with the right size and can be decoded."""
 import json, os, sys
 from concurrent.futures import ThreadPoolExecutor
-import numpy as np, zarr
+import numpy as np
 from vesuvius.ink_detection.training.train import stage_training_request, training_dataset_config
 from vesuvius.ink_detection.data.dataset import InkDataset
 req = stage_training_request(sys.argv[1]); cfg = getattr(req, "config", req)
 ds = InkDataset(training_dataset_config(cfg), do_augmentations=False)
 seg = json.load(open(sys.argv[1]))["datasets"][0]; S = seg["segments"][0]; D = f"{seg['segments_path']}/{S}"
 R = dict((a, int(b)) for a, b in (l.rstrip("\n").split("\t") for l in open(sys.argv[2])))
-vol = zarr.open(f"{D}/{S}.zarr/0", mode="r"); H, W = vol.shape[1:]
+p0 = ds.training_patches[0]; vol = ds._open(p0.image_volume, p0.segment.scale)  # the trainer's own reader
+print("volume", p0.image_volume, vol.shape); H, W = vol.shape[1:]
 need = set()
 for p in ds.training_patches:
     _, y0, x0, _, y1, x1 = p.bbox

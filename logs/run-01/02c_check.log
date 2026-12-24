@@ -1,0 +1,5 @@
+volume /root/ink-dataset/phercparis4/w00_20231016151002/w00_20231016151002.zarr (65, 32249, 51380)
+patches 2710 chunks needed 3534
+result {'ok': 3534}
+label files 8707 bad 0
+CHECK PASSED

@@ -2,7 +2,7 @@
 
 Training ink detection models for the [Vesuvius Challenge](https://scrollprize.org), which reads burned Roman scrolls from X-ray scans.
 
-**Status:** Run 01 is in progress: Pod rented, installing and downloading.
+**Status:** Run 01 is training: 20,000 iterations, started 10:14 PM on 2026-12-23, expected to end about 1:45 AM.
 
 | Where | What |
 |---|---|

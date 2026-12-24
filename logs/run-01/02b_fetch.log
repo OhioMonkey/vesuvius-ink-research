@@ -1,0 +1,7 @@
+05:59:36 /root/manifests/train.tsv to get: 19542 files 5.78 GB
+06:11:03 /root/manifests/train.tsv to get: 0 files 0.0 GB
+VERIFIED /root/manifests/train.tsv 24956 files
+06:11:03 /root/manifests/roi.tsv to get: 1593 files 1.27 GB
+06:11:56 /root/manifests/roi.tsv to get: 0 files 0.0 GB
+VERIFIED /root/manifests/roi.tsv 4050 files
+EXIT 0

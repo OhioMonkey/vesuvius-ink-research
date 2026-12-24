@@ -76,3 +76,14 @@ Newest entry last. Times are Pacific.
 - **Prediction area:** rows 9216 to 17920, columns 14336 to 28672. It holds the labelled letters ΘΗ, Ν, ΓΕΙΝω and Π, plus unlabelled papyrus between and below them.
 - **Install was too slow:** it would have missed 10:15 PM. Restarted it without two large packages the ink code doesn't import. Compiled work in `vc-reader` was kept.
 - **Next, automatic:** import test, chunk check, speed test.
+
+## 2026-12-23, 10:15 PM: setup works, training started
+
+- **Install finished at 10:08 PM.** The A5000 setting (`CUDAARCHS=86`) worked, so the CPU-only fallback wasn't needed. PyTorch 2.12.1 sees the GPU, and the training and prediction code imports without the two skipped packages.
+- **Chunk check passed.** The trainer found 2,710 patches, which read 3,534 image chunks. All exist, have the right size, open correctly and aren't blank. All 8,707 full-size label and mask files are right too.
+- **What went wrong:** the first version of that check crashed because my script used the `zarr` library, which this project doesn't install. It now uses the trainer's own reader. Cost: about 4 minutes.
+- **Speed test:** 1.607 iterations a second with batch size 2 and the tutorial's full patch size. Peak GPU memory reserved: 15.8 GB of 24 GB, so no settings had to be reduced.
+- **Estimate:** about 3.6 hours and $1.03 for 20,000 iterations. All of Run 01: about $1.58.
+- **Started training at 10:14 PM** in tmux with the unchanged tutorial settings, under the approval given earlier.
+- **Saved for next time:** the compiled `vc-reader` package (46 MB) is on the Mac in `~/scrolls/build-cache/villa-61a1a0b/`. It installed and imported in a clean environment on the Pod. `scripts/01c_setup_from_saved.sh` uses it, but that full script hasn't been tried on a new Pod.
+- **Next:** copy a checkpoint and previews every 5,000 iterations, then predict the small area.

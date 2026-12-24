@@ -113,3 +113,18 @@ tmux new-session -d -s fetch "uvx --from huggingface_hub python /root/scripts/fe
 tmux kill-session -t setup       # too slow
 tmux new-session -d -s setup "bash /root/scripts/01_setup_pod.sh > /root/logs/01_setup.log 2>&1"
 ```
+
+Chunk check, speed test and training (on the Pod):
+
+```bash
+uv run --no-sync python /root/scripts/check_patches.py configs/ink_tutorial.json /root/manifests/remote.tsv
+tmux new-session -d -s speed "bash /root/scripts/03_speed_test.sh > /root/logs/03_speed.log 2>&1"
+tmux new-session -d -s train "bash /root/scripts/04_train.sh > /root/logs/04_train.log 2>&1"
+```
+
+Saving the build and watching (on the Mac):
+
+```bash
+rsync -a vpod:/root/build-cache/ ~/scrolls/build-cache/villa-61a1a0b/
+scripts/train_watch.sh 5000
+```

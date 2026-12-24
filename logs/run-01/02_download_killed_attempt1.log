@@ -1,0 +1,5 @@
+Downloading hf-xet (4.2MiB)
+ Downloading hf-xet
+Installed 15 packages in 13ms
+[90mHint: The `hf-cli` skill is not installed. Run `hf skills add -g` to teach your AI agents how to use the `hf` CLI.[0m
+EXIT 137
