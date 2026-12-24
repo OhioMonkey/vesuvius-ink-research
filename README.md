@@ -2,7 +2,7 @@
 
 Training ink detection models for the [Vesuvius Challenge](https://scrollprize.org), which reads burned Roman scrolls from X-ray scans.
 
-**Status:** Run 01 is planned. No GPU has been rented and nothing has been trained yet.
+**Status:** Run 01 is in progress: Pod rented, installing and downloading.
 
 | Where | What |
 |---|---|

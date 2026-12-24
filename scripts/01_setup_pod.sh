@@ -1,10 +1,14 @@
 #!/bin/bash
 # Runs ON THE POD. Installs the tutorial code and checks the GPU.
 set -euo pipefail
+export DEBIAN_FRONTEND=noninteractive
 cd /root
 command -v uv >/dev/null || pip install uv
 [ -d villa ] || git clone https://github.com/ScrollPrize/villa.git
 git -C villa rev-parse HEAD
+# The tutorial doesn't mention these C++ libraries; the villa repo's own script installs them.
+apt-get update -qq
+bash villa/volume-cartographer/scripts/install_build_deps.sh minimal-build
 cd villa/vesuvius
 uv sync --extra models
 uv run --extra models python -c "import torch; print(torch.__version__, '| cuda:', torch.cuda.is_available()); assert torch.cuda.is_available(); print(torch.cuda.get_device_name(0))"

@@ -34,3 +34,34 @@ git config core.hooksPath .githooks
 git add -A && git commit
 gh repo create vesuvius-ink-research --private --source=. --push
 ```
+
+## 2026-12-23: Pod and install
+
+Runpod:
+
+```
+get-gpu-type "NVIDIA RTX A5000" include=AVAILABILITY product=POD
+create-pod   name=vesuvius-run-01 image=runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404
+             cloud=SECURE gpu="NVIDIA RTX A5000" x1 minCudaVersion=12.8 disk=100
+             ports=22/tcp startSsh=true startJupyter=false env PUBLIC_KEY=<Mac public key>
+get-pod      u1ld143ea9gw2o
+```
+
+On the Mac (`scripts/pod.sh` runs a command on the Pod over SSH):
+
+```bash
+scp scripts/*.sh vpod:/root/scripts/
+scp configs/*.json vpod:/root/villa/vesuvius/configs/
+```
+
+On the Pod:
+
+```bash
+nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader
+tmux new-session -d -s setup    "bash /root/scripts/01_setup_pod.sh > /root/logs/01_setup.log 2>&1"       # failed: no SQLite3
+tmux new-session -d -s download "bash /root/scripts/02_download_segment.sh > /root/logs/02_download.log 2>&1"
+mv /root/logs/01_setup.log /root/logs/01_setup_failed_attempt1.log
+tmux new-session -d -s setup    "bash /root/scripts/01_setup_pod.sh > /root/logs/01_setup.log 2>&1"       # with system libraries
+```
+
+Smaller look-around commands (`ls`, `grep`, `tail`, `du`) were used to read the villa code and check progress.

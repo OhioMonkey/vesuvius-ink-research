@@ -25,3 +25,17 @@ Newest entry last. Times are Pacific.
 **Proposed instead:** RTX A5000 (24 GB), about $0.284 an hour with a 100 GB disk.
 
 **Next:** Matthias approves or rejects the RTX A5000 Pod.
+
+## 2026-12-23: Run 01, renting the Pod and installing
+
+**Approved:** Matthias said yes to the RTX A5000 at about $0.284 an hour.
+
+**What we did**
+- 9:19 PM: created Pod `vesuvius-run-01` (`u1ld143ea9gw2o`, data center CA-MTL-1): 1x RTX A5000 24 GB, 9 vCPUs, 50 GB RAM, 100 GB container disk, no persistent storage, no Jupyter.
+- Started the code install and the dataset download side by side, in separate tmux sessions, to save paid time.
+- Tutorial code version: villa commit `61a1a0bdab1d43d57ea4982777254d52e16b697d`.
+- Wrote the speed test, training and copy scripts.
+
+**What went wrong**
+- My first connection command failed because zsh treated a saved command as one word. Fixed with `scripts/pod.sh`.
+- `uv sync --extra models` failed: `Could NOT find SQLite3`. The tutorial doesn't mention that the code now builds C++ parts needing system libraries. Fix: run the repo's own `volume-cartographer/scripts/install_build_deps.sh minimal-build` first. Added to `scripts/01_setup_pod.sh`.
