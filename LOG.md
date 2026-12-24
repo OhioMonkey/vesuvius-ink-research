@@ -96,3 +96,13 @@ Newest entry last. Times are Pacific.
 - **Plan:** after training, make our own previews by predicting the small area with the saved checkpoints.
 
 **11:12 PM:** Matthias approved making previews from the checkpoints after training. `scripts/05_predict.sh` is queued on the Pod and waits for training to end. It predicts one crop with the 5k, 10k, 15k and 20k checkpoints so we can compare them, then the whole small area with the final one. Not tested yet.
+
+## 2026-12-23, 11:21 PM: the Run 01 model is named Tephra v0
+
+*Added by the research session.*
+
+- **Matthias decided:** the model from Run 01 is called **Tephra v0**.
+- **What it is:** a practice model trained on one segment of PHerc. Paris. 4 (`w00_20231016151002`) with the tutorial's settings. Training was still running at the last update above.
+- **Name check:** Hugging Face search showed no model, dataset or Space called Tephra. GitHub has 144 repos with "tephra" in the name. None of those I looked at is an ink detection or other released AI model, but some are AI apps. I didn't open all 144.
+- **Unchanged:** the `run-01` folders, file names, configs and scripts.
+- **Credit:** the Vesuvius Challenge [tutorial](https://scrollprize.org/tutorial5), [villa code](https://github.com/ScrollPrize/villa) and [scroll data](https://scrollprize.org/data).
