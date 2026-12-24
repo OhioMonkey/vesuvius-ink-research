@@ -67,7 +67,7 @@ Costs are estimates at $0.284/h. "New" means letters from the target scroll.
 
 ## 5. What "better" means, and 6. the plan
 
-**These two parts now live in [START-HERE.md](START-HERE.md)**, so there is only one set of rules. The main changes:
+**These two parts now live in [step2-plan.md](step2-plan.md)**, so there is only one set of rules. The main changes:
 - The bar comes from the spread between 5 seeds, not a fixed 0.01 or 0.02.
 - We compare the original, normal tuning and the blend.
 - 0841 stays closed until the final test.
