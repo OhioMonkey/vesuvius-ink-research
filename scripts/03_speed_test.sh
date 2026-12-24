@@ -3,7 +3,7 @@
 set -uo pipefail
 cd /root/villa/vesuvius
 for bs in 2 1; do
-  uv run --extra models python -m vesuvius.ink_detection.training.train configs/speed_bs$bs.json && { echo "OK batch_size=$bs"; cat runs/speed_bs$bs/benchmark_summary.json; exit 0; }
+  uv run --no-sync python -m vesuvius.ink_detection.training.train configs/speed_bs$bs.json && { echo "OK batch_size=$bs"; cat runs/speed_bs$bs/benchmark_summary.json; exit 0; }
   echo "batch_size=$bs failed"
 done
 exit 1

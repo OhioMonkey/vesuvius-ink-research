@@ -96,3 +96,20 @@ Checking the segment's real size (on the Mac):
 python3 scripts/list_remote.py remote.tsv      # 147785 files, 92.02 GB
 scripts/download_watch.sh 22:15
 ```
+
+Switching to the needed files only (on the Mac):
+
+```bash
+curl -sL https://huggingface.co/buckets/scrollprize/datasets/resolve/ink/phercparis4/w00_20231016151002/w00_20231016151002_supervision_mask.tif -o mask.tif
+uv run --no-project --with numpy --with tifffile --with imagecodecs python scripts/make_manifest.py remote.tsv mask.tif ~/scrolls/run-01/manifests
+scripts/setup_watch.sh 22:15     # install limit, fetch, chunk check, speed test
+```
+
+On the Pod:
+
+```bash
+tmux kill-session -t download
+tmux new-session -d -s fetch "uvx --from huggingface_hub python /root/scripts/fetch_manifest.py /root/manifests/train.tsv /root/manifests/roi.tsv > /root/logs/02b_fetch.log 2>&1"
+tmux kill-session -t setup       # too slow
+tmux new-session -d -s setup "bash /root/scripts/01_setup_pod.sh > /root/logs/01_setup.log 2>&1"
+```

@@ -70,3 +70,31 @@ Yes, both problems. Neither fix is in the tutorial on `main` yet.
 - [#2131](https://github.com/ScrollPrize/villa/pull/2131), closed unmerged: an earlier tutorial note about the C++ build.
 
 **Decision:** no issue drafted, since it would be a duplicate. Nothing was posted.
+
+## Problem 3: old CUDA target (fix not confirmed yet)
+
+`vc-reader` failed with `identifier "__match_any_sync" is undefined`. The compiler targets an old GPU type by default. Trying `export CUDAARCHS=86` for the RTX A5000. Fallback, from the villa README: build with `VC_READER_ENABLE_CUDA=OFF`.
+
+## Problem 4: compiling packages we don't need (fix not confirmed yet)
+
+At 9:59 PM about 320 of 918 build steps were done after 14 minutes. Two of the three C++ packages, `volume-cartographer` and `vc-object-store`, aren't imported anywhere in villa's `ink_detection` folder. Trying without them:
+
+```bash
+uv sync --extra models --no-install-package volume-cartographer --no-install-package vc-object-store
+uv run --no-sync python ...    # plain "uv run" would build them again
+```
+
+## Problem 5: the download is 92 GB, not 25 GB
+
+The tutorial says the segment `w00_20231016151002` is about 25 GB. Hugging Face's file list, checked 2026-12-23, says **147,785 files, 92.02 GB**:
+
+| Part | Size | Needed for our run? |
+|---|---|---|
+| Full-size image (level 0) | 67.4 GB | Only the pieces around the labels and the prediction area |
+| Smaller copies (levels 1 to 5) | about 23.9 GB | No, the config uses `volume_scale: 0` |
+| Published prediction (`preds/`) | 0.4 GB | No |
+| Labels, masks and geometry | about 0.2 GB | Yes |
+
+The full folder doesn't fit on a 100 GB disk with the software installed. For training plus one small prediction area we need about 13.4 GB.
+
+**Careful:** training code can read a missing image chunk as blank without an error. Compare file names and sizes with Hugging Face's list first (`scripts/list_remote.py`, `scripts/check_patches.py`).

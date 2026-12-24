@@ -67,3 +67,12 @@ Newest entry last. Times are Pacific.
 - **For training alone:** the labelled area plus a wide margin is about 9.9 GB, of which 5.6 GB was still missing.
 - **Limits:** `scripts/download_watch.sh` stops the download if the disk passes 85%, and applies the 10:15 PM limit to it.
 - **Waiting on Matthias:** which part to download.
+
+## 2026-12-23, 10:02 PM: only download what we need, and a faster install
+
+**Matthias decided:** training area and labels first; check every chunk before the speed test; predict a small area first; start the 20,000 iterations without asking if all of Run 01 stays under $4. The 10:15 PM limit stays for the install. For any other decision, wait 30 minutes, then save the files and terminate the Pod.
+
+- **9:59 PM:** stopped the full download and started fetching two lists: training and labels (10.14 GB, 5.78 GB still to get), then the prediction area (3.28 GB more).
+- **Prediction area:** rows 9216 to 17920, columns 14336 to 28672. It holds the labelled letters ΘΗ, Ν, ΓΕΙΝω and Π, plus unlabelled papyrus between and below them.
+- **Install was too slow:** it would have missed 10:15 PM. Restarted it without two large packages the ink code doesn't import. Compiled work in `vc-reader` was kept.
+- **Next, automatic:** import test, chunk check, speed test.
