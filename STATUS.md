@@ -26,16 +26,16 @@ Matthias's project website reads this file. Each session edits only its own sect
 
 ## Runs (CodeBot)
 
-**Updated:** 2026-12-24 13:03 Pacific
+**Updated:** 2026-12-24 13:14 Pacific
 
 ### Now
 - Step 2 is running on one Pod: an RTX PRO 4000 at about $0.577 an hour, since 12:37 PM on December 24.
-- The tiny test passed: it trains only on the chosen letters, hides the others, and a 0% blend scores exactly like the original.
-- The baseline passed: the original Argus V3 scores 0.860 on w058 and 0.791 on w060, as published.
+- 2 of 30 runs are done, at about 5 minutes each. The rest should finish around 3:45 PM.
+- The tiny test and the baseline both passed: the original Argus V3 scores 0.860 and 0.791, as published.
 
 ### Next
-- Time the first two runs and update the estimate.
-- Then the other 28 runs.
+- Finish the other 28 runs, check the files on the Mac, and terminate the Pod.
+- Then work out the answer with the rules locked in the plan, and report every run.
 
 ### Blocked
 - Nothing.
@@ -43,4 +43,4 @@ Matthias's project website reads this file. Each session edits only its own sect
 ### Spent
 - Run 01: $1.41.
 - Step 1: $0.
-- Step 2: running, limit $10.
+- Step 2: about $0.35 so far. New estimate: about $2.04 in total, limit $10.
