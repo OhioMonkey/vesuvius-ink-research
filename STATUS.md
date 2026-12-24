@@ -4,24 +4,25 @@ Matthias's project website reads this file. Each session edits only its own sect
 
 ## Research
 
-**Updated:** 2026-12-24 15:07 Pacific
+**Updated:** 2026-12-24 15:19 Pacific
 
 ### Now
-- Step 2 is checked. Every score was recalculated, and no bug or leaked test letter was found.
-- With 1 letter, blending is safer than normal training, on both pages separately.
-- Forgetting on the old scrolls was not measured.
+- New question: when does blending a fine-tuned ink model with its original make it worse instead of better?
+- The old question and its result stay on record.
+- Matthias predicts that too much training makes blending hurt the most. It was written down before any new runs.
+- A first look at step 2's saved predictions is done. It is exploratory. No blend was worse than both of its parents.
 
 ### Next
-- Free check on the Mac: did the trained models get worse on old scrolls?
-- Confirm the 1-letter result on a new scroll. Best option: PHerc. 0846A, 25 runs, about $1.20.
+- Step 3 on PHerc. 0846A: 44 runs with training from very short to much too long. About 7.4 hours and $4.25.
 
 ### Blocked
-- Matthias's yes to the next steps. Details are in [step2-check.md](research/step2-check.md).
-- A Greek reader's check of the letter outlines.
+- Matthias's yes to the [step 3 plan](research/step3-plan.md). It isn't locked yet.
+- The final letter list and page files, then his yes to the GPU price.
 
 ### Spent
-- This check: $0.
-- Runs are counted in CodeBot's section below.
+- Research: $0.
+- Step 3: $0 of $5.
+- Earlier runs are counted in CodeBot's section below.
 
 ## Runs (CodeBot)
 
