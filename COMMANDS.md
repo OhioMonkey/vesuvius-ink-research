@@ -65,3 +65,13 @@ tmux new-session -d -s setup    "bash /root/scripts/01_setup_pod.sh > /root/logs
 ```
 
 Smaller look-around commands (`ls`, `grep`, `tail`, `du`) were used to read the villa code and check progress.
+
+Retry after running out of memory (on the Pod):
+
+```bash
+find /root/ink-dataset -type f -size 0 -delete
+CMAKE_BUILD_PARALLEL_LEVEL=6 UV_CONCURRENT_BUILDS=1 MAKEFLAGS=-j6   # set inside 01_setup_pod.sh
+tmux new-session -d -s setup    "bash /root/scripts/01_setup_pod.sh > /root/logs/01_setup.log 2>&1"
+tmux new-session -d -s download "bash /root/scripts/02_download_segment.sh > /root/logs/02_download.log 2>&1"
+tmux new-session -d -s speed    "bash /root/scripts/03_speed_test.sh > /root/logs/03_speed.log 2>&1"      # starts when both finish
+```

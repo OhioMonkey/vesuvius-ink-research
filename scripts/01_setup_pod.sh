@@ -9,6 +9,8 @@ git -C villa rev-parse HEAD
 # The tutorial doesn't mention these C++ libraries; the villa repo's own script installs them.
 apt-get update -qq
 bash villa/volume-cartographer/scripts/install_build_deps.sh minimal-build
+# The host shows 96 cores but the Pod gets about 8 and 50 GB RAM. Unlimited build jobs ran out of memory.
+export CMAKE_BUILD_PARALLEL_LEVEL=6 UV_CONCURRENT_BUILDS=1 MAKEFLAGS=-j6
 cd villa/vesuvius
 uv sync --extra models
 uv run --extra models python -c "import torch; print(torch.__version__, '| cuda:', torch.cuda.is_available()); assert torch.cuda.is_available(); print(torch.cuda.get_device_name(0))"

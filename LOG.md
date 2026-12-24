@@ -43,3 +43,7 @@ Newest entry last. Times are Pacific.
 **Update, about 9:30 PM**
 - The library fix worked: the SQLite3 error is gone. The install then failed at a later step, compiling `vc-object-store`, because the Pod ran out of memory (99 out-of-memory kills). Not fixed yet. To try: `CMAKE_BUILD_PARALLEL_LEVEL=4 uv sync --extra models`.
 - Both problems are already reported in villa (open PRs #2984 and #2861), so no new issue was drafted. Details: `research/missing-system-libraries.md`.
+- 9:30 PM: the second install attempt and the download had both failed. Cause: the C++ build saw the host's 96 cores and started too many compile jobs, which hit the Pod's 50 GB memory limit (99 processes killed), including the download (exit code 137). Fix: limit the build to 6 jobs and resume the download. Memory use dropped to about 9 GB. Five empty, half-written files were deleted so they would download again.
+- Added a second download pass, because training on missing chunks could go wrong without an error.
+
+**Lesson:** on a rented Pod, check the real CPU and memory limits, not what `nproc` says.
