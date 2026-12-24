@@ -4,25 +4,24 @@ Matthias's project website reads this file. Each session edits only its own sect
 
 ## Research
 
-**Updated:** 2026-12-24 12:29 Pacific
+**Updated:** 2026-12-24 15:07 Pacific
 
 ### Now
-- Step 1 is done and checked. We got the same scores as Argus V3: 0.860 on w058 and 0.791 on w060.
-- Nothing is running or rented.
+- Step 2 is checked. Every score was recalculated, and no bug or leaked test letter was found.
+- With 1 letter, blending is safer than normal training, on both pages separately.
+- Forgetting on the old scrolls was not measured.
 
 ### Next
-- Prepare step 2 on the Mac for free: outline the letters, make the 5 seed lists, and fix the code so runs can be repeated.
-- Then run step 2: 30 training runs on PHerc. 1447, to learn how many labeled letters a model needs.
+- Free check on the Mac: did the trained models get worse on old scrolls?
+- Confirm the 1-letter result on a new scroll. Best option: PHerc. 0846A, 25 runs, about $1.20.
 
 ### Blocked
-- Matthias's yes to start the free preparation.
-- A Greek reader's check of the letter counts.
-- A cheap GPU. The RTX A5000 was sold out at 12:20 PM on December 24. Matthias must say yes to the price first.
+- Matthias's yes to the next steps. Details are in [step2-check.md](research/step2-check.md).
+- A Greek reader's check of the letter outlines.
 
 ### Spent
-- Step 1: $0 of $2.
-- Step 2: $0 of $5.
-- Run 01 isn't counted here. Its cost is in [COSTS.md](COSTS.md).
+- This check: $0.
+- Runs are counted in CodeBot's section below.
 
 ## Runs (CodeBot)
 
