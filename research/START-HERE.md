@@ -4,21 +4,23 @@
 
 **Matthias's prediction, written before any runs:** blending wins with 1 to 3 letters. Normal training wins with more.
 
-## Status, 23 December 2026
+## Status, 24 December 2026
 
 | Step | What | State |
 |---|---|---|
-| Run 01 | CodeBot's tutorial run, in another session. It makes **Tephra v0** | Training at 11:08 PM, expected to end about 1:45 AM |
-| 1 | Reproduce Argus V3's two 1447 scores | **Approved, up to $2.** Waiting for Run 01 |
-| 2 | 30 runs on 1447 only | **Approved, up to $5.** Starts only if step 1 matches |
+| Run 01 | CodeBot's tutorial run. It made **Tephra v0** | Finished, $1.41, Pod terminated |
+| 1 | Reproduce Argus V3's two 1447 scores | **Done and checked.** 0.860 and 0.791, on the Mac, $0. [Results](../results/step-01/README.md) |
+| 2 | 30 runs on 1447 only | **Approved, up to $5, but not ready.** Needs the letter outlines, seed lists, a repeatable-seed fix and a yes to the Pod price |
 | 3 | One final test on 0841 | Not approved. 0841 stays closed |
 
-Nothing has been rented or trained for steps 1 or 2.
+Nothing has been rented for steps 1 or 2, and no step 2 training has been done.
+
+**Step 1 check:** the research session recalculated both scores from CodeBot's saved maps with its own copy of the labels: 0.8602 and 0.7908 using every checked pixel. For step 2, use every checked pixel instead of a 400,000-pixel sample, and score all versions on the same type of machine.
 
 ## What to do next, in order
-1. **Wait for CodeBot.** Pull the repo and read [LOG.md](../LOG.md). Go on only when it says Run 01 is finished **and** its Pod is terminated.
-2. **Show Matthias the current Pod price. Rent nothing until he says yes.**
-3. **Run step 1**, below. If the scores don't match, stop and ask him.
+1. ~~Wait for CodeBot.~~ Done.
+2. ~~Show the price for step 1.~~ Not needed; it ran on the Mac.
+3. ~~Run step 1.~~ Done, and the scores match.
 4. **Prepare step 2 without a Pod:** outline the letters, make the 5 seeds' letter lists, and push both.
 5. **Show the price again if a new Pod is needed**, and get his yes.
 6. **Run step 2** exactly as [step2-plan.md](step2-plan.md) says. Time the first two runs.
