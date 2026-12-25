@@ -151,3 +151,15 @@ All made on 24 December 2026, before any run and before any score existed. Matth
 - **Bottom edge:** a strip of the main test page (23,571 pixels of blank papyrus, 0.6%) would never have got a prediction. The 0846A pages now get empty space added after their last row and column, so every scored pixel gets one. 1447 is unchanged.
 - **Order of the verdicts:** if a result fits two rows of a table, the first row that fits counts.
 - **Failed runs:** a run that ends in invalid numbers is reported and never repeated. If it's a main run, the verdict is "cannot be judged".
+
+**Added 24 December 2026, 5:45 PM Pacific,** at Matthias's request, before the Pod was rented and before any run or score. **The main verdict and its rules stay the same: AUC on the expert-read page.**
+- **Extra measure, false ink at 80% recall:** set each model's cut-off so it finds 80% of the real ink, then count how much blank papyrus it wrongly marks as ink. Lower is better. The plan already showed the average. We now also show every seed, the differences between the original, normal tuning, the blend and halfway, and their 90% ranges.
+  - It uses the predictions we already save, so it needs no extra GPU time.
+  - It never decides a verdict. If it disagrees with AUC, we report both.
+  - The cut-off is set using the test labels. That's fair for comparing models, but it isn't a cut-off someone could pick on an unread scroll.
+  - Side tests and the 25% and 75% mixes get it as averages or single numbers only, as hints.
+- **Weakness in the test letters:** the Chens trained their three models on 0846A sheets, including our practice sheets A and B. Those models made the image that the papyrologists read, and we score the letters they could read. So our test letters may be ones that models tuned on A and B find easy. No test letter is in our training ([sources](related-work.md)).
+  - **"No harm" could be too optimistic.** Tuned models and blends may look too good against the original, so real harm could be hidden or look smaller. We'll say this next to any "no harm" or "Wrong" verdict.
+  - Blend against normal tuning could lean towards normal tuning.
+  - Short against long training should be affected least, because every length uses the same letters. It isn't guaranteed to be free of this problem.
+  - The false ink measure uses the same letters, so it has the same weakness and doesn't fix it.
