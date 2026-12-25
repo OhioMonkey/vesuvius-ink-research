@@ -195,3 +195,17 @@ exec-pod: put the Mac's public key in /root/.ssh/authorized_keys   # the account
 pod.sh: tar labels -> /root/newlabels; copy tephra1_run.py and tephra1_setup.sh -> /root/scripts
 tmux setup: bash /root/scripts/tephra1_setup.sh > /root/setup.log
 ```
+
+### Training, copying and finishing (2026-12-24)
+
+```
+on the Pod: bash /root/scripts/tephra1_old_parallel.sh          # six old scrolls side by side
+on the Pod: tephra1_run.py: tiny test, six runs, averages, scoring > /root/train.log
+bash scripts/tephra1_copy.sh                                   # on the Mac, every 5 minutes
+tmux v0: bash /root/v0/go.sh                                   # Tephra v0 on w029, after training
+sha256sum on the Pod and shasum -a 256 on the Mac              # 45 of 45 the same
+python scripts/tephra1_analyse.py ~/scrolls/tephra-v1/runs configs/step-02 ~/scrolls/step-01/data results/tephra-1/analysis.json
+python scripts/tephra1_ranges.py results/tephra-1/ranges_afterwards.json <same arguments>   # afterwards, extra
+python score_w029.py report                                    # in ~/scrolls/tephra-v0-test
+delete-pod qf0zxmevbmjqca; list-pods (none); get-balance ($25.8101)
+```

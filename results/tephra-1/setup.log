@@ -1,0 +1,76 @@
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+argus-v3.pth: OK
+pherc1667-w013/labels.npz: OK
+pherc1667-w018/labels.npz: OK
+pherc1667-w023/labels.npz: OK
+pherc1667-w028/labels.npz: OK
+pherc1667-w029/labels.npz: OK
+pherc1667-w031/labels.npz: OK
+phercparis4-w00/labels.npz: OK
+phercparis4-w02/labels.npz: OK
+phercparis4-w03/labels.npz: OK
+phercparis4-w09/labels.npz: OK
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+  pherc1667-w013: 200/565 tiles, 29.9 MB/s
+  pherc1667-w018: 200/2233 tiles, 27.0 MB/s
+  pherc1667-w023: 200/935 tiles, 27.5 MB/s
+w058 (24, 4512, 8184) 949046 3860002
+  pherc1667-w013: 400/565 tiles, 38.3 MB/s
+  pherc1667-w018: 400/2233 tiles, 36.6 MB/s
+  pherc1667-w023: 400/935 tiles, 36.3 MB/s
+pherc1667-w013 1.01 GB
+  pherc1667-w018: 600/2233 tiles, 42.6 MB/s
+  pherc1667-w023: 600/935 tiles, 39.0 MB/s
+  pherc1667-w018: 800/2233 tiles, 45.7 MB/s
+  pherc1667-w023: 800/935 tiles, 45.9 MB/s
+w060 (24, 4536, 8488) 841460 3231076
+pherc1667-w028 0.33 GB
+pherc1667-w023 1.67 GB
+  pherc1667-w018: 1000/2233 tiles, 48.0 MB/s
+  pherc1667-w018: 1200/2233 tiles, 50.8 MB/s
+  pherc1667-w029: 200/362 tiles, 36.4 MB/s
+  pherc1667-w018: 1400/2233 tiles, 52.1 MB/s
+  pherc1667-w031: 200/447 tiles, 31.0 MB/s
+pherc1667-w029 0.65 GB
+  pherc1667-w018: 1600/2233 tiles, 54.0 MB/s
+  pherc1667-w031: 400/447 tiles, 44.6 MB/s
+pherc1667-w031 0.8 GB
+  pherc1667-w018: 1800/2233 tiles, 53.8 MB/s
+  phercparis4-w00: 200/905 tiles, 38.3 MB/s
+  pherc1667-w018: 2000/2233 tiles, 53.8 MB/s
+  phercparis4-w02: 200/811 tiles, 39.0 MB/s
+  phercparis4-w00: 400/905 tiles, 49.8 MB/s
+  phercparis4-w02: 400/811 tiles, 46.3 MB/s
+  phercparis4-w00: 600/905 tiles, 54.4 MB/s
+  pherc1667-w018: 2200/2233 tiles, 52.3 MB/s
+pherc1667-w018 3.99 GB
+labels extracted in 81 s
+block sampling seed 1
+  phercparis4-w00: 800/905 tiles, 59.9 MB/s
+  phercparis4-w02: 600/811 tiles, 52.6 MB/s
+phercparis4-w00 1.62 GB
+  phercparis4-w02: 800/811 tiles, 55.5 MB/s
+phercparis4-w02 1.45 GB
+  phercparis4-w03: 200/1033 tiles, 38.6 MB/s
+  phercparis4-w09: 200/795 tiles, 43.0 MB/s
+  phercparis4-w03: 400/1033 tiles, 48.7 MB/s
+  phercparis4-w09: 400/795 tiles, 62.8 MB/s
+  phercparis4-w03: 600/1033 tiles, 57.2 MB/s
+  phercparis4-w09: 600/795 tiles, 66.0 MB/s
+  phercparis4-w03: 800/1033 tiles, 65.9 MB/s
+phercparis4-w09 1.42 GB
+  phercparis4-w03: 1000/1033 tiles, 69.7 MB/s
+n0139-20250108000000-w025_2025010863 789 tiles 0.35 GB 110 s
+phercparis4-w03 1.84 GB
+tpherc1667-w013 10644 20505 3542132
+n0139-20250108000001-w026_2025010854 792 tiles 0.34 GB 137 s
+tpherc1667-w018 10844 25270 14658551
+n0139-20250108000002-w027_2025010845 1226 tiles 0.53 GB 178 s
+tpherc1667-w023 10711 26368 5699526
+tpherc1667-w028 9575 7816 890884
+tpherc1667-w029 9723 8068 1280226
+tpherc1667-w031 9590 8289 2764497
+tphercparis4-w00 8178 13385 6115070
+tphercparis4-w02 8746 11339 4901435
+tphercparis4-w03 8776 13199 6506615
+tphercparis4-w09 8208 19526 5523025

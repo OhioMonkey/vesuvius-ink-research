@@ -1,0 +1,30 @@
+{
+ "new_averaged minus original": {
+  "gain": -0.00019,
+  "low": -0.00621,
+  "high": 0.00575,
+  "above_zero": 0.462,
+  "false_ink_change": -0.0035
+ },
+ "control_averaged minus original": {
+  "gain": 0.00128,
+  "low": -0.00476,
+  "high": 0.00842,
+  "above_zero": 0.612,
+  "false_ink_change": 0.0098
+ },
+ "new_averaged minus control_averaged": {
+  "gain": -0.00147,
+  "low": -0.00974,
+  "high": 0.00497,
+  "above_zero": 0.375,
+  "false_ink_change": -0.0134
+ },
+ "extra_new_averaged_half_argus minus original": {
+  "gain": 0.00196,
+  "low": -0.00104,
+  "high": 0.00493,
+  "above_zero": 0.902,
+  "false_ink_change": -0.0066
+ }
+}

@@ -203,3 +203,16 @@ Newest entry last. Times are Pacific.
 - **Tiny test:** passed all 47 checks. Argus V3 scores as expected on 1447, the new pages line up and are the right way round, w029's held-out area never trains, and the same seed repeats exactly.
 - **Training started** just before 4:00 PM. About 75 seconds per 500 steps.
 - **Tephra v0 on w029:** scored on the Mac at low priority. Several first tries failed on missing Python packages. One of them, `vc_reader`, was replaced by the same formula in plain Python, and my reader matches Run 01's official output (correlation 0.99995). The safety stop ended the reversed-layers check once, when other apps used up the memory.
+
+## 2026-12-24, 6:15 PM: Tephra v1 stage 1 did not pass
+
+- **What happened:** all six runs finished at 5:55 PM and scoring at 6:03 PM, with no errors.
+- **Result:** the averaged new-scroll model got 0.8253 AUC on 1447, against 0.8255 for Argus V3. The bar was +0.0060. It failed three of the four rules and passed the false ink rule.
+- **New scrolls:** no gain shown over the control (-0.0015).
+- **Likely reason, not proven:** Argus V3 had already learned most of what this data offers.
+- **Stopped, as planned.** Stage 2 needs Matthias's yes. The final test, 0846B, is still unused, and this session hasn't opened BoT's 0846A results.
+- **Tephra v0 on 1667 page w029:** 0.453 AUC forward and 0.596 reversed, against 0.887 for Argus V3. Not an even match, because Argus trained on other parts of 1667.
+- **What went wrong:** the reversed v0 check ran out of memory room on the Mac twice, so it ran on the Pod.
+- **Checks:** all 45 files matched by SHA-256, then the Pod was terminated. No Pods are running.
+- **Cost:** $1.49 by the balance ($27.2969 to $25.8101). A last small charge may still arrive.
+- **Details:** `results/tephra-1/` and `results/tephra-0-w029/`.

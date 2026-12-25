@@ -2,6 +2,8 @@
 
 **Written 24 December 2026 by the runs session. Stage 1 approved by Matthias the same day, with a $3 limit and his rules built in below. This version was locked before any stage 1 training.** Stages 2 and 3 each need their own yes.
 
+**Result, 24 December, 6:10 PM: stage 1 did not pass, so we stopped.** The averaged model scored the same as Argus V3. See [the results](../results/tephra-1/README.md). The plan below is unchanged.
+
 **Goal:** the strongest ink model we can make for up to **$15**, in three stages. We stop as soon as a stage doesn't beat the model we started from.
 
 ## Short answer

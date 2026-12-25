@@ -1,0 +1,44 @@
+{
+ "v0-forward": {
+  "all held-out": {
+   "auc": 0.4532,
+   "false_ink": 0.8682,
+   "ink": 88034,
+   "blank": 294319
+  },
+  "far from Argus's training area": {
+   "auc": 0.6118,
+   "false_ink": 0.7517,
+   "ink": 42267,
+   "blank": 104260
+  }
+ },
+ "v0-reverse": {
+  "all held-out": {
+   "auc": 0.5964,
+   "false_ink": 0.7082,
+   "ink": 88034,
+   "blank": 294319
+  },
+  "far from Argus's training area": {
+   "auc": 0.6331,
+   "false_ink": 0.7114,
+   "ink": 42267,
+   "blank": 104260
+  }
+ },
+ "argus": {
+  "all held-out": {
+   "auc": 0.8866,
+   "false_ink": 0.2082,
+   "ink": 88034,
+   "blank": 294319
+  },
+  "far from Argus's training area": {
+   "auc": 0.8729,
+   "false_ink": 0.2268,
+   "ink": 42267,
+   "blank": 104260
+  }
+ }
+}

@@ -1,0 +1,63 @@
+/root/scripts/tephra1_run.py:29: DeprecationWarning: Bitwise inversion '~' on bool is deprecated. This returns the bitwise inversion of the underlying int object and is usually not what you expect from negating a bool. Use the 'not' operator for boolean negation or ~int(x) if you really want the bitwise inversion of the underlying int.
+  L = np.load(f"{d}/labels.npz"); m = (L["sup"] > 0) & ~((L["val"] > 0) if L["val"].size else False); np.save(f + ".t.npy", ((L["ink"] > 0) + 2 * m).astype(np.uint8)); os.replace(f + ".t.npy", f)
+{'new': {'n0009b': 14, 'n0139': 20, 'n0172': 4, 'n0343p': 6, 'n0500p2': 18, 'n0814': 8, 'tpherc1667': 6, 'tphercparis4': 4}, 'control': {'n0009b': 14, 'n0139': 20, 'n0172': 4, 'n0343p': 6, 'n0500p2': 18, 'n0814': 8}}
+original {'w058': {'auc': 0.8602378368377686, 'false_ink': 0.2544388047185833, 'auc_argus_sample': 0.8598001169291557, 'bacc': 0.7792446290729671, 'dice': 0.6662233521974366}, 'w060': {'auc': 0.7907969355583191, 'false_ink': 0.3979220929220427, 'auc_argus_sample': 0.7913902701614683, 'bacc': 0.6796659059057755, 'dice': 0.5584228433336513}}
+{
+ "tpherc1667-w013": {
+  "auc": 0.7289380020799934,
+  "auc_upside_down": 0.531347162396339
+ },
+ "tpherc1667-w018": {
+  "auc": 0.6317676480509326,
+  "auc_upside_down": 0.4943515212025093
+ },
+ "tpherc1667-w023": {
+  "auc": 0.6399152970223718,
+  "auc_upside_down": 0.48612869433170114
+ },
+ "tpherc1667-w028": {
+  "auc": 0.6868021916101906,
+  "auc_upside_down": 0.5011972914538448
+ },
+ "tpherc1667-w029": {
+  "auc": 0.6763837474475999,
+  "auc_upside_down": 0.4482290942478146
+ },
+ "tpherc1667-w031": {
+  "auc": 0.7340843595925092,
+  "auc_upside_down": 0.5457688383207897
+ },
+ "tphercparis4-w00": {
+  "auc": 0.9083405363821098,
+  "auc_upside_down": 0.5411852733920841
+ },
+ "tphercparis4-w02": {
+  "auc": 0.8590729806066351,
+  "auc_upside_down": 0.5642095292736982
+ },
+ "tphercparis4-w03": {
+  "auc": 0.7870074545472603,
+  "auc_upside_down": 0.5289964150773971
+ },
+ "tphercparis4-w09": {
+  "auc": 0.8975977829082589,
+  "auc_upside_down": 0.5739299390358604
+ },
+ "repeat_difference": 0.0,
+ "shares": {
+  "n0009b": 0.125,
+  "n0139": 0.125,
+  "n0172": 0.125,
+  "n0343p": 0.125,
+  "n0500p2": 0.125,
+  "n0814": 0.125,
+  "tpherc1667": 0.125,
+  "tphercparis4": 0.125
+ },
+ "gpu": "NVIDIA RTX PRO 4000 Blackwell",
+ "max_gpu_gb": 3.442745344,
+ "torch": "2.8.0+cu128",
+ "python": "3.12.3"
+} 
+failed: []
+TINY TEST PASSED 47 checks
