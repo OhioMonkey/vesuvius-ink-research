@@ -4,20 +4,19 @@ Matthias's project website reads this file. Each session edits only its own sect
 
 ## Research
 
-**Updated:** 2026-12-24 15:37 Pacific
+**Updated:** 2026-12-24 16:09 Pacific
 
 ### Now
 - Question: when does blending a fine-tuned ink model with its original make it worse instead of better?
-- The [step 3 plan](research/step3-plan.md) is locked. It tests Matthias's prediction that too much training makes blending hurt the most.
-- Letters, seeds and training lengths were [saved](configs/step-03/) before any run. Exactly 20 training letters are left after removing overlaps.
-- The expert-read page of PHerc. 0846A alone decides the verdict.
+- Matthias approved [step 3](research/step3-plan.md): 46 runs on one Pod, up to $5.
+- The run code is written and passed its tests on a toy model. An independent review is running.
 
 ### Next
-- Write and test the run code. Then 46 runs on one Pod, about 7.5 hours and $4.33. The first check uses 1447 only.
+- Fix what the review finds. Then rent an RTX A5000, or an RTX PRO 4000 if none is in stock.
+- No scores will be looked at until all 46 runs are done.
 
 ### Blocked
-- Matthias's yes to rent.
-- Only one Pod at a time, so it waits if Tephra v1 is using one.
+- Only one Pod at a time, so step 3 waits until the Tephra v1 Pod is terminated.
 
 ### Spent
 - Research: $0.
