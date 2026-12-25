@@ -250,3 +250,12 @@ Newest entry last. Times are Pacific.
 - **Files:** all 46 runs are on the Mac in full, plus 32 of 32 extra mixes. All 402 files match the saved fingerprints and `step3_check_files.py` found no problems.
 - **Analysis:** ran the locked script again. Its output is identical to `results/step-03/analysis.json`. The script, plan and letter files haven't changed since before the first run.
 - **Still blind:** the output went to a file and was compared by fingerprint. This session did not read any 0846A score, so Tephra v1's final test on 0846B can still be called blind.
+
+## 2026-12-25, 2:10 PM: step 3 exposure check, and a new Tephra v1 plan
+
+- **ResearchBot said this session ran step 3's first analysis.** I searched the saved session logs. It ran at 2:47 AM in another Claude session (log `e705f10a`). That session also wrote the step 3 results page.
+- **This session (log `4a4b9f28`)** ran the same script again at about 12:31 PM. The output went to a file, was compared and deleted. No step 3 result was shown here. I searched the log for every number in the step 3 result files, and the matches were Argus V3's known 1447 scores and one measurement unit.
+- **Correction to my 12:35 PM entry:** it said this session "did not read any 0846A score". That was too strong. I read the locked step 3 plan, which has four scores of the unchanged Argus V3 on the two 0846A practice sheets, from the layer-order check made before any run.
+- **Matthias's decision:** 0846B is not called a blind test, whatever the logs say.
+- **New plan:** `research/tephra-v1-clean-labels-plan.md`. Planning only, $0. It has a free label check first, then one stage of about $1.50 with a $3 limit.
+- **New final test:** no sealed scroll from another roll fits all the rules. The pick is five fragments labeled from infrared photos. 0841 would be stronger, but it's reserved for BoT.

@@ -27,24 +27,23 @@ Matthias's project website reads this file. Each session edits only its own sect
 
 ## Runs (CodeBot)
 
-**Updated:** 2026-12-25 10:29 Pacific
+**Updated:** 2026-12-25 14:02 Pacific
 
 ### Now
-- [Step 3 is finished](results/step-03/README.md): all 46 runs done. The prediction is **wrong** and the opposite is **confirmed**: long training hurt normal tuning, and the blend kept its gain.
-- Tephra v1 stage 1 is finished and [did not pass](results/tephra-1/README.md): the averaged model scored the same as Argus V3 (0.8253 against 0.8255).
-- Tephra v0 on 1667 page w029: [close to guessing](results/tephra-0-w029/README.md), 0.60 at best, against 0.89 for Argus V3.
-- No Pods are running.
+- Tephra v1 stage 1 [did not pass](results/tephra-1/README.md). Nothing is running or rented.
+- A [cleaner-labels plan](research/tephra-v1-clean-labels-plan.md) for Tephra v1 is written. Planning only, $0.
+- 0846B is no longer the final test, and we don't call it blind. The new pick is five fragments labeled from infrared photos.
 
 ### Next
-- [Anchor or blend?](research/anchor-test-plan.md) is locked: 14 runs, about $1.22, limit $2. It needs Matthias's yes before code is written or a Pod is rented.
-- Matthias decides whether Tephra v1 stops here or gets a new plan.
+- If Matthias says yes: a free check on the Mac of how much human and model-made labels differ.
+- Training only if that check passes, with a separate yes.
 
 ### Blocked
-- Stage 2 needs Matthias's yes.
+- Matthias's yes to the plan and to the new final test.
 
 ### Spent
 - Run 01: $1.41.
 - Step 1: $0.
 - Step 2: $1.29 of the $10 limit.
 - Tephra v1 stage 1: $1.49 of the $3 limit.
-- Step 3: $3.93 of the $5 limit. A last small charge may still arrive.
+- Cleaner-labels plan: $0.

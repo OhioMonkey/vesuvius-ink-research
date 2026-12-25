@@ -48,7 +48,7 @@ Scores for each page are in `analysis.json`.
 - All 45 output files matched the Pod by SHA-256, and every map and loss file has valid numbers.
 - The training script on the Pod is the locked one. The analysis script is unchanged since the lock.
 - **One change from the locked setup:** the old scrolls were downloaded side by side with a separate seed each, so the random blocks differ from what the locked script would pick. This was before any training or score.
-- The final test scroll, 0846B, is still unused.
+- 0846B has not been scored. **Update, 25 December:** it is no longer the final test, and we don't call it blind.
 
 ## Files
 Model weights and maps are on the Mac in `~/scrolls/tephra-v1/runs` (1.3 GB, not on GitHub). `SHA256SUMS` has their fingerprints.

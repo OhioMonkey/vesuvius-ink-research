@@ -4,6 +4,8 @@
 
 **Result, 24 December, 6:10 PM: stage 1 did not pass, so we stopped.** The averaged model scored the same as Argus V3. See [the results](../results/tephra-1/README.md). The plan below is unchanged.
 
+**Update, 25 December: 0846B is no longer the final test, and we don't call it blind.** Stages 2 and 3 are replaced by the [cleaner-labels plan](tephra-v1-clean-labels-plan.md), which hasn't been approved to run.
+
 **Goal:** the strongest ink model we can make for up to **$15**, in three stages. We stop as soon as a stage doesn't beat the model we started from.
 
 ## Short answer
