@@ -242,3 +242,11 @@ Newest entry last. Times are Pacific.
 - **Plan:** `research/anchor-test-draft.md` became `research/anchor-test-plan.md`, locked. 2,000 steps, 14 runs, verdict rule and blind rule fixed in advance. The old file is a pointer.
 - **Cost:** about $1.22 from step 3's measured speed (the draft said $1.16), limit $2.
 - **Not done:** no code written, no Pod rented. Both wait for Matthias's yes.
+
+## 2026-12-25, 12:35 PM: step 3 files checked by the Tephra session, scores not opened
+
+- **Why:** Matthias asked what happened to step 3 and for its results.
+- **Runpod:** no Pods, running or stopped. Step 3 cost $3.96 of its $5 limit. Balance $21.8515.
+- **Files:** all 46 runs are on the Mac in full, plus 32 of 32 extra mixes. All 402 files match the saved fingerprints and `step3_check_files.py` found no problems.
+- **Analysis:** ran the locked script again. Its output is identical to `results/step-03/analysis.json`. The script, plan and letter files haven't changed since before the first run.
+- **Still blind:** the output went to a file and was compared by fingerprint. This session did not read any 0846A score, so Tephra v1's final test on 0846B can still be called blind.
