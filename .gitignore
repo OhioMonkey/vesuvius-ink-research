@@ -22,3 +22,4 @@ ink-dataset/
 tool/models/
 bot-example-result/
 __pycache__/
+venv/
