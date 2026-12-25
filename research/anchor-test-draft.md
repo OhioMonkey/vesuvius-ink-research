@@ -38,9 +38,9 @@ Uses step 2's speed (500 steps in 78 seconds, 23 seconds per map) and price ($0.
 | Version | Runs | Hours, with 0.7 for setup | Cost |
 |---|---|---|---|
 | **2,000 steps (suggested)** | 14 | 2.0 | **about $1.16** |
-| 8,000 steps | 14 | 5.6 | about $3.25 |
+| 8,000 steps | 14 | 5.6 | about $3.26 |
 
-**Which one:** 2,000 is the cheap first look. If step 3 shows that only 8,000 steps makes blending harmful, 8,000 is the better test. Whichever we pick must be locked before running.
+**Which one:** 2,000 is the cheap first look. If step 3 shows that only 8,000 steps makes blending harmful, 8,000 is the better test. It would need weaker strengths, about a quarter of these, because the pull adds up over more steps. Whichever we pick must be locked before running.
 
 ## Limits
 - **Not fully fresh:** the test page will already have been used in step 3. This is a follow-up hint, not a final proof.
