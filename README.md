@@ -1,32 +1,94 @@
-# Vesuvius ink research
+# BoT: Blend or Tune
+**You have a new scroll and only a few labelled letters. Should you tune an ink model on them, blend it with the original, or leave it alone?**
 
-Training ink detection models for the [Vesuvius Challenge](https://scrollprize.org), which reads burned Roman scrolls from X-ray scans.
+We tested this with 76 training runs on two Herculaneum scrolls, PHerc. 1447 and PHerc. 0846A. This repo has the results, including the bad runs, and a [small tool](tool/README.md) to try it yourself.
 
-**Status:** Step 2 is finished: 30 runs on how many labeled letters a model needs. The prediction was half right. See [the results](results/step-02/README.md).
+- **Normal tuning:** keep training a finished model on your letters.
+- **Blend:** average the tuned model with the original, half and half. It needs no extra training. The idea is [WiSE-FT](https://arxiv.org/abs/2109.01903), not ours.
 
-Run 01 is finished and worked: clear letters for $1.41. See [the notes](results/run-01/notes.md) and [the comparison picture](previews/run-01/previews_compared.png).
+## What we found
+Starting model: [Argus V3](https://huggingface.co/ruiconte/argus-v3). Numbers are the average change in AUC against it. Higher is better.
 
+**Letters** (1447, both pages, 500 steps, 10 runs per row)
+
+| Letters | Normal tuning | Blend | Runs worse than the original: normal / blend |
+|---|---|---|---|
+| 1 | -0.003 | **+0.009** | 7 of 10 / 3 of 10 |
+| 3 | +0.014 | +0.014 | 2 of 10 / 0 of 10 |
+| All (10 or 12) | **+0.021** | +0.017 | 0 of 10 / 0 of 10 |
+
+**Training length** (0846A main page, 3 letters, 8 runs per row)
+
+| Steps | Normal tuning | Blend | False ink: normal / blend (original 37.4%) |
+|---|---|---|---|
+| 100 | **+0.018** | +0.011 | 33.9% / 35.2% |
+| 500 | **+0.028** | +0.025 | 31.9% / 32.3% |
+| 2,000 | +0.011 | **+0.026** | 37.0% / 33.0% |
+| 8,000 | +0.011 | **+0.021** | 36.9% / 34.5% |
+
+Bold is the higher average, not always a clear win.
+
+- **The best average on the main 0846A page was short normal tuning (500 steps), not the blend.** The two were too close to separate there.
+- **The blend is safer when things go wrong:** with a single letter, or with too much training.
+- **Our prediction was wrong, but narrowly.** We expected long training to make the blend worse than the original. At 8,000 steps it was still better. It had started to slip, though, so longer training could still do harm.
+- **On the second 0846A page, changes were small,** and false ink hardly improved.
+
+![Training length](results/figures/2-training-length.png)
+
+More: [letters chart](results/figures/1-letters.png) · [false ink chart](results/figures/3-false-ink.png) · [step 2 results](results/step-02/README.md) · [step 3 results and correction](results/step-03/README.md)
+
+## What to do with this
+A starting point, not a rule:
+1. **One letter:** use the blend.
+2. **Three letters or more:** tune briefly, around 500 steps. The blend is a good backup.
+3. **Always hold back some letters and compare.** Sometimes the original is best.
+
+## Before and after
+Typical runs, not the best ones: for each page, the seed closest to the average with 3 letters and 500 steps. **The changes are small, and tuning didn't make new words readable.**
+
+![0846A](results/figures/before-after-0846a.jpg)
+![1447 w058](results/figures/before-after-1447-w058.jpg)
+
+[The other 1447 page](results/figures/before-after-1447-w060.jpg)
+
+## Try the tool
+```bash
+cd tool
+python3 -m venv venv && source venv/bin/activate
+pip install -r requirements.txt
+python bot.py example
+```
+It downloads Argus V3 (273 MB) the first time. [How to use your own page](tool/README.md).
+
+## Limits
+- Two scrolls, one starting model and few test letters.
+- The 1447 letters were counted by eye. No Greek reader has checked them.
+- **The 0846A test letters may favour tuned models.** Experts read them from a map made by models trained on our practice sheets, so gains over the original could look too big ([details](research/related-work.md#does-the-same-problem-affect-us)).
+- We didn't measure how much the models forget about old scrolls.
+
+## How we worked
+The [step 2](research/step2-plan.md) and [step 3](research/step3-plan.md) rules were locked before their runs, and the git history shows the dates. Steps 1 to 3 cost $5.25. The code was written and run by Claude (Anthropic), directed by Matthias.
+
+## Credits
+- **Scans:** Vesuvius Challenge. Giorgio Angelotti, Stephen Parsons, Sean Johnson, Elian Rafael Dal Prà, Johannes Rudolph, Paul Tafforeau, Alessandro Mirone, Paul Henderson, Hendrik Schilling, Forrest McDonald, David Josey, Youssef Nader, C. Seth Parker, W. Brent Seales. [Vesuvius Challenge - CT Scans of Herculaneum Papyri](https://scrollprize.org/data).
+- **Model and training code:** ruiconte, [Argus V3](https://huggingface.co/ruiconte/argus-v3) and [ink-swarm](https://github.com/ruiconte/ink-swarm).
+- **1447 pages and labels:** [YoussefMoNader](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces).
+- **0846A labels:** Jeff Chen and David Chen ([HercUeNet](https://github.com/jeff-j-chen/HercUeNet)), through [HercuLabels](https://github.com/Dreamskid/herculabels). The papyrology team read the letters.
+- **Old-scroll labels:** [domenicor046](https://huggingface.co/datasets/domenicor046/reader-v2-labels).
+- **Others who worked on this before us:** Jonathan8520, stichos, Lilian Devarieux and more, in [related work](research/related-work.md) and [START-HERE](research/START-HERE.md).
+
+## Licence
+Our code is [MIT](LICENSE). **Label and scroll pictures are not: they are CC BY-NC 4.0, for non-commercial use with credit** ([list](LICENSE-IMAGES.md)).
+
+## What's in here
 | Where | What |
 |---|---|
-| [LOG.md](LOG.md) | Dated research log: what we tried, why, what happened, what went wrong |
-| [COMMANDS.md](COMMANDS.md) | Commands that were run |
-| [COSTS.md](COSTS.md) | Prices and money spent |
-| `configs/` | Training settings |
-| `scripts/` | Setup, training and inference scripts |
-| `logs/`, `previews/`, `results/` | Output from each run |
+| [tool/](tool/README.md) | The tool and its example |
+| [results/](results/) | Every run, charts and pictures |
+| [research/](research/START-HERE.md) | Plans, checks and background |
+| [LOG.md](LOG.md), [COSTS.md](COSTS.md), [COMMANDS.md](COMMANDS.md) | What happened, what it cost, what was run |
+| `scripts/`, `configs/` | Code and settings of the runs |
 
-## Run 01
-The basic 2.5D path from [tutorial 5](https://scrollprize.org/tutorial5) on one segment, `w00_20231016151002` (PHerc. Paris. 4, Scroll 1). Budget: $4.
+**Tephra** is a separate practice project in the same repo. [Tephra v0](results/run-01/notes.md) came from the Vesuvius Challenge [tutorial](https://scrollprize.org/tutorial5), with their [code](https://github.com/ScrollPrize/villa) (MIT) and data. [Tephra v1's first stage](results/tephra-1/README.md) didn't pass its test.
 
-## Tephra v0
-**Tephra v0** is the name of the model from Run 01. Tephra is the ash and rock a volcano throws out.
-
-- **What it is:** a practice model, for learning how training works. It isn't meant to beat other models.
-- **Training:** one segment of PHerc. Paris. 4 (`w00_20231016151002`), with the tutorial's settings. Only the data folder path is different. The final version will be the 20,000-iteration checkpoint.
-- **Not tested for accuracy:** the segment has no held-out test area, so this run can't give a score. We also don't know if it works on other scrolls.
-- **File names:** folders and files still say `run-01` and `ink_tutorial`, so nothing breaks.
-
-**Credit:** Tephra v0 is built on the Vesuvius Challenge's work: their [ink detection tutorial](https://scrollprize.org/tutorial5), their [villa code](https://github.com/ScrollPrize/villa) (MIT license) and their [scroll data and labels](https://scrollprize.org/data) (CC BY-NC 4.0 unless noted otherwise). Before publishing anything, check their "How to Cite" section for the right citation.
-
-## Not stored here
-The dataset, checkpoints (`.pth`) and full-size TIFFs are too big. They go in `~/scrolls/` on the Mac. Keys and tokens are never committed. A pre-commit check blocks common key formats and files over 10 MB; after a fresh clone, turn it on with `git config core.hooksPath .githooks`.
+After a fresh clone, turn on the check that blocks keys and big files: `git config core.hooksPath .githooks`.

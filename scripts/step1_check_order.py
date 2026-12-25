@@ -1,5 +1,5 @@
 import numpy as np; from PIL import Image; from scipy.signal import fftconvolve
-Image.MAX_IMAGE_PIXELS=None; S="/Users/matthias/scrolls/step-01/"
+Image.MAX_IMAGE_PIXELS=None; import os; S=os.path.expanduser("~/scrolls/step-01/")
 def ncc(big,t):
     t=t-t.mean(); n=t.size; k=np.ones_like(t); c=fftconvolve(big,t[::-1,::-1],'valid'); s=fftconvolve(big,k,'valid'); q=fftconvolve(big*big,k,'valid')
     r=c/np.sqrt(np.maximum(q-s*s/n,1e-3)*(t*t).sum()); return float(r.max())

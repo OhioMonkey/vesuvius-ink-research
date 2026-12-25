@@ -10,7 +10,7 @@ Matthias's project website reads this file. Each session edits only its own sect
 - Question: when does blending a fine-tuned ink model with its original make it worse instead of better?
 - [Step 3](research/step3-plan.md) is finished. The research session recalculated it from the saved predictions of all 46 runs, following the locked plan, and reported to Matthias.
 - Checked [four community projects](research/related-work.md), with credit.
-- Getting BoT ready for the 31 December Progress Prize: [report outline](research/report-outline.md), [form checklist](research/prize-form.md) and charts are done.
+- Getting BoT ready for the 31 December Progress Prize: [report outline](research/report-outline.md), form checklist and charts are done.
 
 ### Next
 - Matthias writes the 2-page report and decides when the repo goes public.

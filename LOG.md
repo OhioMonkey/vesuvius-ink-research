@@ -128,7 +128,7 @@ Newest entry last. Times are Pacific.
 
 ## 2026-12-24, about noon: step 1 prepared on the Mac, nothing rented
 
-- **Pods:** none running, no saved volumes. Balance $8.5855. It was $8.6027 right after Run 01, so Run 01's final cost is **$1.41**, not $1.40.
+- **Pods:** none running, no saved volumes. A last small charge arrived, so Run 01's final cost is **$1.41**, not $1.40.
 - **Real download:** about 1.1 GB for w058 and w060 (layers and labels) plus 273 MB for Argus V3. The test data takes 2.2 GB once built.
 - **Saved Run 01 build:** not needed. The Argus scoring code only uses standard Python packages.
 - **Checked on the Mac:** Argus V3's SHA-256 matches, all its weights load, and `prep_1447.py` works with zarr 2.18.7. Data is in `~/scrolls/step-01`.
@@ -182,7 +182,7 @@ Newest entry last. Times are Pacific.
 - **Blending is safer** at 1 letter only.
 - **Noticed afterwards, not a locked test:** the blend's win comes from 1 letter. At 3 letters the two are tied.
 - **Checks:** 282 files matched by SHA-256 and all 30 runs opened, then the Pod was terminated. No Pods are running. A second, exact AUC method agrees to 0.000002 on the 62 main maps.
-- **Cost:** $1.27 by the balance ($28.5855 to $27.3194). A last charge of a few cents may still arrive, as it did after Run 01.
+- **Cost:** $1.27 by the account balance. A last charge of a few cents may still arrive, as it did after Run 01.
 - **Details:** `results/step-02/`.
 
 ## 2026-12-24, late afternoon: Tephra v1 planned, Tephra v0 not scored on 1447
@@ -214,7 +214,7 @@ Newest entry last. Times are Pacific.
 - **Tephra v0 on 1667 page w029:** 0.453 AUC forward and 0.596 reversed, against 0.887 for Argus V3. Not an even match, because Argus trained on other parts of 1667.
 - **What went wrong:** the reversed v0 check ran out of memory room on the Mac twice, so it ran on the Pod.
 - **Checks:** all 45 files matched by SHA-256, then the Pod was terminated. No Pods are running.
-- **Cost:** $1.49 by the balance ($27.2969 to $25.8101). A last small charge may still arrive.
+- **Cost:** $1.49 by the account balance. A last small charge may still arrive.
 - **Details:** `results/tephra-1/` and `results/tephra-0-w029/`.
 
 ## 2026-12-24, 7:57 to 8:25 PM: step 3 starts
@@ -232,7 +232,7 @@ Newest entry last. Times are Pacific.
 - **All 46 runs finished** at about 2:40 AM, with no failed run and no stop. The run code's own count was $3.91.
 - **Files:** a last copy, then SHA-256 of all 402 files on the Pod and on the Mac: identical. `step3_check_files.py`: 46 runs, 32 of 32 extra mixes, no problems.
 - **Pod terminated** at 2:47 AM after the files were checked. `list-pods` shows none.
-- **Cost:** $3.93 by the balance ($25.8094 to $21.8782), under the $5 limit. A last small charge may still arrive.
+- **Cost:** $3.93 by the account balance, under the $5 limit. A last small charge may still arrive.
 - **Analysis:** the locked `step3_analyse.py`, run once, unchanged. Prediction: **wrong**. Opposite: **confirmed**. No score was looked at before this.
 - **Details:** `results/step-03/`.
 
@@ -246,7 +246,7 @@ Newest entry last. Times are Pacific.
 ## 2026-12-25, 12:35 PM: step 3 files checked by the Tephra session, scores not opened
 
 - **Why:** Matthias asked what happened to step 3 and for its results.
-- **Runpod:** no Pods, running or stopped. Step 3 cost $3.96 of its $5 limit. Balance $21.8515.
+- **Runpod:** no Pods, running or stopped. Step 3 cost $3.96 of its $5 limit.
 - **Files:** all 46 runs are on the Mac in full, plus 32 of 32 extra mixes. All 402 files match the saved fingerprints and `step3_check_files.py` found no problems.
 - **Analysis:** ran the locked script again. Its output is identical to `results/step-03/analysis.json`. The script, plan and letter files haven't changed since before the first run.
 - **Still blind:** the output went to a file and was compared by fingerprint. This session did not read any 0846A score, so Tephra v1's final test on 0846B can still be called blind.

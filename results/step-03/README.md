@@ -67,7 +67,7 @@ The check passed, so the 0846A runs went ahead. Trained on w058 and tested on w0
 - `SHA256SUMS`: all 402 result files. The Mac copy matched the Pod before the Pod was terminated. Weights and score maps are on the Mac in `~/scrolls/step-03/runs` (8.1 GB), not in this repo.
 
 ## Cost
-$3.93 of the $5 limit, by the balance ($25.8094 to $21.8782). One RTX PRO 4000 Pod for about 6.8 hours. A last small charge may still arrive.
+$3.93 of the $5 limit, by the account balance. One RTX PRO 4000 Pod for about 6.8 hours. A last small charge may still arrive.
 
 ## Correction, 25 December 2026
 Added by the research session after recalculating all 46 runs from the saved predictions. The original sentence is still above.

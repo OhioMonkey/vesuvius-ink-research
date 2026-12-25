@@ -28,7 +28,7 @@ The tutorial's own settings, unchanged: patch size 64 x 256 x 256, batch size 2,
 Best pictures: `previews/previews_compared.png` and `previews/area_020000_labels.png` (red outlines are the labels).
 
 ## Cost
-**$1.40** of the $4 limit, from the Runpod balance ($10.00 to $8.60) right after shutdown. A last small charge arrived later, so the final cost is **$1.41**. The Pod ran for about 5 hours. It is terminated and no Pods are running.
+**$1.40** of the $4 limit, from the Runpod balance right after shutdown. A last small charge arrived later, so the final cost is **$1.41**. The Pod ran for about 5 hours. It is terminated and no Pods are running.
 
 ## What went wrong
 1. **Missing libraries.** The tutorial doesn't mention the C++ libraries its code now needs.

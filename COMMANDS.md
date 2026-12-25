@@ -140,7 +140,7 @@ shasum -a 256 -c POD_SHA256SUMS
 uvx --from huggingface_hub python /root/scripts/fetch_manifest.py /root/manifests/level3.tsv /root/manifests/roi.tsv && bash /root/scripts/05_predict.sh
 ```
 
-Runpod: `delete-pod u1ld143ea9gw2o`, `list-pods` (none), `get-balance` ($8.60).
+Runpod: `delete-pod u1ld143ea9gw2o`, `list-pods` (none), `get-balance`.
 
 ## 2026-12-24: step 1 preparation, on the Mac
 
@@ -157,7 +157,7 @@ INK_DATA=~/scrolls/step-01/data ../venv/bin/python ../time_check.py   # copy in 
 Step 1 scoring, inside `~/scrolls/step-01/ink-swarm`:
 
 ```bash
-INK_DATA=~/scrolls/step-01/data caffeinate -i ../venv/bin/python -u ~/claude-tasks/vesuvius-ink-research/scripts/step1_score.py ../argus-v3.pth ../results
+INK_DATA=~/scrolls/step-01/data caffeinate -i ../venv/bin/python -u scripts/step1_score.py ../argus-v3.pth ../results
 ```
 
 ## 2026-12-24: step 2 Pod
@@ -182,12 +182,12 @@ Step 2 finish, on the Mac:
 ~/scrolls/step-01/venv/bin/python scripts/step2_report.py ~/scrolls/step-02/runs configs/step-02 ~/scrolls/step-01/data results/step-02
 ```
 
-Runpod: `delete-pod 5diaq9312tf167`, `list-pods` (none), `get-balance` ($27.3194).
+Runpod: `delete-pod 5diaq9312tf167`, `list-pods` (none), `get-balance`.
 
 ## Tephra v1 stage 1 (2026-12-24)
 
 ```
-list-pods (none), get-balance ($27.2969)
+list-pods (none), get-balance
 create-pod gpu="NVIDIA RTX A5000" ...            # refused: sold out
 create-pod name=tephra-v1-stage-1 image=runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404 cloud=SECURE
            gpu="NVIDIA RTX PRO 4000 Blackwell" x1 minCudaVersion=12.8 disk=70 ports=22/tcp startSsh=true stopAt=2026-12-25T04:28:00Z
@@ -207,13 +207,13 @@ sha256sum on the Pod and shasum -a 256 on the Mac              # 45 of 45 the sa
 python scripts/tephra1_analyse.py ~/scrolls/tephra-v1/runs configs/step-02 ~/scrolls/step-01/data results/tephra-1/analysis.json
 python scripts/tephra1_ranges.py results/tephra-1/ranges_afterwards.json <same arguments>   # afterwards, extra
 python score_w029.py report                                    # in ~/scrolls/tephra-v0-test
-delete-pod qf0zxmevbmjqca; list-pods (none); get-balance ($25.8101)
+delete-pod qf0zxmevbmjqca; list-pods (none); get-balance
 ```
 
 ## 2026-12-24: step 3 Pod
 
 ```
-list-pods (none), get-balance ($25.8094)
+list-pods (none), get-balance
 create-pod gpu="NVIDIA RTX A5000" ...            # refused: sold out
 create-pod name=vesuvius-step-03 image=runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404 cloud=SECURE
            gpu="NVIDIA RTX PRO 4000 Blackwell" x1 minCudaVersion=12.8 disk=50 persistent /workspace 20 GB ports=22/tcp
@@ -233,4 +233,4 @@ Step 3 finish, on the Mac (2026-12-25):
 ~/scrolls/step-01/venv/bin/python scripts/step3_analyse.py ~/scrolls/step-03/runs configs/step-03 ~/scrolls/step-03/data ~/scrolls/step-03/analysis/results.json
 ```
 
-Runpod: `delete-pod um0guv6sh5bfjf`, `list-pods` (none), `get-balance` ($21.8782).
+Runpod: `delete-pod um0guv6sh5bfjf`, `list-pods` (none), `get-balance`.

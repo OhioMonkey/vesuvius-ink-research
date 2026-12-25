@@ -18,7 +18,7 @@
 
 No Pod is running, and 0841 is still closed.
 
-**For the Progress Prize (due 31 December 2026, 11:59pm Pacific):** [report outline and facts](report-outline.md) · [what the form needs](prize-form.md) · [charts](../results/figures/README.md). Matthias writes the report himself.
+**For the report:** [outline and facts](report-outline.md) · [charts and pictures](../results/figures/README.md) · [the tool](../tool/README.md). Matthias writes the report himself.
 
 **Related work, checked before renting:** [Jonathan8520 and brak](related-work.md). Neither stops step 3. **New limit to report:** the experts read the test letters from a map made by models trained on our practice sheets, so tuned models may look a little too good against the original.
 
@@ -58,7 +58,7 @@ Made from step 2's saved predictions, after the question changed, so it can't co
 
 The older idea of confirming the 1-letter result on 0846A is **paused**.
 
-Matthias also decides whether to post the [Discord draft](discord-draft.md). Never post it for him.
+Matthias also decides whether to ask on Discord. Never post for him.
 
 ## Rules from Matthias
 - Rent nothing without his yes to the price. No training on the Mac: a speed test froze it. Never touch CodeBot's Pod.
@@ -103,9 +103,9 @@ python seg_eval.py --tta 8 --patch 256 --offs 0 \
 - **Step 3 plan (locked):** [step3-plan.md](step3-plan.md)
 - **Step 2 plan (locked):** [step2-plan.md](step2-plan.md)
 - **Harmful blends, exploratory:** [blend-harm-exploratory.md](blend-harm-exploratory.md)
-- **Step 2 check, next options and prize view:** [step2-check.md](step2-check.md)
+- **Step 2 check and next options:** [step2-check.md](step2-check.md)
 - **Checks behind it:** [earlier-checks.md](earlier-checks.md)
-- **Research:** [history](history.md) · [training guide](training-guide.md) · [data](data.md) · [mistakes](mistakes.md) · [angles](angles.md) · [how we win](how-we-win.md)
+- **Research:** [history](history.md) · [training guide](training-guide.md) · [data](data.md) · [mistakes](mistakes.md) · [angles](angles.md)
 - **Measurements:** [measurements/](measurements/)
 - **To push from the Mac:** `~/scrolls/research/tools/push_research.sh "message" file1 file2`
 

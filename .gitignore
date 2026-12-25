@@ -17,3 +17,8 @@ ink-dataset/
 *.tif
 *.tiff
 .DS_Store
+
+# the tool
+tool/models/
+bot-example-result/
+__pycache__/

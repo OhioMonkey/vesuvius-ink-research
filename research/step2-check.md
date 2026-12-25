@@ -67,21 +67,8 @@ Neither scroll below is on [Argus V3's training list](https://huggingface.co/rui
 
 **For either:** lock the plan first, with one question (blend against normal at 1 letter), no peeking, and the same scoring rules.
 
-## 5. Could this win a Progress Prize by 31 December?
-**Possible, but a long shot. As it stands, no.** My guess is about 1 in 10 for a small award if we sent only this result. The [prize page](https://scrollprize.org/prizes) wants things people use to read scrolls, shown on several scrolls.
-
-A fair comparison from the [winners page](https://scrollprize.org/winners): "various ink detection experiments" won $500 and "small quantitative improvements to ink detection via ensembling" won $250.
-
-**Missing:**
-1. The same result on a second scroll (option A).
-2. A small, documented tool: give it a model, a page and one traced letter, get a safe blended model.
-3. Before-and-after pictures on several scrolls, including failures.
-4. The forgetting check.
-5. A public repo. Ours is private.
-6. An answer on licences. The method must be released under a permissive licence, and the 1447 labels are non-commercial. Ask on Discord. 0846A's MIT labels would help.
-7. Someone else trying it.
-
-**My advice:** do the free forgetting check and option A first. Submit by 31 December only if option A passes and the tool works. Otherwise wait for a later month. The page says entries are judged monthly, but it doesn't list January's deadline.
+## 5. Removed
+This part was planning notes, not results. It was taken out on 25 December 2026.
 
 ## Limits of this check
 The per-page tests, the map averaging and the comparison with step 100 weren't locked beforehand. I didn't retrain anything. I read the label descriptions and letter lists for options A and B, but haven't opened the scans.

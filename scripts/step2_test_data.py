@@ -1,6 +1,6 @@
 """Mac test: no model is loaded or trained. Checks step 2's tiles, hidden letters, left-out strip and repeatability."""
-import sys, os, types, itertools; os.chdir("/Users/matthias/scrolls/step-01/ink-swarm"); sys.path.insert(0, os.getcwd())
-R = "/Users/matthias/claude-tasks/vesuvius-ink-research"; src = open(R + "/scripts/step2_run.py").read()
+import sys, os, types, itertools; REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(os.path.expanduser("~/scrolls/step-01/ink-swarm")); sys.path.insert(0, os.getcwd())
+R = REPO; src = open(R + "/scripts/step2_run.py").read()
 i = src.index("norm = T.robust_norm"); j = src.index("class Mixed"); cfg = [l for l in src.splitlines() if l.startswith("CFG = ")][0]
 import numpy as np, torch, json, train as T; from PIL import Image; Image.MAX_IMAGE_PIXELS = None
 torch.set_num_threads(2); a = types.SimpleNamespace(letters=R + "/configs/step-02"); exec(cfg); exec(src[i:j]); T.time = types.SimpleNamespace(time=lambda: 0)

@@ -1,6 +1,6 @@
 """Mac test with made-up runs: the original's AUC must come out as in step 1, and planted gains must be found."""
-import os, json, numpy as np, subprocess, sys, shutil
-S = "/Users/matthias/scrolls/step-01/"; D = "/private/tmp/claude-501/s/809154957513/scratchpad/fake_runs"; shutil.rmtree(D, ignore_errors=True); os.makedirs(D); R = "/Users/matthias/claude-tasks/vesuvius-ink-research"; rng = np.random.default_rng(0)
+import os, json, numpy as np, subprocess, sys, shutil, tempfile
+S = os.path.expanduser("~/scrolls/step-01/"); D = os.path.join(tempfile.gettempdir(), "bot_fake_runs"); shutil.rmtree(D, ignore_errors=True); os.makedirs(D); R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); rng = np.random.default_rng(0)
 import scipy.stats
 def m(v, y): r = scipy.stats.rankdata(v); n1, n0 = y.sum(), (~y).sum(); return dict(auc=float((r[y].sum() - n1 * (n1 + 1) / 2) / (n1 * n0)), false_ink=float((v[~y] >= np.quantile(v[y], .2)).mean()))
 Z = {}
