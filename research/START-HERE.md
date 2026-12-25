@@ -18,7 +18,7 @@
 
 No Pod is running, and 0841 is still closed.
 
-**For the report:** [outline and facts](report-outline.md) · [charts and pictures](../results/figures/README.md) · [the tool](../tool/README.md). Matthias writes the report himself.
+**For the report:** [outline and facts](report-outline.md) · [charts and pictures](../results/figures/README.md) · [the tool](../tool/README.md). Claude wrote the [first draft](../report/); Matthias fills in the blanks and edits it.
 
 **Related work, checked before renting:** [Jonathan8520 and brak](related-work.md). Neither stops step 3. **New limit to report:** the experts read the test letters from a map made by models trained on our practice sheets, so tuned models may look a little too good against the original.
 

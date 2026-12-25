@@ -4,7 +4,7 @@ Matthias's project website reads this file. Each session edits only its own sect
 
 ## Research
 
-**Updated:** 2026-12-25 13:51 Pacific
+**Updated:** 2026-12-25 14:56 Pacific
 
 ### Now
 - Question: when does blending a fine-tuned ink model with its original make it worse instead of better?
@@ -15,7 +15,7 @@ Matthias's project website reads this file. Each session edits only its own sect
 - Tested the tool with one full 500-step run on the Mac ($0). It gave about the same result as the saved step 2 run. Old-scroll practice is now the recommended setting.
 
 ### Next
-- Matthias writes the 2-page report and decides when the repo goes public.
+- Matthias fills the three blanks in the [report draft](report/) and decides when the repo goes public. The draft shows 0846A scores.
 - [Anchor or blend?](research/anchor-test-plan.md) is a locked plan. It needs Matthias's yes before any code or Pod.
 
 ### Blocked
