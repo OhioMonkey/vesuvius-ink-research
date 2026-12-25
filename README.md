@@ -1,6 +1,8 @@
 # BoT: Blend or Tune
 **You have a new scroll and only a few labelled letters. Should you tune an ink model on them, blend it with the original, or leave it alone?**
 
+**[Read the 2-page report (PDF)](report/BoT-report.pdf)**
+
 We tested this with 76 training runs on two Herculaneum scrolls, PHerc. 1447 and PHerc. 0846A. This repo has the results, including the bad runs, and a [small tool](tool/README.md) to try it yourself.
 
 - **Normal tuning:** keep training a finished model on your letters.
@@ -90,6 +92,7 @@ Our code is [MIT](LICENSE). **Label and scroll pictures are not: they are CC BY-
 ## What's in here
 | Where | What |
 |---|---|
+| [report/](report/BoT-report.pdf) | The 2-page report |
 | [tool/](tool/README.md) | The tool and its example |
 | [results/](results/) | Every run, charts and pictures |
 | [research/](research/START-HERE.md) | Plans, checks and background |
