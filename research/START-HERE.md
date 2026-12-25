@@ -52,7 +52,7 @@ Made from step 2's saved predictions, after the question changed, so it can't co
 4. ~~Rent the Pod.~~ **Done by the CodeBot session**, because Matthias told it to run step 3. RTX PRO 4000, runs started at 8:13 PM Pacific on 24 December. **That session owns the Pod.** The research session must not touch it or rent another.
 5. Results are copied to `~/scrolls/step-03/runs`. **Don't look at any score until all 46 runs are done.** Then run `step3_check_files.py`, terminate the Pod, and run `step3_analyse.py`.
 
-**Done while step 3 was running** (Matthias, 24 December): Diego's stos study and the Reader V5 benchmark are in [related work](related-work.md). The [anchor or blend test](anchor-test-draft.md) is only a draft. Don't run it without Matthias's yes.
+**Done while step 3 was running** (Matthias, 24 December): Diego's stos study and the Reader V5 benchmark are in [related work](related-work.md). The [anchor or blend test](anchor-test-plan.md) is only a draft. Don't run it without Matthias's yes.
 
 The older idea of confirming the 1-letter result on 0846A is **paused**.
 

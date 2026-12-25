@@ -41,7 +41,7 @@ These are published AUC points. We did not open or score 0841.
 - **What it can't tell us:** the anchor came in together with several other changes, so its own effect isn't known.
 - **Care:** it trained on parts of 1447 and 0841, so its model can't be tested fairly on those.
 
-Comparison with blending, and a small test we could run: [draft](anchor-test-draft.md).
+Comparison with blending, and a small test we could run: [locked plan](anchor-test-plan.md).
 
 ## 4. Reader V5, and the OneSheet benchmark
 **Credit:** Reader V5 by [Domenico Russo](https://github.com/DomRusso2/reader-v5). Benchmark by Pray Apostel in [OneSheet](https://github.com/praysimanjuntak/onesheet/blob/main/docs/ink.md#reader-v5).

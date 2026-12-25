@@ -235,3 +235,10 @@ Newest entry last. Times are Pacific.
 - **Cost:** $3.93 by the balance ($25.8094 to $21.8782), under the $5 limit. A last small charge may still arrive.
 - **Analysis:** the locked `step3_analyse.py`, run once, unchanged. Prediction: **wrong**. Opposite: **confirmed**. No score was looked at before this.
 - **Details:** `results/step-03/`.
+
+## 2026-12-25: anchor test plan locked
+
+- **Matthias asked** which open decision to take first, and agreed to the anchor test before any new Tephra v1 plan.
+- **Plan:** `research/anchor-test-draft.md` became `research/anchor-test-plan.md`, locked. 2,000 steps, 14 runs, verdict rule and blind rule fixed in advance. The old file is a pointer.
+- **Cost:** about $1.22 from step 3's measured speed (the draft said $1.16), limit $2.
+- **Not done:** no code written, no Pod rented. Both wait for Matthias's yes.

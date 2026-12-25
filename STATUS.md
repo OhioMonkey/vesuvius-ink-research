@@ -25,7 +25,7 @@ Matthias's project website reads this file. Each session edits only its own sect
 
 ## Runs (CodeBot)
 
-**Updated:** 2026-12-25 03:00 Pacific
+**Updated:** 2026-12-25 10:29 Pacific
 
 ### Now
 - [Step 3 is finished](results/step-03/README.md): all 46 runs done. The prediction is **wrong** and the opposite is **confirmed**: long training hurt normal tuning, and the blend kept its gain.
@@ -34,7 +34,7 @@ Matthias's project website reads this file. Each session edits only its own sect
 - No Pods are running.
 
 ### Next
-- Matthias decides on the follow-up test after step 3.
+- [Anchor or blend?](research/anchor-test-plan.md) is locked: 14 runs, about $1.22, limit $2. It needs Matthias's yes before code is written or a Pod is rented.
 - Matthias decides whether Tephra v1 stops here or gets a new plan.
 
 ### Blocked
