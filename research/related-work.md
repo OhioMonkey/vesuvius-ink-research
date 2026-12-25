@@ -1,8 +1,8 @@
-# Related work: two community projects, checked 24 December 2026
+# Related work: community projects, checked 24 December 2026
 
-Checked before renting the step 3 Pod. The locked [plan](step3-plan.md) was not changed.
+Projects 1 and 2 were checked before the step 3 Pod was rented, and 3 and 4 after its runs had started. The verdict rules in the [plan](step3-plan.md) did not change.
 
-**Answer: neither one is a reason to stop step 3.** The first one led to a new limit we must report with our results.
+**Answer: none of them is a reason to stop step 3.** The first one led to a new limit we must report with our results.
 
 ## 1. Jonathan8520: 3D labels and a half-and-half blend on 0846A
 **Credit:** Jonathan8520, who says the work was directed by them and made with Claude. [Repo](https://github.com/Jonathan8520/vesuvius-3d-ink-labels) · [report](https://github.com/Jonathan8520/vesuvius-3d-ink-labels/blob/main/docs/report.md)
@@ -31,6 +31,35 @@ These are published AUC points. We did not open or score 0841.
 - Some runs average weights within one training run. We found none that blends a tuned model with its original, so it doesn't answer our question.
 
 **For step 3:** we use none of its models, labels or pictures. One useful warning: it repeats a run with another seed to show normal training noise. We already use 8 seeds.
+
+## 3. Diego Lescano: adapting stos to 9 µm scans with an L2 anchor
+**Credit:** Diego Lescano. [Repo](https://github.com/dlescanogithub/vesuvius-stos-9um-study) · [Phase 4 report](https://github.com/dlescanogithub/vesuvius-stos-9um-study/blob/main/reports/PHASE4_REPORT.md)
+
+**It is the right project.** From Phase 4 on, training adds a penalty for moving away from the original `stos` model: "L2 anchor `1e-4 * ||theta - theta_pretrained||^2`".
+- **Reported result:** AUC went from 0.677 to 0.702 on the page with human labels, against the original with the same 2x upsampling. It also rose on two pages checked against another model's map.
+- **The study says so itself:** no new letters became readable, the background stayed high, and the tests are small.
+- **What it can't tell us:** the anchor came in together with several other changes, so its own effect isn't known.
+- **Care:** it trained on parts of 1447 and 0841, so its model can't be tested fairly on those.
+
+Comparison with blending, and a small test we could run: [draft](anchor-test-draft.md).
+
+## 4. Reader V5, and the OneSheet benchmark
+**Credit:** Reader V5 by [Domenico Russo](https://github.com/DomRusso2/reader-v5). Benchmark by Pray Apostel in [OneSheet](https://github.com/praysimanjuntak/onesheet/blob/main/docs/ink.md#reader-v5).
+
+Average over 4 scrolls and 8 windows, as published:
+
+| Model | False ink at 80% recall | AUC |
+|---|---|---|
+| Reader V3 | 19.99% | 0.886 |
+| Rectina M6 | 17.31% | 0.898 |
+| Argus V3 (ours to start from) | 17.16% | 0.896 |
+| **Reader V5** | **14.78%** | **0.912** |
+
+- **Best on average, but not everywhere.** Against Argus V3 it won 2 scrolls and lost 2, so the benchmark doesn't call it better than Argus V3.
+- I matched the averages in the table to the benchmark's published results file. I didn't rerun it.
+- These numbers can't be compared with ours: other windows and another way of averaging.
+- **Important for us:** Reader V5 [trained on Jeff Chen's 0846A labels](https://github.com/DomRusso2/reader-v5#training-data). It doesn't say which sheets. So it can't be a fair starting model for our 0846A tests. It lists 1447, 0841 and 0846B as never used.
+- **Step 3 isn't affected,** because we start from Argus V3.
 
 ## Who made our 0846A labels?
 

@@ -13,10 +13,10 @@
 | Run 01 | CodeBot's tutorial run. It made **Tephra v0** | Finished, $1.41, Pod terminated |
 | 1 | Reproduce Argus V3's two 1447 scores | **Done and checked.** 0.860 and 0.791, on the Mac, $0. [Results](../results/step-01/README.md) |
 | 2 | 30 runs on 1447 only | **Done and checked.** Prediction half right, $1.27. [Results](../results/step-02/README.md) · [my check](step2-check.md) |
-| 3 | Training length and harmful blends, on PHerc. 0846A | **Locked and approved, no runs yet.** 46 runs, limit $5. The code is written and reviewed. Waiting for the Tephra Pod to finish. [Plan](step3-plan.md) |
+| 3 | Training length and harmful blends, on PHerc. 0846A | **Running since 8:13 PM Pacific,** started by the CodeBot session. 46 runs, limit $5. No scores until all are done. [Plan](step3-plan.md) |
 | Later | One final test on 0841 | Not approved. 0841 stays closed |
 
-No Pods are running, and 0841 is still closed.
+Only the step 3 Pod is running, and 0841 is still closed.
 
 **Related work, checked before renting:** [Jonathan8520 and brak](related-work.md). Neither stops step 3. **New limit to report:** the experts read the test letters from a map made by models trained on our practice sheets, so tuned models may look a little too good against the original.
 
@@ -49,12 +49,10 @@ Made from step 2's saved predictions, after the question changed, so it can't co
 1. ~~Prepare the letters and pages, and lock the plan.~~ **Done.** Letters, masks, seeds and scripts: `configs/step-03`. Cut pages, on this Mac only: `~/scrolls/step-03/data`.
 2. ~~Matthias's yes to rent.~~ **Done**, for one Pod and up to $5. His extra rules are under "Later changes" in the plan.
 3. ~~Get the code reviewed (`scripts/step3_*`), and fix what the review finds.~~ **Done.** The fixes are listed at the end of the plan.
-4. Wait until CodeBot's Tephra Pod is terminated. Then rent an RTX A5000, or an RTX PRO 4000 if none is in stock.
+4. ~~Rent the Pod.~~ **Done by the CodeBot session**, because Matthias told it to run step 3. RTX PRO 4000, runs started at 8:13 PM Pacific on 24 December. **That session owns the Pod.** The research session must not touch it or rent another.
 5. Results are copied to `~/scrolls/step-03/runs`. **Don't look at any score until all 46 runs are done.** Then run `step3_check_files.py`, terminate the Pod, and run `step3_analyse.py`.
 
-**Once step 3 is running, without touching it** (Matthias, 24 December):
-- Check whether [Diego's stos study](https://github.com/dlescanogithub/vesuvius-stos-9um-study) is the work on adapting stos with an L2 anchor. Matthias isn't sure it's the same project. Compare that idea with blending, and draft a small follow-up test with its cost. **Don't run it.**
-- Check the [Reader V5 benchmark](https://github.com/praysimanjuntak/onesheet/blob/main/docs/ink.md#reader-v5) and credit it in [related work](related-work.md).
+**Done while step 3 was running** (Matthias, 24 December): Diego's stos study and the Reader V5 benchmark are in [related work](related-work.md). The [anchor or blend test](anchor-test-draft.md) is only a draft. Don't run it without Matthias's yes.
 
 The older idea of confirming the 1-letter result on 0846A is **paused**.
 
