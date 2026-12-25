@@ -209,3 +209,18 @@ python scripts/tephra1_ranges.py results/tephra-1/ranges_afterwards.json <same a
 python score_w029.py report                                    # in ~/scrolls/tephra-v0-test
 delete-pod qf0zxmevbmjqca; list-pods (none); get-balance ($25.8101)
 ```
+
+## 2026-12-24: step 3 Pod
+
+```
+list-pods (none), get-balance ($25.8094)
+create-pod gpu="NVIDIA RTX A5000" ...            # refused: sold out
+create-pod name=vesuvius-step-03 image=runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404 cloud=SECURE
+           gpu="NVIDIA RTX PRO 4000 Blackwell" x1 minCudaVersion=12.8 disk=50 persistent /workspace 20 GB ports=22/tcp
+           env PUBLIC_KEY=<Mac public key> stopAt=2026-12-25T12:25:00Z
+rsync -rlt configs/step-02 configs/step-03 -> /workspace/configs; scripts/step3_* -> /workspace/scripts; the four cut pages -> /root/data
+tmux setup: bash /workspace/scripts/step3_setup.sh > /workspace/runs/setup.log
+tmux tiny:  bash /workspace/scripts/step3_start.sh step3_tiny_test.py 0.58 1798171064 1798201500
+tmux run:   bash /workspace/scripts/step3_start.sh step3_run.py 0.58 1798171064 1798201500
+caffeinate -i bash scripts/step3_copy.sh > ~/scrolls/step-03/copy.log     # on the Mac
+```

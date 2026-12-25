@@ -216,3 +216,13 @@ Newest entry last. Times are Pacific.
 - **Checks:** all 45 files matched by SHA-256, then the Pod was terminated. No Pods are running.
 - **Cost:** $1.49 by the balance ($27.2969 to $25.8101). A last small charge may still arrive.
 - **Details:** `results/tephra-1/` and `results/tephra-0-w029/`.
+
+## 2026-12-24, 7:57 to 8:25 PM: step 3 starts
+
+- **Matthias said to start step 3**, from the session he was talking to, and to use whatever is most cost effective.
+- **Pod:** the RTX A5000 sold out as we asked for it, so we rented one RTX PRO 4000 (`um0guv6sh5bfjf`) at 7:57 PM, $0.57 an hour plus a 50 GB disk and a 20 GB `/workspace` disk. It stops by itself at 4:25 AM, which keeps the total under $5. A cheaper community RTX 3090 ($0.22 an hour) was in stock but was not rented.
+- **Code:** the locked scripts at commit `6031e6d`, unchanged.
+- **What went wrong:** the first copy to `/workspace` failed, because that disk doesn't allow changing file owners. Copying without owners worked. Nothing had run yet.
+- **Setup:** finished at 8:11 PM. **Tiny test:** passed all 6 checks at about 8:13 PM.
+- **Runs started** at 8:13 PM. The original model matches its published 1447 scores, and the repeat test gave identical weights. The copy loop runs on the Mac.
+- **Blind:** no score has been looked at. Only "passed" or "failed" for the 1447 overtraining check will be shown before all 46 runs are done.
