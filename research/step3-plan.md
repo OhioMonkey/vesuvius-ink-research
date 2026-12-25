@@ -145,3 +145,9 @@ All made on 24 December 2026, before any run and before any score existed. Matth
 - **Money:** stop and ask if the estimated total passes $5, instead of $4.50. This now covers the side tests and mixes too.
 - **Blind:** nobody looks at a score until all 46 runs are done. The only thing shown earlier is "passed" or "failed" for the 1447 overtraining check.
 - **Timed runs:** the two 1447 runs are also the two runs we time.
+
+**After an independent review of the code** (same day, still before any run or score):
+- **Distance:** 71 training pixels on sheet B, all labelled blank, were closer than 23 voxels to checked papyrus on the main test page. The closest was 13.4. The "at least 25" in the locked text was wrong for them. The hidden strips are now 2 pixels wider. Measured again on every pixel: none under 23, closest 24.6 ([check](../configs/step-03/check_strict.txt)).
+- **Bottom edge:** a strip of the main test page (23,571 pixels of blank papyrus, 0.6%) would never have got a prediction. The 0846A pages now get empty space added after their last row and column, so every scored pixel gets one. 1447 is unchanged.
+- **Order of the verdicts:** if a result fits two rows of a table, the first row that fits counts.
+- **Failed runs:** a run that ends in invalid numbers is reported and never repeated. If it's a main run, the verdict is "cannot be judged".

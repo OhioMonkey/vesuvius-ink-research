@@ -46,7 +46,7 @@ Made from step 2's saved predictions, after the question changed, so it can't co
 **Steps:**
 1. ~~Prepare the letters and pages, and lock the plan.~~ **Done.** Letters, masks, seeds and scripts: `configs/step-03`. Cut pages, on this Mac only: `~/scrolls/step-03/data`.
 2. ~~Matthias's yes to rent.~~ **Done**, for one Pod and up to $5. His extra rules are under "Later changes" in the plan.
-3. Get the code reviewed (`scripts/step3_*`), and fix what the review finds.
+3. ~~Get the code reviewed (`scripts/step3_*`), and fix what the review finds.~~ **Done.** The fixes are listed at the end of the plan.
 4. Wait until CodeBot's Tephra Pod is terminated. Then rent an RTX A5000, or an RTX PRO 4000 if none is in stock.
 5. Results are copied to `~/scrolls/step-03/runs`. **Don't look at any score until all 46 runs are done.** Then run `step3_check_files.py`, terminate the Pod, and run `step3_analyse.py`.
 
