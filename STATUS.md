@@ -4,7 +4,7 @@ Matthias's project website reads this file. Each session edits only its own sect
 
 ## Research
 
-**Updated:** 2026-12-25 12:54 Pacific
+**Updated:** 2026-12-25 13:51 Pacific
 
 ### Now
 - Question: when does blending a fine-tuned ink model with its original make it worse instead of better?
@@ -12,6 +12,7 @@ Matthias's project website reads this file. Each session edits only its own sect
 - Checked [four community projects](research/related-work.md), with credit.
 - Getting BoT ready for the 31 December Progress Prize: [report outline](research/report-outline.md), form checklist and charts are done.
 - Built [the BoT tool](tool/README.md), before-and-after pictures, a new README and the MIT license. The repo is still private.
+- Tested the tool with one full 500-step run on the Mac ($0). It gave about the same result as the saved step 2 run. Old-scroll practice is now the recommended setting.
 
 ### Next
 - Matthias writes the 2-page report and decides when the repo goes public.

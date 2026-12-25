@@ -23,8 +23,16 @@ def cli(*a): r = subprocess.run([sys.executable, bot.__file__, "run", "--model",
 c, o = cli("--page", d1, "--out", f"{D}/r1"); T, B = (torch.load(f"{D}/r1/{n}.pth", weights_only=True)["model"] for n in ("tuned", "blend50")) if c == 0 else ({}, {})
 ok["a full run works and gives scores"] = c == 0 and set(json.load(open(f"{D}/r1/report.json"))["scores"]) == {"original", "tuned", "blend"} and all(os.path.exists(f"{D}/r1/ink_{n}.png") for n in ("original", "tuned", "blend"))
 ok["the blend is exactly half and half"] = bool(T) and all(torch.allclose(B[n], (W[n] + T[n]) / 2) for n in W) and any(not torch.equal(T[n], W[n]) for n in W)
-c, o = cli("--page", d2, "--old", d1, "--out", f"{D}/r2"); ok["no held-back letters: says it can't tell, gives no score"] = c == 0 and "CAN'T TELL" in o and json.load(open(f"{D}/r2/report.json"))["scores"] is None and "AUC  " not in o
-c, o = cli("--page", d2, "--test-page", d4, "--out", f"{D}/r3"); ok["a separate test page works"] = c == 0 and "On the held-back letters" in o
+c, o = cli("--page", d2, "--old", d1, "--out", f"{D}/r2"); ok["no warning when old scrolls are used"] = "MAY NOT APPLY" not in o; ok["no held-back letters: says it can't tell, gives no score"] = c == 0 and "CAN'T TELL" in o and json.load(open(f"{D}/r2/report.json"))["scores"] is None and "AUC  " not in o
+c, o = cli("--page", d2, "--test-page", d4, "--out", f"{D}/r3"); ok["warns when old scrolls are skipped"] = "MAY NOT APPLY" in o and "MAY NOT APPLY" in json.load(open(f"{D}/r3/report.json"))["warning"]; ok["a separate test page works"] = c == 0 and "On the held-back letters" in o
+s = types.SimpleNamespace(seed=1, steps=3, batch=2, chunk=1, keep_free=0, rest=0, save_every=1, max_slowdown=99, resume=False, out=f"{D}/r7"); os.makedirs(s.out); cpu = torch.device("cpu"); bot.say = lambda *q: None
+full = bot.tune(W, p, [], s, cpu); real, calls = bot.backward, []
+def broken(*q): calls.append(1); return real(*q) if len(calls) < 3 else (_ for _ in ()).throw(KeyboardInterrupt)
+bot.backward = broken
+try: bot.tune(W, p, [], s, cpu); cut = False
+except KeyboardInterrupt: cut = True
+bot.backward = real; s.resume = True; again = bot.tune(W, p, [], s, cpu); ok["a stopped run goes on and ends with the same model"] = cut and all(torch.allclose(again[n], full[n], atol=1e-6) for n in full) and any(not torch.equal(full[n], W[n]) for n in W)
+os.makedirs(f"{D}/many"); os.symlink(d1, f"{D}/many/a"); os.symlink(d2, f"{D}/many/b"); ok["--old takes a folder full of pages"] = len(bot.old_folders([f"{D}/many"])) == 2 and bot.old_folders([d1]) == [d1]
 for n, a, w in (("overlapping letters are refused", ("--page", d3, "--out", f"{D}/r4"), "overlap"), ("too few layers are refused", ("--page", d5, "--out", f"{D}/r5"), "at least 17"), ("old results are never overwritten", ("--page", d1, "--out", f"{D}/r1"), "already has files"), ("stops when memory is low", ("--page", d1, "--out", f"{D}/r6", "--keep-free", "9999"), "memory is free")): c, o = cli(*a); ok[n] = c != 0 and w in o
 for n, v in ok.items(): print("ok    " if v else "FAILED", n)
 print(f"{sum(ok.values())} of {len(ok)} passed"); sys.exit(not all(ok.values()))

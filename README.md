@@ -58,7 +58,14 @@ python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 python bot.py example
 ```
-It downloads Argus V3 (273 MB) the first time. [How to use your own page](tool/README.md).
+It downloads Argus V3 (273 MB) the first time.
+
+For your own page, get the old-scroll practice pages first (250 MB, once). **All our tests used old-scroll practice, so without it our results may not apply.**
+```bash
+python bot.py old-scrolls
+python bot.py run --page MYPAGE --old old-scrolls --out MYRESULT
+```
+[How to make the page folder](tool/README.md#use-your-own-page).
 
 ## Limits
 - Two scrolls, one starting model and few test letters.

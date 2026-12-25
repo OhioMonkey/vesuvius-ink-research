@@ -1,7 +1,8 @@
 """BoT: Blend or Tune. Tune an ink model on a few labelled letters, blend it half and half with the original, and compare all three.
 
     python bot.py example                                              the small built-in example
-    python bot.py run --model argus-v3 --page MYPAGE --out MYRESULT    your own page
+    python bot.py old-scrolls                                          download the old-scroll practice pages (about 260 MB, once)
+    python bot.py run --page MYPAGE --old old-scrolls --out MYRESULT   your own page
 
 README.md in this folder explains the page folder. Parts marked [ink-swarm] come from ruiconte's ink-swarm (MIT, see LICENSE-ink-swarm)."""
 import argparse, copy, glob, hashlib, json, math, os, random, sys, time, urllib.request
@@ -81,6 +82,46 @@ class Page:
 def robust_norm(x):                                                                      # [ink-swarm]
     x = np.clip(x, *np.percentile(x, (1, 99))); med = np.median(x); return ((x - med) / (np.median(np.abs(x - med)) * 1.4826 + 1e-3)).astype(np.float32)
 
+# ---------------------------------------------------------------- old-scroll practice pages
+OLD_DIR = os.path.join(HERE, "old-scrolls"); BLOCKS = os.path.join(OLD_DIR, "blocks.json")
+def get_old_scrolls():
+    """12 small blocks, all from the old-scroll data of our tests. Fetches only those tiles, and only the 21 middle layers. Finished blocks are kept."""
+    from concurrent.futures import ThreadPoolExecutor
+    blocks = json.load(open(BLOCKS)); need = 0.4
+    if psutil.disk_usage(OLD_DIR).free / 1e9 < need + 2: stop(f"this needs {need} GB of disk space, with 2 GB left over")
+    def fetch(url, first=None, last=None):
+        for i in range(5):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, headers={} if first is None else {"Range": f"bytes={first}-{last - 1}"}), timeout=60) as r: b = r.read()
+                if first is None or len(b) == last - first: return b
+            except urllib.error.HTTPError as e:
+                if e.code == 404: return None                                            # an empty tile
+            except OSError: pass
+            time.sleep(2 * i + 1)
+        stop("the download failed. Check your internet and run this again. Finished pages are kept.")
+    for n, b in enumerate(blocks):
+        f = os.path.join(OLD_DIR, b["name"], "volume.npy")
+        if not os.path.exists(f):
+            say(f"Page {n + 1} of {len(blocks)}: scroll {b['scroll']} ..."); za = json.loads(fetch(b["url"] + "/0/.zarray")); D, T, _ = za["chunks"]; k = DEPTH + 4; z = (D - DEPTH) // 2 - 2
+            if za["compressor"] or za["shape"][0] != D or za["dtype"] != "|u1": stop("the scan files have changed on the server. Please report this.")
+            v = np.zeros((k, b["height"], b["width"]), np.uint8)
+            def tile(q):
+                y, x = q; raw = fetch(f"{b['url']}/0/0/{(b['top'] + y) // T}/{(b['left'] + x) // T}", z * T * T, (z + k) * T * T)
+                if raw: h, w = min(T, b["height"] - y), min(T, b["width"] - x); v[:, y:y + h, x:x + w] = np.frombuffer(raw, np.uint8).reshape(k, T, T)[:, :h, :w]
+            with ThreadPoolExecutor(8) as ex: list(ex.map(tile, [(y, x) for y in range(0, b["height"], T) for x in range(0, b["width"], T)]))
+            if hashlib.sha256(v.tobytes()).hexdigest() != b.get("sha256"): stop(f"page {b['name']} did not download correctly. Run this again.")
+            np.save(f + ".part.npy", v); os.replace(f + ".part.npy", f)
+    say(f"Ready: {len(blocks)} practice pages from 3 old scrolls. Add this to your run:  --old old-scrolls")
+def old_folders(ds):                                                                     # a page folder, or a folder full of them
+    r = []
+    for d in ds:
+        d = OLD_DIR if d == "old-scrolls" and not os.path.isdir(d) else d
+        if os.path.exists(os.path.join(d, "blocks.json")) and not all(os.path.exists(os.path.join(d, b["name"], "volume.npy")) for b in json.load(open(os.path.join(d, "blocks.json")))): stop("the old-scroll pages aren't here yet. Get them first: python bot.py old-scrolls")
+        if not os.path.isdir(d): stop(f"no folder at {d}")
+        r += [d] if os.path.exists(os.path.join(d, "ink.png")) else sorted(q for q in glob.glob(os.path.join(d, "*")) if os.path.exists(os.path.join(q, "ink.png"))) or stop(f"no labelled pages in {d}")
+    return r
+NO_OLD = "WARNING: no old-scroll practice (--old). Our tests always mixed it in, so OUR RESULTS MAY NOT APPLY to this run, and the model may forget more.\n         To add it: python bot.py old-scrolls   and then   --old old-scrolls"
+
 # ---------------------------------------------------------------- tuning: the recipe of our tests
 def augment(img, lab, msk, rng):                                                         # [ink-swarm]
     k = rng.integers(4); img, lab, msk = np.rot90(img, k, (1, 2)), np.rot90(lab, k), np.rot90(msk, k)
@@ -98,9 +139,9 @@ def patch(page, rng):
 def loss_fn(lo, lab, msk):                                                               # [ink-swarm], label smoothing 0.5
     bce = (F.binary_cross_entropy_with_logits(lo, lab * .5 + .25, reduction="none") * msk).sum() / msk.sum().clamp(min=1); p = torch.sigmoid(lo) * msk
     return bce + 1 - (2 * (p * lab).sum() + 1) / (p.sum() + (lab * msk).sum() + 1)
-def memory_ok(a):
+def memory_ok(a, note="Nothing was damaged."):
     free = psutil.virtual_memory().available / 2 ** 30
-    if free < a.keep_free: stop(f"only {free:.1f} GB of memory is free. Close some apps and try again. Nothing was damaged.")
+    if free < a.keep_free: stop(f"only {free:.1f} GB of memory is free. Close some apps and try again. {note}")
 def backward(m, x, y, k, chunk, dev):
     """Same gradients as the whole batch at once, but only `chunk` patches are in memory at a time."""
     if chunk >= len(x): l = loss_fn(m(x.to(dev)).float(), y.to(dev), k.to(dev)); l.backward(); return float(l.detach())
@@ -111,15 +152,25 @@ def backward(m, x, y, k, chunk, dev):
 def tune(w, page, old, a, dev):
     torch.manual_seed(a.seed); np.random.seed(a.seed); random.seed(a.seed); rng = np.random.default_rng(a.seed); m = make(w, dev).train(); warm = max(a.steps // 10, 1)
     opt = torch.optim.SGD(m.parameters(), lr=2.5e-4, momentum=.99, nesterov=True, weight_decay=3e-5)
-    sch = torch.optim.lr_scheduler.LambdaLR(opt, lambda i: min(1, (i + 1) / warm) * .5 * (1 + math.cos(math.pi * min(i / a.steps, 1)))); t = time.time(); seen = []
-    for i in range(a.steps):
-        if i % 5 == 0: memory_ok(a)
+    sch = torch.optim.lr_scheduler.LambdaLR(opt, lambda i: min(1, (i + 1) / warm) * .5 * (1 + math.cos(math.pi * min(i / a.steps, 1)))); seen, took, start = [], [], 0; f = f"{a.out}/progress.pth"
+    if a.resume and os.path.exists(f):
+        c = torch.load(f, map_location="cpu", weights_only=True); m.load_state_dict(c["model"]); opt.load_state_dict(c["opt"]); sch.load_state_dict(c["sch"]); rng.bit_generator.state = json.loads(c["rng"]); seen, start = c["loss"], c["step"]; say(f"  going on from step {start}")
+    def save(n):
+        torch.save(dict(model=m.state_dict(), opt=opt.state_dict(), sch=sch.state_dict(), rng=json.dumps(rng.bit_generator.state), loss=seen, step=n), f + ".part"); os.replace(f + ".part", f)
+    kept = f"Progress is saved. To go on later, use the same command with --resume."
+    for i in range(start, a.steps):
+        t = time.time()
+        if i % 5 == 0 and psutil.virtual_memory().available / 2 ** 30 < a.keep_free: save(i); memory_ok(a, kept)
         half = a.batch // 2 if old else a.batch; b = [patch(page, rng) for _ in range(half)] + [patch(old[rng.integers(len(old))], rng) for _ in range(a.batch - half)]
         x, y, k = (torch.stack(q) for q in zip(*b)); opt.zero_grad(set_to_none=True); seen.append(backward(m, x, y, k, a.chunk, dev))
         if not math.isfinite(seen[-1]): stop("training produced invalid numbers")
         torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0); opt.step(); sch.step()
+        if dev.type == "mps": torch.mps.synchronize()
+        took.append(time.time() - t); n = i + 1
+        if n % a.save_every == 0 and n < a.steps: save(n)
+        if len(took) >= 20 and np.median(took[-5:]) > a.max_slowdown * np.median(took[2:15]): save(n); stop(f"steps now take {np.median(took[-5:]):.1f} seconds instead of {np.median(took[2:15]):.1f}, so the computer is struggling. {kept}")
         if a.rest: time.sleep(a.rest)
-        if i in (2, 9) or (i + 1) % 25 == 0 or i + 1 == a.steps: s = (time.time() - t) / (i + 1); say(f"  step {i + 1} of {a.steps}, about {s * (a.steps - i - 1) / 60:.1f} minutes left")
+        if len(took) in (3, 10) or n % 25 == 0 or n == a.steps: say(f"  step {n} of {a.steps}, {np.median(took[-25:]):.1f} seconds per step, {psutil.virtual_memory().available / 2 ** 30:.1f} GB free, about {(np.median(took[-25:]) + a.rest) * (a.steps - n) / 60:.1f} minutes left")
     return {n: v.detach().float().cpu().clone() for n, v in m.state_dict().items()}
 
 # ---------------------------------------------------------------- ink maps and scores
@@ -158,20 +209,30 @@ NO_SCORE = "NO SCORE: no letters were held back, so this run CAN'T TELL which ve
 
 def run(a):
     t0 = time.time(); dev = torch.device(a.device if a.device != "auto" else "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
-    if os.path.isdir(a.out) and os.listdir(a.out): stop(f"{a.out} already has files in it. Choose a new folder, so nothing gets overwritten.")
+    same = {k: v for k, v in vars(a).items() if k in ("model", "page", "test_page", "old", "reverse", "steps", "seed", "batch")}; sf = f"{a.out}/settings.json"
+    if a.resume:
+        if not os.path.exists(sf): stop(f"there is nothing to go on with in {a.out}")
+        if json.load(open(sf)) != same: stop("--resume needs exactly the same settings as before (they are in settings.json)")
+        if os.path.exists(f"{a.out}/report.json"): stop("this run is already finished")
+    elif os.path.isdir(a.out) and os.listdir(a.out): stop(f"{a.out} already has files in it. Choose a new folder, so nothing gets overwritten.")
     if a.steps < 1 or a.batch < 2 or a.views not in (1, 2, 4, 8): stop("steps must be 1 or more, batch 2 or more, and views 1, 2, 4 or 8")
     if a.chunk is None: a.chunk = a.batch if dev.type == "cuda" else 1
     if dev.type == "mps": torch.mps.set_per_process_memory_fraction(min(1.0, a.max_memory * 2 ** 30 / torch.mps.recommended_max_memory()))
     if dev.type == "cpu": torch.set_num_threads(max(1, (os.cpu_count() or 2) // 2))
-    memory_ok(a); page = Page(a.page, a.reverse); old = [Page(d) for d in a.old]; other = Page(a.test_page, a.reverse, need_train=False) if a.test_page else None
+    memory_ok(a); page = Page(a.page, a.reverse); old = [Page(d) for d in old_folders(a.old)]; other = Page(a.test_page, a.reverse, need_train=False) if a.test_page else None
     if other is not None and other.test is None: stop("the test page needs a test.png")
     if other is not None and page.test is not None: stop("use either test.png on your page or --test-page, not both")
     if not len(page.centres): stop("no training papyrus is left after hiding the strip around the test letters")
-    show = other or page; held = show.test; say(f"Page {page.W} x {page.H}, {page.D} layers. Running on {dev.type}. Held-back letters: {'yes' if held is not None else 'NO'}"); orig = load_weights(a.model); os.makedirs(a.out, exist_ok=True)
+    show = other or page; held = show.test; say(f"Page {page.W} x {page.H}, {page.D} layers. Running on {dev.type}. Held-back letters: {'yes' if held is not None else 'NO'}"); orig = load_weights(a.model); os.makedirs(a.out, exist_ok=True); json.dump(same, open(sf, "w"), indent=1)
+    say(f"Old-scroll practice: {len(old)} pages, half of every batch" if old else NO_OLD)
     region = np.ones((show.H, show.W), bool) if a.whole_page else (held if other else page.train | held if held is not None else page.train)
     ys, xs = np.nonzero(region); box = (slice(max(ys.min() - 32, 0), ys.max() + 33), slice(max(xs.min() - 32, 0), xs.max() + 33)); area = np.zeros_like(region); area[box] = True
-    say(f"Tuning for {a.steps} steps ..."); tuned = tune(orig, page, old, a, dev); versions = dict(original=orig, tuned=tuned, blend={k: (orig[k] + tuned[k]) / 2 for k in orig})
-    torch.save({"model": tuned}, f"{a.out}/tuned.pth"); torch.save({"model": versions["blend"]}, f"{a.out}/blend50.pth"); maps, s = {}, {}
+    if a.resume and os.path.exists(f"{a.out}/tuned.pth"): say("Tuning was already finished."); tuned = load_weights(f"{a.out}/tuned.pth")
+    else:
+        say(f"Tuning for {a.steps} steps ..."); tuned = tune(orig, page, old, a, dev); torch.save({"model": tuned}, f"{a.out}/tuned.part"); os.replace(f"{a.out}/tuned.part", f"{a.out}/tuned.pth")
+        if os.path.exists(f"{a.out}/progress.pth"): os.remove(f"{a.out}/progress.pth")
+    versions = dict(original=orig, tuned=tuned, blend={k: (orig[k] + tuned[k]) / 2 for k in orig})
+    torch.save({"model": versions["blend"]}, f"{a.out}/blend50.pth"); maps, s = {}, {}
     for k, w in versions.items():
         say(f"Making the ink picture: {k} ..."); maps[k] = ink_map(w, show, area, a, dev); picture(maps[k], box).save(f"{a.out}/ink_{k}.png")
         if held is not None: s[k] = scores(maps[k][held], show.ink[held])
@@ -180,24 +241,26 @@ def run(a):
     if held is not None: lab[held[box]] = (30, 70, 130)
     if show.ink is not None: known = (show.train[box] if show.train is not None else False) | (held[box] if held is not None else False); lab[show.ink[box] & known] = 255
     side_by_side([("Papyrus scan", picture((mid - lo) / max(hi - lo, 1), slice(None))), ("Labels (blue = held back)", Image.fromarray(lab)), ("Original", picture(maps["original"], box)), ("Normal tuning", picture(maps["tuned"], box)), ("50/50 blend", picture(maps["blend"], box))], f"{a.out}/compare.png")
-    text = verdict(s) if s else NO_SCORE; json.dump(dict(scores=s or None, answer=text, settings={k: v for k, v in vars(a).items() if k not in ("cmd", "out")}, device=dev.type, torch=torch.__version__, minutes=round((time.time() - t0) / 60, 1)), open(f"{a.out}/report.json", "w"), indent=1)
+    text = verdict(s) if s else NO_SCORE; json.dump(dict(scores=s or None, answer=text, warning=None if old else NO_OLD, settings={k: v for k, v in vars(a).items() if k not in ("cmd", "out")}, device=dev.type, torch=torch.__version__, minutes=round((time.time() - t0) / 60, 1)), open(f"{a.out}/report.json", "w"), indent=1)
     say("\n" + "=" * 60)
     if s:
         say(f"{'Held-back letters':<20}{'AUC':>8}{'false ink':>12}")
         for k, n in (("original", "Original"), ("tuned", "Normal tuning"), ("blend", "50/50 blend")): say(f"{n:<20}{s[k]['auc']:>8.3f}{s[k]['false_ink']:>12.1%}")
         say("AUC: higher is better, 0.5 is guessing. False ink: blank papyrus marked\nas ink when 80% of the real ink is found. Lower is better.\n")
     say(text)
-    if not old: say("\nNote: our tests mixed in pages from old scrolls. This run didn't, so the model may forget more. See --old in the README.")
+    if not old: say("\n" + NO_OLD)
     say(f"\nEverything is in {a.out}  (start with compare.png). Took {(time.time() - t0) / 60:.1f} minutes.")
 
 def main():
     p = argparse.ArgumentParser(description="BoT: Blend or Tune"); sub = p.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("old-scrolls", help="download the old-scroll practice pages")
     for name in ("run", "example"):
         q = sub.add_parser(name); ex = name == "example"
         q.add_argument("--model", default="argus-v3", help="argus-v3 (downloads itself) or a .pth file"); q.add_argument("--page", required=not ex, default=f"{HERE}/example"); q.add_argument("--out", required=not ex, default="bot-example-result")
-        q.add_argument("--test-page", help="a second page with test.png, instead of test.png on the same page"); q.add_argument("--old", action="append", default=[], help="a labelled page from another scroll, mixed in as half of the training. Can be used more than once")
+        q.add_argument("--test-page", help="a second page with test.png, instead of test.png on the same page"); q.add_argument("--old", action="append", default=[], help="recommended: old-scrolls (first run: python bot.py old-scrolls), or your own labelled pages from other scrolls. Mixed in as half of the training")
         q.add_argument("--reverse", action="store_true", help="read the layers from the other side"); q.add_argument("--steps", type=int, default=20 if ex else 500); q.add_argument("--seed", type=int, default=1); q.add_argument("--batch", type=int, default=4 if ex else 8)
         q.add_argument("--views", type=int, default=1 if ex else 8, help="turned copies averaged per picture: 1 is fast, 8 is what we used"); q.add_argument("--whole-page", action="store_true", help="ink pictures of the whole page (slow)"); q.add_argument("--device", default="auto", choices=["auto", "cuda", "mps", "cpu"])
         q.add_argument("--chunk", type=int, help="patches in memory at once. The result stays the same"); q.add_argument("--max-memory", type=float, default=4, help="GB the Mac's GPU may use"); q.add_argument("--keep-free", type=float, default=1.5, help="stop if less than this many GB is free"); q.add_argument("--rest", type=float, default=0, help="seconds of rest after each step, to keep a computer cool")
-    run(p.parse_args())
+        q.add_argument("--resume", action="store_true", help="go on with a stopped run: same command plus --resume"); q.add_argument("--save-every", type=int, default=50, help="save progress after this many steps"); q.add_argument("--max-slowdown", type=float, default=3, help="stop if steps get this many times slower than at the start")
+    a = p.parse_args(); get_old_scrolls() if a.cmd == "old-scrolls" else run(a)
 if __name__ == "__main__": main()

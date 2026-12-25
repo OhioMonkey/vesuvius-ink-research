@@ -20,6 +20,7 @@ ink-dataset/
 
 # the tool
 tool/models/
+tool/old-scrolls/*/volume.npy*
 bot-example-result/
 __pycache__/
 venv/
