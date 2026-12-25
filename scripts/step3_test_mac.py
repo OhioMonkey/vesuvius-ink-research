@@ -16,7 +16,7 @@ class Toy(torch.nn.Module):
 eval_all.load = lambda p: (Toy(), "toy"); real_predict, real_time, real_norm = T.predict, T.time, T.robust_norm
 SRC = open(f"{REPO}/scripts/step3_run.py").read()
 for x, y in (('dev = torch.device("cuda")', 'dev = torch.device("cpu")'), ("LR, WORKERS = 2.5e-4, 6", "LR, WORKERS = 2.5e-4, 0"), ("num_workers=WORKERS, pin_memory=True, prefetch_factor=4, multiprocessing_context=\"fork\"", "num_workers=0"), ("steps=2000", "steps=10"), ("steps=8000, letters", "steps=10, letters"), ("LENGTHS, SEEDS = J", "J['lengths'] = [10, 11, 12, 13]; LENGTHS, SEEDS = J"),
-             ("abs(base[w][\"auc_argus_sample\"] - target) > 0.002", "abs(base[w][\"auc_argus_sample\"] - target) > 1"), ("torch.cuda.get_device_name(0)", "'toy'")):
+             ("abs(base[w][\"auc_argus_sample\"] - target) > 0.002", "abs(base[w][\"auc_argus_sample\"] - target) > 1"), ("torch.cuda.get_device_name(0)", "'toy'"), ('c == {"n0500p2": 18, "n0009b": 14, "n0343p": 6}', "all(c.values())")):
     assert SRC.count(x) == 1, x; SRC = SRC.replace(x, y)
 def small(model, s, a, dev, region=None, stride=None):  # scores one 512-pixel window; the rest gets 0.5
     out = np.full(region.shape, .5, np.float32); y, x = np.argwhere(region & s_ink[id(region)])[0]; r = np.zeros_like(region); r[max(y - 128, 0):y + 128, max(x - 128, 0):x + 128] = True; r &= region
@@ -31,8 +31,9 @@ def run(edit=(), args=(), upto=None):
         try: exec(compile(src, "step3_run.py", "exec"), ns)
         except SystemExit as e: code = e.code
     return ns, buf.getvalue(), code
+MARK = "# ---- tests stop reading here ----"
 if PART == "data":
-    MARK = "# ---- tests stop reading here ----"; ns, _, _ = run(upto=MARK); J = json.load(open(REPO + "/configs/step-03/letters.json")); L2 = json.load(open(REPO + "/configs/step-02/letters.json"))
+    ns, _, _ = run(upto=MARK); J = json.load(open(REPO + "/configs/step-03/letters.json")); L2 = json.load(open(REPO + "/configs/step-02/letters.json"))
     # 1. the 46 jobs, from the untouched code and the locked files
     u = open(f"{REPO}/scripts/step3_run.py").read(); q = {"a": None, "json": json, "L1447": L2["order"], "J": J, "LENGTHS": J["lengths"], "SEEDS": J["seeds"]}; exec(u[u.index("def jobs():"):u.index("JOBS = jobs()")], q); jb = q["jobs"](); by = lambda k: [j for j in jb if j["kind"] == k]
     ok["lengths and seeds"] = sorted((j["seed"], j["steps"]) for j in by("main")) == sorted((s, n) for s in range(1, 9) for n in (100, 500, 2000, 8000)); ok["main letters: first 3 of each seed's list, same at all lengths"] = all(j["letters"] == J["order"][str(j["seed"])][:3] for j in by("main"))
@@ -42,7 +43,7 @@ if PART == "data":
     ok["order: check, main, side"] = [j["kind"] for j in jb][:34] == ["check"] * 2 + ["main"] * 32
     c = u[u.index("def curve"):u.index("def fine_tune")]; e = {"math": math}; exec(c, e); f = e["curve"]; ok["curve: 500 steps as in step 2"] = all(abs(f(i, 500) - min(1, (i + 1) / 50) * .5 * (1 + math.cos(math.pi * i / 500))) < 1e-12 for i in range(500)); ok["curve: same shape at every length"] = all(abs(f(n // 2, n) - .5) < 1e-9 and f(n - 1, n) < .001 and f(n // 10 - 1, n) > .97 for n in (100, 500, 2000, 8000))
     # 2. what each run can train on, worked out again from the label files
-    reg = {k: np.array(Image.open(f"{REPO}/configs/step-03/{k}_letters.png")) for k in "AB"}; lv = {k: np.array(Image.open(f"{REPO}/configs/step-03/{k}_leave_out.png")) > 0 for k in "AB"}; ink = {k: np.array(Image.open(f"{REPO}/configs/step-03/{k}_ink.png")) > 0 for k in "AB"}; num = {r["id"]: (k, r["number"]) for k in "AB" for r in J["letters"][k]}
+    reg = {k: np.array(Image.open(f"{REPO}/configs/step-03/{k}_letters.png")) for k in "AB"}; lv = {k: np.array(Image.open(f"{REPO}/configs/step-03/{k}_leave_out.png")) > 0 for k in "AB"}; import scipy.ndimage as nd; lv = {k: nd.binary_dilation(m, iterations=2) for k, m in lv.items()}; ink = {k: np.array(Image.open(f"{REPO}/configs/step-03/{k}_ink.png")) > 0 for k in "AB"}; num = {r["id"]: (k, r["number"]) for k in "AB" for r in J["letters"][k]}
     moved = names = True; bad = collections.Counter(); least = 1.0; share = []; crops = 0
     for j in ns["JOBS"]:
         if j["kind"] in ("check", "none"): continue
@@ -59,12 +60,14 @@ if PART == "data":
                 k = "B" if y > 500000 else "A"; y -= 1000000 * (k == "B"); yy, xx = np.nonzero(m); yy, xx = yy + y - 128, xx + x - 128; bad["patch pixels outside"] += int((~allow[k][yy, xx]).sum()); lab = l[m > 0] > 0; bad["patch labels differ"] += 0 if j["kind"] == "wrong" else int((lab != ink[k][yy, xx]).sum()); crops += 1
         n = [len(v.centres) for v in b.views]; share.append(n[0] / sum(n) - b.views[0].train_mask.sum() / sum(v.train_mask.sum() for v in b.views))
     ok[f"only the chosen letters can train, never hidden papyrus ({crops} real patches looked at)"] = not any(bad.values()) and crops >= 200; print("problems", dict(bad), "| smallest usable share of a run's papyrus", round(float(least), 4)); ok["training pages are only sheets A and B"] = names; ok["wrong labels: exact 80-pixel move"] = moved; ok["patch chances follow area, not sheet"] = max(map(abs, share)) < .02
+    one = torch.nn.Module(); one.eval(); one.forward = lambda x: torch.zeros(len(x), 1, 256, 256); T.predict = real_predict      # a model that says 0.5 everywhere: 0 would mean "never predicted"
+    ok["every scored pixel of all 4 pages gets a prediction"] = all((real_predict(one, q.test, types.SimpleNamespace(patch=256, depth=17, batch=8, amp="no", tta=1), torch.device("cpu"), region=q.test.val)[:q.H, :q.W][q.val] > .49).all() for q in ns["PAGES"].values())
     b = next(iter(ns["Mixed"](None, ns["OLDSEGS"], 1))); ok["no letters: batch of 8 from old scrolls"] = b[0].shape == (8, 1, 17, 256, 256)
     t = ns["OLDSEGS"]; ok["old scrolls are the three from step 2"] = {s.scroll for s in t} == {"n0500p2", "n0009b", "n0343p"}
 s_ink.clear()
 if PART == "stops":
     # 3. every stop, then a full small run with an interruption
-    _, o, c = run(args=("--limit", "0.05")); ok["stops when the money would run out"] = c == 3 and "ask Matthias" in o; os.remove(OUT + "/STOP.txt")
+    _, o, c = run(args=("--limit", "0.05")); ok["stops when the money would run out"] = c == 3 and "ask Matthias" in o; ok["an old stop file is removed on restart"] = os.path.exists(OUT + "/STOP.txt") and (run(upto=MARK), not os.path.exists(OUT + "/STOP.txt"))[1]
     shutil.rmtree(OUT); _, o, c = run(edit=(("CHECK_500, CHECK_DROP, RESERVE_H = 0.8388", "CHECK_500, CHECK_DROP, RESERVE_H = 0.2"),)); ok["stops if 8,000 steps doesn't overtrain, before any 0846A run"] = c == 3 and "FAILED" in o and not [x for x in os.listdir(OUT) if x.startswith(("main", "side"))]
     shutil.rmtree(OUT); _, o, c = run(args=("--stop_at", str(time.time() + 60))); ok["stops if the Pod's own stop time is too near"] = c == 3 and "stop time" in o
 if PART == "full":

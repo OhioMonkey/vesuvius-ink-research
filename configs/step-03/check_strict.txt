@@ -1,0 +1,5 @@
+sheet A trainable pixels 1391292 to prize closest 37.0 voxels, under 23: 0
+sheet A trainable pixels 1391292 to abf2 closest inf voxels, under 23: 0
+sheet B trainable pixels 2504234 to prize closest 24.6 voxels, under 23: 0
+sheet B trainable pixels 2504234 to abf2 closest inf voxels, under 23: 0
+sheet A to sheet B closest 25.8 under 23: 0

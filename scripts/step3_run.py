@@ -6,7 +6,7 @@ Every run is saved when it ends; starting again skips finished runs. Any stop wr
 usage: step3_run.py --weights argus-v3.pth --letters1447 DIR --letters DIR --out DIR --price 0.28 --pod_start UNIX_TIME --stop_at UNIX_TIME [--limit 5]"""
 import os; os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
 import sys, json, time, types, argparse, math, random, platform, hashlib, itertools; sys.path.insert(0, os.getcwd())
-import numpy as np, torch, zarr, scipy.stats
+import numpy as np, torch, zarr, scipy.stats, scipy.ndimage, resource
 from PIL import Image
 import train as T
 from eval_all import load
@@ -14,7 +14,7 @@ Image.MAX_IMAGE_PIXELS = None
 p = argparse.ArgumentParser()
 for k in ("weights", "letters1447", "letters", "out"): p.add_argument("--" + k, required=True)
 p.add_argument("--price", type=float, required=True); p.add_argument("--pod_start", type=float, required=True); p.add_argument("--stop_at", type=float, required=True); p.add_argument("--limit", type=float, default=5.0)
-a = p.parse_args(); os.makedirs(a.out, exist_ok=True); dev = torch.device("cuda"); NOW = time.time
+a = p.parse_args(); os.makedirs(a.out, exist_ok=True); os.path.exists(a.out + "/STOP.txt") and os.remove(a.out + "/STOP.txt"); dev = torch.device("cuda"); NOW = time.time
 T.time = types.SimpleNamespace(time=lambda: 0)          # train.py mixes the clock into its random numbers; the plan removes that
 torch.use_deterministic_algorithms(True, warn_only=True); torch.backends.cudnn.benchmark = False
 LR, WORKERS = 2.5e-4, 6
@@ -31,17 +31,19 @@ class Sheet(T.Segment):                                 # one page with its lett
         super().__init__(name); self.full = np.asarray(self.vol); self.D0 = self.D
         self.letters = np.array(Image.open(f"{folder}/{w}_letters.png")); self.leave = np.array(Image.open(f"{folder}/{w}_leave_out.png")) > 0; assert self.letters.shape == self.sup.shape == self.leave.shape
 class Page(Sheet):                                      # a test page: middle 17 layers, exactly as in seg_eval.py; tiles are prepared once and reused
-    def __init__(self, name, folder, w):
-        super().__init__(name, folder, w); assert self.val.any() and not (self.val & (self.letters == 0)).any()
+    def __init__(self, name, folder, w, pad=0):         # pad: empty rows and columns after the page's end, so the sliding window reaches every scored pixel
+        super().__init__(name, folder, w); big = lambda m: np.pad(m, ((0, pad), (0, pad))) 
+        assert self.val.any() and not (self.val & (self.letters == 0)).any()
         self.cache = {}; c = (self.D - 17) // 2; page, vol = self, self.full[c:c + 17]
         class Test:                                     # what T.predict needs
-            D, H, W, sup, val = 17, self.H, self.W, self.sup, self.val
+            D, H, W, sup, val = 17, self.H + pad, self.W + pad, big(self.sup), big(self.val)
             def crop(_, y, x, P, z0, depth):
                 if (y, x) not in page.cache:
                     im = np.zeros((depth, P, P), np.uint8); y0, x0 = y - P // 2, x - P // 2; s = vol[z0:z0 + depth, max(y0, 0):y0 + P, max(x0, 0):x0 + P]
                     oy, ox = max(-y0, 0), max(-x0, 0); im[:, oy:oy + s.shape[1], ox:ox + s.shape[2]] = s; page.cache[y, x] = norm(im)
                 return page.cache[y, x], None, None
-        self.test = Test()
+        self.test = Test(); ys, xs = np.nonzero(self.test.val)          # same window positions as T.predict: is every scored pixel reached?
+        for v, size in ((ys, self.test.H), (xs, self.test.W)): lo, hi = max(v.min() - 128, 0), min(v.max() + 128, size); assert list(range(lo, max(hi - 256, lo) + 1, 128))[-1] + 256 > v.max(), f"{name}: some scored pixels are never predicted"
 
 def view(sheet, chosen, shift=None):                    # chosen letters + nearest checked papyrus, minus the hidden strip; the rest can't train. shift: wrong labels
     v = object.__new__(T.Segment); v.__dict__.update({k: sheet.__dict__[k] for k in ("name", "ink", "sup", "D", "H", "W", "soft", "pseudo")}); near = np.isin(sheet.letters, chosen)
@@ -71,7 +73,7 @@ def old_segments():
     r = [T.Segment(n) for n in sorted(os.listdir(T.ROOT)) if n.startswith(OLD) and os.path.exists(f"{T.ROOT}/{n}/done_tiles.npy")]
     r = [s for s in r if len(s.centres)]
     for s in r: s.sup = s.val = s.ink_eval = None                         # not used by training crops; saves memory
-    c = {o: sum(s.scroll == o for s in r) for o in OLD}; print("old pages", c, flush=True); assert all(c.values()), c; return r
+    c = {o: sum(s.scroll == o for s in r) for o in OLD}; print("old pages", c, flush=True); assert c == {"n0500p2": 18, "n0009b": 14, "n0343p": 6}, ("not the same old pages as in step 2", c); return r
 
 def curve(i, steps): return min(1, (i + 1) / (steps // 10)) * 0.5 * (1 + math.cos(math.pi * min(i / steps, 1)))   # step 2's curve (warm-up 50 of 500), stretched to the length
 def fine_tune(new, seed, steps, run_steps=None):        # run_steps: only for tests, stops early
@@ -89,7 +91,7 @@ def fine_tune(new, seed, steps, run_steps=None):        # run_steps: only for te
     return sd, losses, bool(np.isfinite(losses).all() and all(torch.isfinite(v).all() for v in sd.values()))
 
 def score(sd, page):
-    m = load(a.weights)[0]; m.load_state_dict(sd); m = m.to(dev).eval(); pr = T.predict(m, page.test, EV, dev, region=page.val); v, y = pr[page.val], page.ink[page.val]
+    m = load(a.weights)[0]; m.load_state_dict(sd); m = m.to(dev).eval(); pr = T.predict(m, page.test, EV, dev, region=page.test.val)[:page.H, :page.W]; v, y = pr[page.val], page.ink[page.val]
     if not np.isfinite(v).all(): return None, v.astype(np.float16)
     r = scipy.stats.rankdata(v); n1, n0 = int(y.sum()), int((~y).sum()); t = float(np.quantile(v[y], 0.2)); mt = T.metrics(pr, page.ink, page.val, 0.5)
     return dict(auc=float((r[y].sum() - n1 * (n1 + 1) / 2) / (n1 * n0)), false_ink=float((v[~y] >= t).mean()), auc_argus_sample=mt["auc"], bacc=mt["bacc@0.5"], dice=mt["dice_best"]), v.astype(np.float16)
@@ -120,17 +122,21 @@ def fingerprints():
         d = f"{T.ROOT}/pherc0846a-{k}"; v = zarr.open(f"{d}/volume.zarr", mode="r")[:]; z = np.load(f"{d}/labels.npz")
         if hashlib.sha256(v.tobytes()).hexdigest() != w["volume"] or hashlib.sha256(b"".join(z[q].tobytes() for q in ("ink", "sup", "val"))).hexdigest() != w["labels"]: stop(f"page {k} is not the locked file")
 fingerprints()
-TRAIN = {k: Sheet(f"pherc0846a-{k}", a.letters, k) for k in "AB"}; PAGES = {w: Page(f"pherc1447-{w}-native-rev", a.letters1447, w) for w in ("w058", "w060")}; PAGES.update({k: Page(f"pherc0846a-{k}", a.letters, k) for k in ("prize", "abf2")})
+TRAIN = {k: Sheet(f"pherc0846a-{k}", a.letters, k) for k in "AB"}
+for q in TRAIN.values(): q.leave = scipy.ndimage.binary_dilation(q.leave, iterations=2)      # 2 pixels more than the locked mask: the review found 71 edge pixels closer than 23 voxels to the test page
+PAGES = {w: Page(f"pherc1447-{w}-native-rev", a.letters1447, w) for w in ("w058", "w060")}; PAGES.update({k: Page(f"pherc0846a-{k}", a.letters, k, pad=128) for k in ("prize", "abf2")})
 OLDSEGS = old_segments(); ORIG = {k: v.float() for k, v in load(a.weights)[0].state_dict().items()}
 # ---- tests stop reading here ----
 if not os.path.exists(f"{a.out}/original.json"):        # first of all: the original
-    base = {}; t = NOW()
+    base = {}
     for w, pg in PAGES.items():
         base[w], v = score(ORIG, pg); save_npy(f"{a.out}/original_{w}.npy", v)
         if base[w] is None: stop(f"the original gives NaN on {w}")
     for w, target in (("w058", 0.860), ("w060", 0.791)):
         if abs(base[w]["auc_argus_sample"] - target) > 0.002: stop(f"original on 1447 {w} doesn't match its published score")
-    save_json(dict(base, seconds_per_map=(NOW() - t) / len(PAGES)), f"{a.out}/original.json"); print("original scored on 4 pages; both 1447 scores match its card", flush=True)
+    t = NOW(); again = score(ORIG, PAGES["prize"])[0]; per = NOW() - t; assert again == base["prize"]          # timed with prepared tiles, like the later maps
+    for pg in PAGES.values(): pg.cache.clear()                # memory: only the pages in use keep their tiles
+    save_json(dict(base, seconds_per_map=per), f"{a.out}/original.json"); print("original scored on 4 pages; both 1447 scores match its card", flush=True)
 if not os.path.exists(f"{a.out}/repeat_test.json"):
     j = JOBS[2]; t = NOW(); w = [torch.cat([q.flatten() for q in fine_tune(new_data(j), 1, 500, 20)[0].values()]) for _ in range(2)]; o = torch.cat([q.flatten() for q in ORIG.values()])
     r = dict(identical=bool(torch.equal(*w)), difference_vs_learned=float((w[0] - w[1]).norm() / (w[0] - o).norm()), gpu=torch.cuda.get_device_name(0), torch=torch.__version__, cuda=torch.version.cuda, numpy=np.__version__, zarr=zarr.__version__, scipy=scipy.__version__, python=platform.python_version())
@@ -162,10 +168,12 @@ for n, j in enumerate(JOBS):
     if n == 1:                                          # both 1447 runs are done: is 8,000 steps too long?
         f = [json.load(open(f"{a.out}/{q['name']}/done.json")) for q in JOBS[:2]]
         broken = any(not r["finite"] or r["scores"]["normal"][r["test"][0]] is None for r in f); ok8 = broken or np.mean([r["scores"]["normal"][r["test"][0]]["auc"] for r in f]) <= CHECK_500 - CHECK_DROP
-        save_json(dict(passed=bool(ok8), broken=broken), f"{a.out}/overtraining_check.json"); print("overtraining check", "PASSED" if ok8 else "FAILED", flush=True)
-        if broken: stop("a 1447 check run ended with NaN values: ask Matthias")
+        save_json(dict(passed=None if broken else bool(ok8), broken=broken), f"{a.out}/overtraining_check.json")
+        if broken: stop("a 1447 check run ended with NaN values, so the overtraining check can't be judged: ask Matthias")
+        print("overtraining check", "PASSED" if ok8 else "FAILED", flush=True)
         if not ok8: stop("8,000 steps is not long enough to overtrain on 1447: no 0846A run started, ask Matthias")
         for w in ("w058", "w060"): PAGES[w].cache.clear()
+    if n in (0, 2): print("peak memory GB", round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, 1), flush=True)
     if n >= 1: money(n + 1, left(n + 1), j["name"] + " done")
 for n, j in enumerate(MIXES):                           # last, because they are dropped first
     d = f"{a.out}/{j['name']}"

@@ -16,7 +16,7 @@ def make(name, normal, blend, drift, noise=.002, nan=None):
         d = f"{R}/{nm}"; os.makedirs(d); sc = {"normal": {}, "blend50": {}}
         if nm.startswith("main"):
             for w, (y, x) in Z.items():
-                for k, g in (("normal", normal), ("blend50", blend)): p = np.clip(x + (g[i] + wobble(s, k, n, noise)) * y, 0, 1).astype(np.float16); np.save(f"{d}/{k}_{w}.npy", p); sc[k][w] = m(p.astype(np.float32), y)
+                for k, g in (("normal", normal), ("blend50", blend)): p = np.clip(x + ((g[i] if w == "prize" else .02 * i) + wobble(s, k, n, noise)) * y, 0, 1).astype(np.float16); np.save(f"{d}/{k}_{w}.npy", p); sc[k][w] = m(p.astype(np.float32), y)
         ok = nm != nan; json.dump(dict(run=nm, seed=s, steps=n, finite=ok, drift=drift[i], scores=sc if ok else {}), open(d + "/done.json", "w"))
     r = subprocess.run([sys.executable, f"{REPO}/scripts/step3_analyse.py", R, W + "/let", W + "/data", R + "/out.json"], capture_output=True, text=True)
     if r.returncode: raise SystemExit(name + " " + r.stderr[-1500:])
