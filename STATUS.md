@@ -4,15 +4,16 @@ Matthias's project website reads this file. Each session edits only its own sect
 
 ## Research
 
-**Updated:** 2026-12-24 16:09 Pacific
+**Updated:** 2026-12-24 16:33 Pacific
 
 ### Now
 - Question: when does blending a fine-tuned ink model with its original make it worse instead of better?
 - Matthias approved [step 3](research/step3-plan.md): 46 runs on one Pod, up to $5.
-- The run code is written and passed its tests on a toy model. An independent review is running.
+- The run code is written, reviewed and fixed. It passed its tests on a toy model.
+- Checked [two community projects](research/related-work.md) before renting. Neither one stops step 3, but we found one new limit to report.
 
 ### Next
-- Fix what the review finds. Then rent an RTX A5000, or an RTX PRO 4000 if none is in stock.
+- When the Tephra v1 Pod is terminated, rent an RTX A5000, or an RTX PRO 4000 if none is in stock.
 - No scores will be looked at until all 46 runs are done.
 
 ### Blocked
