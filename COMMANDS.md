@@ -224,3 +224,13 @@ tmux tiny:  bash /workspace/scripts/step3_start.sh step3_tiny_test.py 0.58 17981
 tmux run:   bash /workspace/scripts/step3_start.sh step3_run.py 0.58 1798171064 1798201500
 caffeinate -i bash scripts/step3_copy.sh > ~/scrolls/step-03/copy.log     # on the Mac
 ```
+
+Step 3 finish, on the Mac (2026-12-25):
+
+```bash
+# final rsync, then sha256 of all 402 files on both sides, compared with diff
+~/scrolls/step-01/venv/bin/python scripts/step3_check_files.py ~/scrolls/step-03/runs configs/step-03
+~/scrolls/step-01/venv/bin/python scripts/step3_analyse.py ~/scrolls/step-03/runs configs/step-03 ~/scrolls/step-03/data ~/scrolls/step-03/analysis/results.json
+```
+
+Runpod: `delete-pod um0guv6sh5bfjf`, `list-pods` (none), `get-balance` ($21.8782).

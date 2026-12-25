@@ -1,0 +1,96 @@
+old pages {'n0500p2': 18, 'n0009b': 14, 'n0343p': 6}
+{
+ "same seed repeats exactly": true,
+ "training changes the model": true,
+ "flipping every hidden label changes nothing": true,
+ "flipping the chosen letters' labels changes the model": true,
+ "0% blend is the original": true,
+ "old pages": true
+}
+TINY TEST PASSED
+step3_tiny_test.py ended with code 0
+old pages {'n0500p2': 18, 'n0009b': 14, 'n0343p': 6}
+original scored on 4 pages; both 1447 scores match its card
+repeat test {'identical': True, 'difference_vs_learned': 0.0, 'gpu': 'NVIDIA RTX PRO 4000 Blackwell', 'torch': '2.8.0+cu128', 'cuda': '12.8', 'numpy': '2.1.2', 'zarr': '2.18.7', 'scipy': '1.18.1', 'python': '3.12.3'}
+peak memory GB 18.1
+overtraining check PASSED
+check_w060-to-w058_8000 done {'done': 2, 'of': 46, 'spent': 0.6, 'estimated_total': 4.71, 'hours_left': 6.69, 'estimated_end': '12:05 UTC'}
+peak memory GB 18.1
+main_seed1_100 done {'done': 3, 'of': 46, 'spent': 0.62, 'estimated_total': 4.71, 'hours_left': 6.65, 'estimated_end': '12:04 UTC'}
+main_seed1_500 done {'done': 4, 'of': 46, 'spent': 0.64, 'estimated_total': 4.7, 'hours_left': 6.59, 'estimated_end': '12:03 UTC'}
+main_seed1_2000 done {'done': 5, 'of': 46, 'spent': 0.7, 'estimated_total': 4.69, 'hours_left': 6.47, 'estimated_end': '12:02 UTC'}
+main_seed1_8000 done {'done': 6, 'of': 46, 'spent': 0.91, 'estimated_total': 4.68, 'hours_left': 6.1, 'estimated_end': '12:01 UTC'}
+main_seed2_100 done {'done': 7, 'of': 46, 'spent': 0.92, 'estimated_total': 4.67, 'hours_left': 6.06, 'estimated_end': '12:00 UTC'}
+main_seed2_500 done {'done': 8, 'of': 46, 'spent': 0.95, 'estimated_total': 4.66, 'hours_left': 6.0, 'estimated_end': '11:59 UTC'}
+main_seed2_2000 done {'done': 9, 'of': 46, 'spent': 1.01, 'estimated_total': 4.65, 'hours_left': 5.87, 'estimated_end': '11:58 UTC'}
+main_seed2_8000 done {'done': 10, 'of': 46, 'spent': 1.21, 'estimated_total': 4.64, 'hours_left': 5.5, 'estimated_end': '11:57 UTC'}
+main_seed3_100 done {'done': 11, 'of': 46, 'spent': 1.23, 'estimated_total': 4.63, 'hours_left': 5.46, 'estimated_end': '11:56 UTC'}
+main_seed3_500 done {'done': 12, 'of': 46, 'spent': 1.26, 'estimated_total': 4.62, 'hours_left': 5.39, 'estimated_end': '11:55 UTC'}
+main_seed3_2000 done {'done': 13, 'of': 46, 'spent': 1.32, 'estimated_total': 4.61, 'hours_left': 5.27, 'estimated_end': '11:54 UTC'}
+main_seed3_8000 done {'done': 14, 'of': 46, 'spent': 1.52, 'estimated_total': 4.59, 'hours_left': 4.9, 'estimated_end': '11:52 UTC'}
+main_seed4_100 done {'done': 15, 'of': 46, 'spent': 1.54, 'estimated_total': 4.58, 'hours_left': 4.85, 'estimated_end': '11:51 UTC'}
+main_seed4_500 done {'done': 16, 'of': 46, 'spent': 1.56, 'estimated_total': 4.57, 'hours_left': 4.79, 'estimated_end': '11:50 UTC'}
+main_seed4_2000 done {'done': 17, 'of': 46, 'spent': 1.62, 'estimated_total': 4.56, 'hours_left': 4.67, 'estimated_end': '11:49 UTC'}
+main_seed4_8000 done {'done': 18, 'of': 46, 'spent': 1.83, 'estimated_total': 4.55, 'hours_left': 4.3, 'estimated_end': '11:48 UTC'}
+main_seed5_100 done {'done': 19, 'of': 46, 'spent': 1.84, 'estimated_total': 4.54, 'hours_left': 4.25, 'estimated_end': '11:47 UTC'}
+main_seed5_500 done {'done': 20, 'of': 46, 'spent': 1.87, 'estimated_total': 4.53, 'hours_left': 4.19, 'estimated_end': '11:46 UTC'}
+main_seed5_2000 done {'done': 21, 'of': 46, 'spent': 1.93, 'estimated_total': 4.52, 'hours_left': 4.07, 'estimated_end': '11:45 UTC'}
+main_seed5_8000 done {'done': 22, 'of': 46, 'spent': 2.13, 'estimated_total': 4.51, 'hours_left': 3.7, 'estimated_end': '11:44 UTC'}
+main_seed6_100 done {'done': 23, 'of': 46, 'spent': 2.15, 'estimated_total': 4.5, 'hours_left': 3.65, 'estimated_end': '11:43 UTC'}
+main_seed6_500 done {'done': 24, 'of': 46, 'spent': 2.18, 'estimated_total': 4.49, 'hours_left': 3.59, 'estimated_end': '11:42 UTC'}
+main_seed6_2000 done {'done': 25, 'of': 46, 'spent': 2.24, 'estimated_total': 4.48, 'hours_left': 3.47, 'estimated_end': '11:41 UTC'}
+main_seed6_8000 done {'done': 26, 'of': 46, 'spent': 2.44, 'estimated_total': 4.47, 'hours_left': 3.1, 'estimated_end': '11:39 UTC'}
+main_seed7_100 done {'done': 27, 'of': 46, 'spent': 2.46, 'estimated_total': 4.46, 'hours_left': 3.05, 'estimated_end': '11:38 UTC'}
+main_seed7_500 done {'done': 28, 'of': 46, 'spent': 2.48, 'estimated_total': 4.45, 'hours_left': 2.99, 'estimated_end': '11:37 UTC'}
+main_seed7_2000 done {'done': 29, 'of': 46, 'spent': 2.54, 'estimated_total': 4.44, 'hours_left': 2.86, 'estimated_end': '11:36 UTC'}
+main_seed7_8000 done {'done': 30, 'of': 46, 'spent': 2.75, 'estimated_total': 4.42, 'hours_left': 2.49, 'estimated_end': '11:35 UTC'}
+main_seed8_100 done {'done': 31, 'of': 46, 'spent': 2.76, 'estimated_total': 4.41, 'hours_left': 2.45, 'estimated_end': '11:34 UTC'}
+main_seed8_500 done {'done': 32, 'of': 46, 'spent': 2.79, 'estimated_total': 4.4, 'hours_left': 2.39, 'estimated_end': '11:33 UTC'}
+main_seed8_2000 done {'done': 33, 'of': 46, 'spent': 2.85, 'estimated_total': 4.39, 'hours_left': 2.26, 'estimated_end': '11:32 UTC'}
+main_seed8_8000 done {'done': 34, 'of': 46, 'spent': 3.05, 'estimated_total': 4.38, 'hours_left': 1.89, 'estimated_end': '11:30 UTC'}
+side_1letter_seed1 done {'done': 35, 'of': 46, 'spent': 3.11, 'estimated_total': 4.37, 'hours_left': 1.79, 'estimated_end': '11:30 UTC'}
+side_10letters_seed1 done {'done': 36, 'of': 46, 'spent': 3.16, 'estimated_total': 4.37, 'hours_left': 1.69, 'estimated_end': '11:29 UTC'}
+side_wrong_seed1 done {'done': 37, 'of': 46, 'spent': 3.21, 'estimated_total': 4.36, 'hours_left': 1.58, 'estimated_end': '11:28 UTC'}
+side_none_seed1 done {'done': 38, 'of': 46, 'spent': 3.27, 'estimated_total': 4.36, 'hours_left': 1.48, 'estimated_end': '11:28 UTC'}
+side_1letter_seed2 done {'done': 39, 'of': 46, 'spent': 3.32, 'estimated_total': 4.35, 'hours_left': 1.37, 'estimated_end': '11:27 UTC'}
+side_10letters_seed2 done {'done': 40, 'of': 46, 'spent': 3.37, 'estimated_total': 4.34, 'hours_left': 1.27, 'estimated_end': '11:27 UTC'}
+side_wrong_seed2 done {'done': 41, 'of': 46, 'spent': 3.43, 'estimated_total': 4.34, 'hours_left': 1.17, 'estimated_end': '11:26 UTC'}
+side_none_seed2 done {'done': 42, 'of': 46, 'spent': 3.48, 'estimated_total': 4.33, 'hours_left': 1.06, 'estimated_end': '11:25 UTC'}
+side_1letter_seed3 done {'done': 43, 'of': 46, 'spent': 3.54, 'estimated_total': 4.32, 'hours_left': 0.96, 'estimated_end': '11:25 UTC'}
+side_10letters_seed3 done {'done': 44, 'of': 46, 'spent': 3.59, 'estimated_total': 4.32, 'hours_left': 0.85, 'estimated_end': '11:24 UTC'}
+side_wrong_seed3 done {'done': 45, 'of': 46, 'spent': 3.64, 'estimated_total': 4.31, 'hours_left': 0.75, 'estimated_end': '11:23 UTC'}
+side_none_seed3 done {'done': 46, 'of': 46, 'spent': 3.7, 'estimated_total': 4.31, 'hours_left': 0.65, 'estimated_end': '11:23 UTC'}
+mixes 1 of 32 {'done': 46, 'of': 46, 'spent': 3.71, 'estimated_total': 4.3, 'hours_left': 0.63, 'estimated_end': '11:22 UTC'}
+mixes 2 of 32 {'done': 46, 'of': 46, 'spent': 3.71, 'estimated_total': 4.3, 'hours_left': 0.61, 'estimated_end': '11:22 UTC'}
+mixes 3 of 32 {'done': 46, 'of': 46, 'spent': 3.72, 'estimated_total': 4.29, 'hours_left': 0.59, 'estimated_end': '11:21 UTC'}
+mixes 4 of 32 {'done': 46, 'of': 46, 'spent': 3.73, 'estimated_total': 4.29, 'hours_left': 0.57, 'estimated_end': '11:21 UTC'}
+mixes 5 of 32 {'done': 46, 'of': 46, 'spent': 3.73, 'estimated_total': 4.28, 'hours_left': 0.55, 'estimated_end': '11:20 UTC'}
+mixes 6 of 32 {'done': 46, 'of': 46, 'spent': 3.74, 'estimated_total': 4.28, 'hours_left': 0.53, 'estimated_end': '11:20 UTC'}
+mixes 7 of 32 {'done': 46, 'of': 46, 'spent': 3.75, 'estimated_total': 4.27, 'hours_left': 0.51, 'estimated_end': '11:19 UTC'}
+mixes 8 of 32 {'done': 46, 'of': 46, 'spent': 3.75, 'estimated_total': 4.27, 'hours_left': 0.49, 'estimated_end': '11:18 UTC'}
+mixes 9 of 32 {'done': 46, 'of': 46, 'spent': 3.76, 'estimated_total': 4.26, 'hours_left': 0.46, 'estimated_end': '11:18 UTC'}
+mixes 10 of 32 {'done': 46, 'of': 46, 'spent': 3.77, 'estimated_total': 4.26, 'hours_left': 0.44, 'estimated_end': '11:17 UTC'}
+mixes 11 of 32 {'done': 46, 'of': 46, 'spent': 3.77, 'estimated_total': 4.25, 'hours_left': 0.42, 'estimated_end': '11:17 UTC'}
+mixes 12 of 32 {'done': 46, 'of': 46, 'spent': 3.78, 'estimated_total': 4.25, 'hours_left': 0.4, 'estimated_end': '11:16 UTC'}
+mixes 13 of 32 {'done': 46, 'of': 46, 'spent': 3.79, 'estimated_total': 4.24, 'hours_left': 0.38, 'estimated_end': '11:16 UTC'}
+mixes 14 of 32 {'done': 46, 'of': 46, 'spent': 3.79, 'estimated_total': 4.24, 'hours_left': 0.36, 'estimated_end': '11:15 UTC'}
+mixes 15 of 32 {'done': 46, 'of': 46, 'spent': 3.8, 'estimated_total': 4.23, 'hours_left': 0.34, 'estimated_end': '11:15 UTC'}
+mixes 16 of 32 {'done': 46, 'of': 46, 'spent': 3.81, 'estimated_total': 4.23, 'hours_left': 0.32, 'estimated_end': '11:14 UTC'}
+mixes 17 of 32 {'done': 46, 'of': 46, 'spent': 3.81, 'estimated_total': 4.22, 'hours_left': 0.3, 'estimated_end': '11:14 UTC'}
+mixes 18 of 32 {'done': 46, 'of': 46, 'spent': 3.82, 'estimated_total': 4.22, 'hours_left': 0.28, 'estimated_end': '11:13 UTC'}
+mixes 19 of 32 {'done': 46, 'of': 46, 'spent': 3.83, 'estimated_total': 4.21, 'hours_left': 0.26, 'estimated_end': '11:13 UTC'}
+mixes 20 of 32 {'done': 46, 'of': 46, 'spent': 3.83, 'estimated_total': 4.21, 'hours_left': 0.24, 'estimated_end': '11:12 UTC'}
+mixes 21 of 32 {'done': 46, 'of': 46, 'spent': 3.84, 'estimated_total': 4.2, 'hours_left': 0.22, 'estimated_end': '11:12 UTC'}
+mixes 22 of 32 {'done': 46, 'of': 46, 'spent': 3.85, 'estimated_total': 4.2, 'hours_left': 0.2, 'estimated_end': '11:11 UTC'}
+mixes 23 of 32 {'done': 46, 'of': 46, 'spent': 3.85, 'estimated_total': 4.19, 'hours_left': 0.18, 'estimated_end': '11:11 UTC'}
+mixes 24 of 32 {'done': 46, 'of': 46, 'spent': 3.86, 'estimated_total': 4.19, 'hours_left': 0.16, 'estimated_end': '11:10 UTC'}
+mixes 25 of 32 {'done': 46, 'of': 46, 'spent': 3.87, 'estimated_total': 4.18, 'hours_left': 0.14, 'estimated_end': '11:10 UTC'}
+mixes 26 of 32 {'done': 46, 'of': 46, 'spent': 3.87, 'estimated_total': 4.17, 'hours_left': 0.12, 'estimated_end': '11:09 UTC'}
+mixes 27 of 32 {'done': 46, 'of': 46, 'spent': 3.88, 'estimated_total': 4.17, 'hours_left': 0.1, 'estimated_end': '11:09 UTC'}
+mixes 28 of 32 {'done': 46, 'of': 46, 'spent': 3.89, 'estimated_total': 4.16, 'hours_left': 0.08, 'estimated_end': '11:08 UTC'}
+mixes 29 of 32 {'done': 46, 'of': 46, 'spent': 3.89, 'estimated_total': 4.16, 'hours_left': 0.06, 'estimated_end': '11:08 UTC'}
+mixes 30 of 32 {'done': 46, 'of': 46, 'spent': 3.9, 'estimated_total': 4.15, 'hours_left': 0.04, 'estimated_end': '11:07 UTC'}
+mixes 31 of 32 {'done': 46, 'of': 46, 'spent': 3.91, 'estimated_total': 4.15, 'hours_left': 0.02, 'estimated_end': '11:07 UTC'}
+mixes 32 of 32 {'done': 46, 'of': 46, 'spent': 3.91, 'estimated_total': 4.14, 'hours_left': 0.0, 'estimated_end': '11:06 UTC'}
+ALL DONE
+step3_run.py ended with code 0

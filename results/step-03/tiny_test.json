@@ -1,0 +1,8 @@
+{
+ "same seed repeats exactly": true,
+ "training changes the model": true,
+ "flipping every hidden label changes nothing": true,
+ "flipping the chosen letters' labels changes the model": true,
+ "0% blend is the original": true,
+ "old pages": true
+}

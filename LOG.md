@@ -226,3 +226,12 @@ Newest entry last. Times are Pacific.
 - **Setup:** finished at 8:11 PM. **Tiny test:** passed all 6 checks at about 8:13 PM.
 - **Runs started** at 8:13 PM. The original model matches its published 1447 scores, and the repeat test gave identical weights. The copy loop runs on the Mac.
 - **Blind:** no score has been looked at. Only "passed" or "failed" for the 1447 overtraining check will be shown before all 46 runs are done.
+
+## 2026-12-25, 2:45 to 3:00 AM: step 3 finishes
+
+- **All 46 runs finished** at about 2:40 AM, with no failed run and no stop. The run code's own count was $3.91.
+- **Files:** a last copy, then SHA-256 of all 402 files on the Pod and on the Mac: identical. `step3_check_files.py`: 46 runs, 32 of 32 extra mixes, no problems.
+- **Pod terminated** at 2:47 AM after the files were checked. `list-pods` shows none.
+- **Cost:** $3.93 by the balance ($25.8094 to $21.8782), under the $5 limit. A last small charge may still arrive.
+- **Analysis:** the locked `step3_analyse.py`, run once, unchanged. Prediction: **wrong**. Opposite: **confirmed**. No score was looked at before this.
+- **Details:** `results/step-03/`.

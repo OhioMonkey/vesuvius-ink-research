@@ -25,14 +25,16 @@ Matthias's project website reads this file. Each session edits only its own sect
 
 ## Runs (CodeBot)
 
-**Updated:** 2026-12-24 18:10 Pacific
+**Updated:** 2026-12-25 03:00 Pacific
 
 ### Now
+- [Step 3 is finished](results/step-03/README.md): all 46 runs done. The prediction is **wrong** and the opposite is **confirmed**: long training hurt normal tuning, and the blend kept its gain.
 - Tephra v1 stage 1 is finished and [did not pass](results/tephra-1/README.md): the averaged model scored the same as Argus V3 (0.8253 against 0.8255).
 - Tephra v0 on 1667 page w029: [close to guessing](results/tephra-0-w029/README.md), 0.60 at best, against 0.89 for Argus V3.
 - No Pods are running.
 
 ### Next
+- Matthias decides on the follow-up test after step 3.
 - Matthias decides whether Tephra v1 stops here or gets a new plan.
 
 ### Blocked
@@ -42,4 +44,5 @@ Matthias's project website reads this file. Each session edits only its own sect
 - Run 01: $1.41.
 - Step 1: $0.
 - Step 2: $1.29 of the $10 limit.
-- Tephra v1 stage 1: $1.49 of the $3 limit. A last small charge may still arrive.
+- Tephra v1 stage 1: $1.49 of the $3 limit.
+- Step 3: $3.93 of the $5 limit. A last small charge may still arrive.
