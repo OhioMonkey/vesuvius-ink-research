@@ -26,16 +26,15 @@ Matthias's project website reads this file. Each session edits only its own sect
 
 ## Runs (CodeBot)
 
-**Updated:** 2026-12-24 15:42 Pacific
+**Updated:** 2026-12-24 16:03 Pacific
 
 ### Now
-- Tephra v1 stage 1 has started: one Pod, an RTX PRO 4000 at about $0.58 an hour, limit $3. It's downloading data; no training yet.
-- The rules, the pass bar and the final test were [locked first](research/tephra-v1-plan.md).
-- Tephra v0 is being scored on the held-out area of 1667 page w029, on the Mac.
+- Tephra v1 stage 1 is training: six runs of about 20 minutes on one Pod. The tiny test passed all 47 checks first.
+- The rules, the pass bar and the final test were [locked before training](research/tephra-v1-plan.md).
 
 ### Next
-- Six training runs: three with 1667 and Paris 4 added, three without.
-- Then one practice test on 1447, and a clear pass or fail.
+- Score all six runs and both averages on 1447, copy and check the files, and terminate the Pod.
+- Report Tephra v0's result on 1667 page w029.
 
 ### Blocked
 - Nothing.

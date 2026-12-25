@@ -1,0 +1,108 @@
+{
+ "checks": {
+  "same crops n0009b-20250510172804": true,
+  "same crops n0009b-20250919125605": true,
+  "same crops n0139-20250108000000-w025_2025010863": true,
+  "same crops n0139-20260112000000-w043_2026011217": true,
+  "same crops n0139-20260206000002-w054_2026020617": true,
+  "same crops n0172-20250926112011-w078_20250926112011918_fl": true,
+  "same crops n0343p-20250902171202--2_b2": true,
+  "same crops n0500p2-20250611153346-z_dbg_gen_00286_inp_hr": true,
+  "same crops n0500p2-20250611171745-z_dbg_gen_00225_inp_hr": true,
+  "same crops n0814-20250925182632-auto_grown_20250925182632": true,
+  "same crops tpherc1667-w013": true,
+  "no held-out pixel tpherc1667-w013": true,
+  "same crops tphercparis4-w02": true,
+  "no held-out pixel tphercparis4-w02": true,
+  "same crops tpherc1667-w018": true,
+  "no held-out pixel tpherc1667-w018": true,
+  "same crops tpherc1667-w023": true,
+  "no held-out pixel tpherc1667-w023": true,
+  "same crops tpherc1667-w028": true,
+  "no held-out pixel tpherc1667-w028": true,
+  "same crops tpherc1667-w029": true,
+  "no held-out pixel tpherc1667-w029": true,
+  "same crops tpherc1667-w031": true,
+  "no held-out pixel tpherc1667-w031": true,
+  "same crops tphercparis4-w00": true,
+  "no held-out pixel tphercparis4-w00": true,
+  "same crops tphercparis4-w03": true,
+  "no held-out pixel tphercparis4-w03": true,
+  "same crops tphercparis4-w09": true,
+  "no held-out pixel tphercparis4-w09": true,
+  "w029 held-out area never trains": true,
+  "lined up tpherc1667-w013": true,
+  "lined up tpherc1667-w018": true,
+  "lined up tpherc1667-w023": true,
+  "lined up tpherc1667-w028": true,
+  "lined up tpherc1667-w029": true,
+  "lined up tpherc1667-w031": true,
+  "lined up tphercparis4-w00": true,
+  "lined up tphercparis4-w02": true,
+  "lined up tphercparis4-w03": true,
+  "lined up tphercparis4-w09": true,
+  "same seed repeats": true,
+  "training changes the model": true,
+  "the two mixes differ": true,
+  "seeds differ": true,
+  "average is exact": true,
+  "8 scrolls, equal shares": true
+ },
+ "info": {
+  "tpherc1667-w013": {
+   "auc": 0.7289380020799934,
+   "auc_upside_down": 0.531347162396339
+  },
+  "tpherc1667-w018": {
+   "auc": 0.6317676480509326,
+   "auc_upside_down": 0.4943515212025093
+  },
+  "tpherc1667-w023": {
+   "auc": 0.6399152970223718,
+   "auc_upside_down": 0.48612869433170114
+  },
+  "tpherc1667-w028": {
+   "auc": 0.6868021916101906,
+   "auc_upside_down": 0.5011972914538448
+  },
+  "tpherc1667-w029": {
+   "auc": 0.6763837474475999,
+   "auc_upside_down": 0.4482290942478146
+  },
+  "tpherc1667-w031": {
+   "auc": 0.7340843595925092,
+   "auc_upside_down": 0.5457688383207897
+  },
+  "tphercparis4-w00": {
+   "auc": 0.9083405363821098,
+   "auc_upside_down": 0.5411852733920841
+  },
+  "tphercparis4-w02": {
+   "auc": 0.8590729806066351,
+   "auc_upside_down": 0.5642095292736982
+  },
+  "tphercparis4-w03": {
+   "auc": 0.7870074545472603,
+   "auc_upside_down": 0.5289964150773971
+  },
+  "tphercparis4-w09": {
+   "auc": 0.8975977829082589,
+   "auc_upside_down": 0.5739299390358604
+  },
+  "repeat_difference": 0.0,
+  "shares": {
+   "n0009b": 0.125,
+   "n0139": 0.125,
+   "n0172": 0.125,
+   "n0343p": 0.125,
+   "n0500p2": 0.125,
+   "n0814": 0.125,
+   "tpherc1667": 0.125,
+   "tphercparis4": 0.125
+  },
+  "gpu": "NVIDIA RTX PRO 4000 Blackwell",
+  "max_gpu_gb": 3.442745344,
+  "torch": "2.8.0+cu128",
+  "python": "3.12.3"
+ }
+}

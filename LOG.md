@@ -192,3 +192,14 @@ Newest entry last. Times are Pacific.
 - **Tephra v0 on 1447:** checked the settings and did not score it. It learned from 2.4 µm scans with 64 layers. The 1447 pages are 8.64 µm with 24 layers, and no sharper public scan exists. A score would measure the wrong input, not the model.
 - **Fairer test, not run:** the held-out area of 1667 page w029, which has a 2.4 µm scan.
 - **Cost:** $0.
+
+## 2026-12-24, 3:20 to 4:10 PM: Tephra v1 stage 1 starts
+
+- **Matthias approved stage 1** ($3 limit, one Pod, at least 3 seeds, report all) and the Tephra v0 test on 1667 page w029.
+- **Locked first** (commit `a03218f`): 1447 is the practice test. 0846B is the final test, used once. The pass bar is 0.005 AUC or 3 times the seed spread, whichever is larger. The plan explains why 0846B is fair even if it's the same roll as 0846A.
+- **No clearly cleaner scroll found.** 0358 is the best backup.
+- **Pod:** the RTX A5000 sold out, so we rented an RTX PRO 4000 (`qf0zxmevbmjqca`) at 3:36 PM. It stops by itself at 8:28 PM.
+- **What went wrong:** the first login failed because the Runpod account has no saved key; I added the Mac's public key. The old scrolls downloaded too slowly one by one, so I restarted that part with all six at once (`scripts/tephra1_old_parallel.sh`, seed 1 for each scroll). This changed which random blocks were picked compared with the locked setup script. No training had started and no score had been seen.
+- **Tiny test:** passed all 47 checks. Argus V3 scores as expected on 1447, the new pages line up and are the right way round, w029's held-out area never trains, and the same seed repeats exactly.
+- **Training started** just before 4:00 PM. About 75 seconds per 500 steps.
+- **Tephra v0 on w029:** scored on the Mac at low priority. Several first tries failed on missing Python packages. One of them, `vc_reader`, was replaced by the same formula in plain Python, and my reader matches Run 01's official output (correlation 0.99995). The safety stop ended the reversed-layers check once, when other apps used up the memory.
