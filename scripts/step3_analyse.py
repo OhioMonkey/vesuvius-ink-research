@@ -22,6 +22,17 @@ def get(kind, name, w):
         else: C[kind, name, w] = (r["scores"][kind][w]["auc"], boot(f"{d}/{kind}_{w}.npy", w))
     return C[kind, name, w]
 main = lambda s, n: f"main_seed{s}_{n}"
+def false_ink(h):                                       # extra measure, never used in a verdict: share of blank papyrus marked as ink at the cut-off that finds 80% of the ink
+    top = np.cumsum(h[..., ::-1], -1)[..., ::-1]; ink, blank = top[..., 1, :], top[..., 0, :]; i = (ink >= .8 * ink[..., :1]).sum(-1, keepdims=True) - 1        # highest cut-off that still finds 80%
+    return np.take_along_axis(blank, i, -1)[..., 0] / blank[..., 0]
+def false_ink_table(w):                                 # differences between versions: above zero = more false ink = worse
+    def one(kind, s, n):
+        f, q = (f"{R}/original_{w}.npy", orig[w]) if kind == "original" else (f"{runs[main(s, n)][1]}/{kind}_{w}.npy", runs[main(s, n)][0]["scores"][kind][w]); return q["false_ink"], false_ink(np.tensordot(draw[w], hist(f, w), 1))
+    o = one("original", 0, 0); res = {"note": "extra measure, not part of the verdict; above zero = more false ink = worse", "original": o[0]}
+    for n in LEN:
+        v = {k: [one(k, s, n) for s in S] for k in ("normal", "blend50")}; v["original"] = [o] * 8; v["halfway"] = [((a + o[0]) / 2, (b + o[1]) / 2) for a, b in v["normal"]]
+        res[str(n)] = {f"{x}_per_seed": [a for a, _ in v[x]] for x in ("normal", "blend50")} | {f"{x}_minus_{y}": judge([a[0] - b[0] for a, b in zip(v[x], v[y])], np.mean([a[1] - b[1] for a, b in zip(v[x], v[y])], 0)) for x, y in (("normal", "original"), ("blend50", "original"), ("blend50", "normal"), ("blend50", "halfway"))}
+    return res
 def judge(g, b):                                        # g: one number per seed; b: 1,000 letter redraws of the average
     g = np.array(g); m = float(g.mean()); half = T95 * g.std(ddof=1) / 8 ** .5; up = float((b > 0).mean()); down = float((b < 0).mean())      # half = 0.67 x the spread between seeds
     lo, hi = min(m - half, m + float(np.quantile(b, .05) - b.mean())), max(m + half, m + float(np.quantile(b, .95) - b.mean()))                 # 90% range, the wider of the two on each side
@@ -42,7 +53,8 @@ else:
     out["verdict"] = verdicts("prize"); out["second_page_shown_only"] = verdicts("abf2")
     out["by_length"] = {w: {str(n): {f"{x}_minus_{y}": judge(*at(x, y, n, w)) for x, y in (("normal", "original"), ("blend50", "original"), ("blend50", "normal"), ("blend50", "halfway"))} for n in LEN} for w in lab}
     out["false_ink"] = {w: dict(original=orig[w]["false_ink"], **{k: {str(n): float(np.mean([runs[main(s, n)][0]["scores"][k][w]["false_ink"] for s in S])) for n in LEN} for k in ("normal", "blend50")}) for w in lab}
+    out["false_ink_extra"] = {w: false_ink_table(w) for w in lab}
     m = {(s, n): json.load(open(f"{R}/{main(s, n)}/mixes.json")) for s in S for n in LEN if os.path.exists(f"{R}/{main(s, n)}/mixes.json")}
-    if len(m) == 32: out["mixes_hint"] = {k: {str(n): float(np.mean([m[s, n][k]["auc"] for s in S]) - orig["prize"]["auc"]) for n in LEN} for k in ("blend25", "blend75")}
+    if len(m) == 32: out["mixes_hint"] = {k: {str(n): float(np.mean([m[s, n][k]["auc"] for s in S]) - orig["prize"]["auc"]) for n in LEN} for k in ("blend25", "blend75")}; out["mixes_hint_false_ink"] = {k: {str(n): float(np.mean([m[s, n][k]["false_ink"] for s in S]) - orig["prize"]["false_ink"]) for n in LEN} for k in ("blend25", "blend75")}
 out["side_tests_hint"] = {k: [dict(seed=s, main={x: runs[main(s, 2000)][0]["scores"].get(x, {}).get("prize") for x in ("normal", "blend50")}, side={x: runs[f"side_{k}_seed{s}"][0]["scores"].get(x, {}).get("prize") for x in ("normal", "blend50")}) for s in (1, 2, 3)] for k in ("1letter", "10letters", "wrong", "none")}
 out["original"] = orig; json.dump(out, open(OUT, "w"), indent=1); print(json.dumps(out if bad else {k: out[k] for k in ("failed_runs", "verdict")}, indent=1))

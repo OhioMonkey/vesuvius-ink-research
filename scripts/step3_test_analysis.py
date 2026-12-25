@@ -20,12 +20,16 @@ def make(name, normal, blend, drift, noise=.002, nan=None):
         ok = nm != nan; json.dump(dict(run=nm, seed=s, steps=n, finite=ok, drift=drift[i], scores=sc if ok else {}), open(d + "/done.json", "w"))
     r = subprocess.run([sys.executable, f"{REPO}/scripts/step3_analyse.py", R, W + "/let", W + "/data", R + "/out.json"], capture_output=True, text=True)
     if r.returncode: raise SystemExit(name + " " + r.stderr[-1500:])
-    v = json.load(open(R + "/out.json"))["verdict"]; return v if isinstance(v, str) else (v["prediction"], v["opposite"])
+    J = json.load(open(R + "/out.json")); v = J["verdict"]
+    if not isinstance(v, str):                          # the extra false ink measure: worse exactly where it was planted, and per seed the same as the run's own number
+        x = J["false_ink_extra"]["prize"]; own = [json.load(open(f"{R}/main_seed{s}_8000/done.json"))["scores"]["blend50"]["prize"]["false_ink"] for s in range(1, 9)]; g = x["8000"]["blend50_minus_original"]
+        fi_ok.append(x["8000"]["blend50_per_seed"] == own and (noise > .01 or (g["clearly_up"] if blend[3] < 0 else g["clearly_down"])) and g["low"] <= g["mean"] <= g["high"])
+    return v if isinstance(v, str) else (v["prediction"], v["opposite"])
 up = (.01, .015, .02, .03); T = [("right", ((.02, .03, .01, -.02), (.02, .03, .0, -.06), up), ("RIGHT", "NOT CONFIRMED")), ("no_drift", ((.02, .03, .01, -.02), (.02, .03, .0, -.06), (.01, .02, .02, .01)), ("PARTLY RIGHT", "NOT CONFIRMED")),
      ("partly_and_opposite", ((.02, .03, .0, -.10), (.02, .03, .01, -.03), up), ("PARTLY RIGHT", "CONFIRMED")), ("wrong", ((.02, .03, .04, .06), (.01, .02, .03, .05), up), ("WRONG", "NOT CONFIRMED")), ("opposite_only", ((.02, .03, .0, -.06), (.02, .03, .03, .03), up), ("WRONG", "CONFIRMED")),
      ("noisy", ((.02, .02, .02, .02), (.02, .02, .02, .02), up, .05), ("TOO CLOSE TO CALL", "TOO CLOSE TO CALL"))]
-ok = {}
+ok = {}; fi_ok = []
 for n, args, want in T: got = make(n, *args); ok[n] = got == want; print(n, got, "wanted", want, flush=True); shutil.rmtree(f"{W}/{n}")
-v = make("nan", *T[0][1], nan="main_seed3_2000"); ok["NaN run"] = isinstance(v, str) and "CANNOT" in v and "main_seed3_2000" in v
+v = make("nan", *T[0][1], nan="main_seed3_2000"); ok["false ink"] = len(fi_ok) == len(T) and all(fi_ok); ok["NaN run"] = isinstance(v, str) and "CANNOT" in v and "main_seed3_2000" in v
 shutil.rmtree(f"{W}/nan/side_none_seed1"); r = subprocess.run([sys.executable, f"{REPO}/scripts/step3_analyse.py", f"{W}/nan", W + "/let", W + "/data", W + "/o.json"], capture_output=True, text=True); ok["45 runs: refuses"] = r.returncode != 0 and "45 of 46" in r.stderr and not r.stdout
 print(ok, "\nANALYSIS TEST", "PASSED" if all(ok.values()) else "FAILED"); shutil.rmtree(W)
