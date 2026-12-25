@@ -259,3 +259,10 @@ Newest entry last. Times are Pacific.
 - **Matthias's decision:** 0846B is not called a blind test, whatever the logs say.
 - **New plan:** `research/tephra-v1-clean-labels-plan.md`. Planning only, $0. It has a free label check first, then one stage of about $1.50 with a $3 limit.
 - **New final test:** no sealed scroll from another roll fits all the rules. The pick is five fragments labeled from infrared photos. 0841 would be stronger, but it's reserved for BoT.
+
+## 2026-12-25, 2:15 PM: this session has now seen step 3's verdict
+
+- **What went wrong:** my status update wrongly removed three lines from another session, about step 3 and the anchor test. When I printed the changes, step 3's headline verdict appeared in this session. I put the three lines back.
+- **What was seen:** the verdict on Matthias's prediction and on the opposite, and the start of one sentence explaining it. No scores for single runs.
+- **Timing:** the cleaner-labels plan was already written and committed (`77b8e0b`). Its recipe won't change because of this.
+- **So:** the 2:10 PM entry's "no step 3 result was shown here" was true when written, but not any more. This session can't be called blind to 0846A.

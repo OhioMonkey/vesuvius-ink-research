@@ -80,7 +80,7 @@ From [vincentl065's label set](https://huggingface.co/datasets/vincentl065/hercu
 
 ## Step 2: the final test
 ### 0846B is no longer the final test
-**We don't call 0846B a blind test.** It may be the same roll as 0846A, where step 3 was scored. We can show it as an extra, with that warning, but it decides nothing.
+**We don't call 0846B a blind test.** It may be the same roll as 0846A, where step 3 was scored. This session also saw step 3's headline verdict by accident, just after this plan was written. We can show it as an extra, with that warning, but it decides nothing.
 
 ### Is there a sealed scroll from another roll?
 **Not one that fits all our rules.** I checked the public label sets on 25 December:

@@ -30,11 +30,13 @@ Matthias's project website reads this file. Each session edits only its own sect
 **Updated:** 2026-12-25 14:02 Pacific
 
 ### Now
+- [Step 3 is finished](results/step-03/README.md): all 46 runs done. The prediction is **wrong** and the opposite is **confirmed**: long training hurt normal tuning, and the blend kept its gain.
 - Tephra v1 stage 1 [did not pass](results/tephra-1/README.md). Nothing is running or rented.
 - A [cleaner-labels plan](research/tephra-v1-clean-labels-plan.md) for Tephra v1 is written. Planning only, $0.
 - 0846B is no longer the final test, and we don't call it blind. The new pick is five fragments labeled from infrared photos.
 
 ### Next
+- [Anchor or blend?](research/anchor-test-plan.md) is locked: 14 runs, about $1.22, limit $2. It needs Matthias's yes before code is written or a Pod is rented.
 - If Matthias says yes: a free check on the Mac of how much human and model-made labels differ.
 - Training only if that check passes, with a separate yes.
 
@@ -46,4 +48,5 @@ Matthias's project website reads this file. Each session edits only its own sect
 - Step 1: $0.
 - Step 2: $1.29 of the $10 limit.
 - Tephra v1 stage 1: $1.49 of the $3 limit.
+- Step 3: $3.93 of the $5 limit. A last small charge may still arrive.
 - Cleaner-labels plan: $0.
