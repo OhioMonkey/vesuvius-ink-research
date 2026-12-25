@@ -4,18 +4,18 @@ Matthias's project website reads this file. Each session edits only its own sect
 
 ## Research
 
-**Updated:** 2026-12-25 15:30 Pacific
+**Updated:** 2026-12-25 15:34 Pacific
 
 ### Now
 - Question: when does blending a fine-tuned ink model with its original make it worse instead of better?
 - [Step 3](research/step3-plan.md) is finished. The research session recalculated it from the saved predictions of all 46 runs, following the locked plan, and reported to Matthias.
 - Checked [four community projects](research/related-work.md), with credit.
 - Getting BoT ready for the 31 December Progress Prize: [report outline](research/report-outline.md), form checklist and charts are done.
-- Built [the BoT tool](tool/README.md), before-and-after pictures, a new README and the MIT license. The repo is still private.
+- Built [the BoT tool](tool/README.md), before-and-after pictures, a new README and the MIT license. **The repo is public since 25 December 2026.**
 - Tested the tool with one full 500-step run on the Mac ($0). It gave about the same result as the saved step 2 run. Old-scroll practice is now the recommended setting.
 
 ### Next
-- The [2-page report](report/BoT-report.pdf) is finished (it shows 0846A scores). Matthias decides when the repo goes public and submits the form.
+- The [2-page report](report/BoT-report.pdf) is finished (it shows 0846A scores). Matthias submits the prize form.
 - [Anchor or blend?](research/anchor-test-plan.md) is a locked plan. It needs Matthias's yes before any code or Pod.
 
 ### Blocked
