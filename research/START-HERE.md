@@ -52,6 +52,10 @@ Made from step 2's saved predictions, after the question changed, so it can't co
 4. Wait until CodeBot's Tephra Pod is terminated. Then rent an RTX A5000, or an RTX PRO 4000 if none is in stock.
 5. Results are copied to `~/scrolls/step-03/runs`. **Don't look at any score until all 46 runs are done.** Then run `step3_check_files.py`, terminate the Pod, and run `step3_analyse.py`.
 
+**Once step 3 is running, without touching it** (Matthias, 24 December):
+- Check whether [Diego's stos study](https://github.com/dlescanogithub/vesuvius-stos-9um-study) is the work on adapting stos with an L2 anchor. Matthias isn't sure it's the same project. Compare that idea with blending, and draft a small follow-up test with its cost. **Don't run it.**
+- Check the [Reader V5 benchmark](https://github.com/praysimanjuntak/onesheet/blob/main/docs/ink.md#reader-v5) and credit it in [related work](related-work.md).
+
 The older idea of confirming the 1-letter result on 0846A is **paused**.
 
 Matthias also decides whether to post the [Discord draft](discord-draft.md). Never post it for him.
