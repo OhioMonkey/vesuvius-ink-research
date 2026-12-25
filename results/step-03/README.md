@@ -56,7 +56,7 @@ The check passed, so the 0846A runs went ahead. Trained on w058 and tested on w0
 
 ## What this doesn't show
 - **One scroll, one starting model.** All main runs tune Argus V3 on PHerc. 0846A with 3 letters.
-- **8,000 steps is the longest length tested.** The blend's gain fell slightly from 2,000 to 8,000 steps (not clearly), so a fall at much longer lengths isn't ruled out.
+- **8,000 steps is the longest length tested.** The blend's gain fell slightly from 2,000 to 8,000 steps (not clearly; **this is wrong, see the [correction](#correction-25-december-2026)**), so a fall at much longer lengths isn't ruled out.
 - **Side tests have 3 seeds** and no verdicts.
 - 0846B was not used. 0841 stayed closed.
 
@@ -68,3 +68,13 @@ The check passed, so the 0846A runs went ahead. Trained on w058 and tested on w0
 
 ## Cost
 $3.93 of the $5 limit, by the balance ($25.8094 to $21.8782). One RTX PRO 4000 Pod for about 6.8 hours. A last small charge may still arrive.
+
+## Correction, 25 December 2026
+Added by the research session after recalculating all 46 runs from the saved predictions. The original sentence is still above.
+
+- **What was wrong:** under "What this doesn't show", this report said the blend's fall from 2,000 to 8,000 steps was "not clearly" a fall.
+- **What is right:** it is a clear fall by the plan's own rule. The blend's gain drops by 0.0051 AUC on the expert-read page (90% range -0.0085 to -0.0016). The bar is 0.0034, and 99% of letter redraws agree.
+- **What doesn't change:** both verdicts. The locked plan compares 500 with 8,000 steps, not 2,000 with 8,000. This comparison was made after seeing the scores, so it is only a hint.
+- **What it means:** the blend was already losing some of its gain by 8,000 steps. Longer training could make it harmful. We didn't test that.
+- **Also worth knowing:** "Wrong" is a narrow verdict. Leaving out seed 6 or seed 7 would make it "too close to call".
+- **Missing warning:** the plan asks for this next to any "Wrong" verdict. The test letters may be easier for models tuned on our practice sheets, so gains over the original could look too big and "no harm" could be too optimistic ([why](../../research/related-work.md#does-the-same-problem-affect-us)).

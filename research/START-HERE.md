@@ -6,17 +6,19 @@
 
 **The old question, kept on record:** how many labeled letters does an ink model need before training on a new scroll helps, and is blending safer when there are only a few? Its prediction was half right. See the [locked plan](step2-plan.md), [results](../results/step-02/README.md) and [check](step2-check.md).
 
-## Status, 24 December 2026
+## Status, 25 December 2026
 
 | Step | What | State |
 |---|---|---|
 | Run 01 | CodeBot's tutorial run. It made **Tephra v0** | Finished, $1.41, Pod terminated |
 | 1 | Reproduce Argus V3's two 1447 scores | **Done and checked.** 0.860 and 0.791, on the Mac, $0. [Results](../results/step-01/README.md) |
 | 2 | 30 runs on 1447 only | **Done and checked.** Prediction half right, $1.27. [Results](../results/step-02/README.md) · [my check](step2-check.md) |
-| 3 | Training length and harmful blends, on PHerc. 0846A | **Running since 8:13 PM Pacific,** started by the CodeBot session. 46 runs, limit $5. No scores until all are done. [Plan](step3-plan.md) |
+| 3 | Training length and harmful blends, on PHerc. 0846A | **Done and recalculated.** 46 runs, $3.96. Prediction wrong by the locked rules, but narrowly. [Results and correction](../results/step-03/README.md) |
 | Later | One final test on 0841 | Not approved. 0841 stays closed |
 
-Only the step 3 Pod is running, and 0841 is still closed.
+No Pod is running, and 0841 is still closed.
+
+**For the Progress Prize (due 31 December 2026, 11:59pm Pacific):** [report outline and facts](report-outline.md) · [what the form needs](prize-form.md) · [charts](../results/figures/README.md). Matthias writes the report himself.
 
 **Related work, checked before renting:** [Jonathan8520 and brak](related-work.md). Neither stops step 3. **New limit to report:** the experts read the test letters from a map made by models trained on our practice sheets, so tuned models may look a little too good against the original.
 
@@ -49,8 +51,8 @@ Made from step 2's saved predictions, after the question changed, so it can't co
 1. ~~Prepare the letters and pages, and lock the plan.~~ **Done.** Letters, masks, seeds and scripts: `configs/step-03`. Cut pages, on this Mac only: `~/scrolls/step-03/data`.
 2. ~~Matthias's yes to rent.~~ **Done**, for one Pod and up to $5. His extra rules are under "Later changes" in the plan.
 3. ~~Get the code reviewed (`scripts/step3_*`), and fix what the review finds.~~ **Done.** The fixes are listed at the end of the plan.
-4. ~~Rent the Pod.~~ **Done by the CodeBot session**, because Matthias told it to run step 3. RTX PRO 4000, runs started at 8:13 PM Pacific on 24 December. **That session owns the Pod.** The research session must not touch it or rent another.
-5. Results are copied to `~/scrolls/step-03/runs`. **Don't look at any score until all 46 runs are done.** Then run `step3_check_files.py`, terminate the Pod, and run `step3_analyse.py`.
+4. ~~Rent the Pod.~~ **Done by the CodeBot session.** The Pod is terminated.
+5. ~~Check the files, terminate the Pod and analyse.~~ **Done** on 25 December. Files are in `~/scrolls/step-03/runs`.
 
 **Done while step 3 was running** (Matthias, 24 December): Diego's stos study and the Reader V5 benchmark are in [related work](related-work.md). The [anchor or blend test](anchor-test-plan.md) is locked. Don't run it without Matthias's yes.
 
