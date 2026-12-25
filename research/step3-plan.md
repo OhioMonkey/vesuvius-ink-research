@@ -140,4 +140,8 @@ Long training may be noisier than step 2, so the real limits could be worse. Thi
 ---
 
 ## Later changes
-None yet.
+All made on 24 December 2026, before any run and before any score existed. Matthias approved renting one Pod for up to $5, with these changes:
+- **GPU:** an RTX A5000 if one is in stock, because it costs about half as much. Otherwise the RTX PRO 4000. The same card does all 46 runs.
+- **Money:** stop and ask if the estimated total passes $5, instead of $4.50. This now covers the side tests and mixes too.
+- **Blind:** nobody looks at a score until all 46 runs are done. The only thing shown earlier is "passed" or "failed" for the 1447 overtraining check.
+- **Timed runs:** the two 1447 runs are also the two runs we time.

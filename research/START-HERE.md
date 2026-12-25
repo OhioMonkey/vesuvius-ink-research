@@ -13,7 +13,7 @@
 | Run 01 | CodeBot's tutorial run. It made **Tephra v0** | Finished, $1.41, Pod terminated |
 | 1 | Reproduce Argus V3's two 1447 scores | **Done and checked.** 0.860 and 0.791, on the Mac, $0. [Results](../results/step-01/README.md) |
 | 2 | 30 runs on 1447 only | **Done and checked.** Prediction half right, $1.27. [Results](../results/step-02/README.md) · [my check](step2-check.md) |
-| 3 | Training length and harmful blends, on PHerc. 0846A | **Locked, no runs yet.** 46 runs, about 7.5 hours and $4.33, limit $5. Waiting for Matthias's yes to rent. [Plan](step3-plan.md) |
+| 3 | Training length and harmful blends, on PHerc. 0846A | **Locked and approved, no runs yet.** 46 runs, limit $5. The code is written and is being reviewed. [Plan](step3-plan.md) |
 | Later | One final test on 0841 | Not approved. 0841 stays closed |
 
 No Pods are running, and 0841 is still closed.
@@ -45,9 +45,10 @@ Made from step 2's saved predictions, after the question changed, so it can't co
 
 **Steps:**
 1. ~~Prepare the letters and pages, and lock the plan.~~ **Done.** Letters, masks, seeds and scripts: `configs/step-03`. Cut pages, on this Mac only: `~/scrolls/step-03/data`.
-2. **Wait for Matthias's yes to rent** one RTX PRO 4000 (about 7.5 hours, $4.33, limit $5).
-3. Write and test the run and analysis code before renting, starting from `scripts/step2_run.py`. It must pool patches from sheets A and B evenly, measure drift, and start with the 1447 overtraining check.
-4. Check that no other Pod is running, then run.
+2. ~~Matthias's yes to rent.~~ **Done**, for one Pod and up to $5. His extra rules are under "Later changes" in the plan.
+3. Get the code reviewed (`scripts/step3_*`), and fix what the review finds.
+4. Wait until CodeBot's Tephra Pod is terminated. Then rent an RTX A5000, or an RTX PRO 4000 if none is in stock.
+5. Results are copied to `~/scrolls/step-03/runs`. **Don't look at any score until all 46 runs are done.** Then run `step3_check_files.py`, terminate the Pod, and run `step3_analyse.py`.
 
 The older idea of confirming the 1-letter result on 0846A is **paused**.
 
