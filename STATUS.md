@@ -4,24 +4,22 @@ Matthias's project website reads this file. Each session edits only its own sect
 
 ## Research
 
-**Updated:** 2026-12-24 20:35 Pacific
+**Updated:** 2026-12-25 12:35 Pacific
 
 ### Now
 - Question: when does blending a fine-tuned ink model with its original make it worse instead of better?
-- [Step 3](research/step3-plan.md) is running: 46 runs on one Pod, up to $5. The CodeBot session started it at 8:13 PM and looks after the Pod.
-- Checked [four community projects](research/related-work.md), with credit. None of them stops step 3.
+- [Step 3](research/step3-plan.md) is finished. The research session recalculated it from the saved predictions of all 46 runs, following the locked plan, and reported to Matthias.
+- Checked [four community projects](research/related-work.md), with credit.
 
 ### Next
-- When all 46 runs are done, the files are checked and the Pod is terminated. Then every run is reported.
-- [Anchor or blend?](research/anchor-test-draft.md) is a draft follow-up test, about $1.16. It needs Matthias's yes.
+- [Anchor or blend?](research/anchor-test-plan.md) is a locked plan. It needs Matthias's yes before any code or Pod.
 
 ### Blocked
-- No scores will be looked at until all 46 runs are done.
+- Nothing.
 
 ### Spent
 - Research: $0.
-- Step 3: running, limit $5. The final cost comes when the Pod is terminated.
-- Earlier runs are counted in CodeBot's section below.
+- Step 3 and earlier runs are counted in CodeBot's section below.
 
 ## Runs (CodeBot)
 
