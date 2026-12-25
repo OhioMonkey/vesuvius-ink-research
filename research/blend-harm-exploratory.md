@@ -100,7 +100,7 @@ Each cell shows the change against the original / against normal tuning, in thou
 | [Juneja and others](https://arxiv.org/abs/2205.12411) | Text | Some pairs of tuned models have a bad zone between them |
 | [RoFt-Mol](https://arxiv.org/abs/2509.00614) | Molecules | Works for sorting into classes, struggles when predicting numbers |
 | [The Mean is the Mirage](https://arxiv.org/abs/2602.21372) | Medical scans | Plain averaging of models from different hospitals can be unreliable |
-| [Jonathan8520](https://github.com/Jonathan8520/vesuvius-3d-ink-labels/blob/main/docs/report.md) | **Ink detection** | On 0846B the 50% blend scored 1.8 points below normal tuning, but 6.1 above the original |
+| [Jonathan8520](https://github.com/Jonathan8520/vesuvius-3d-ink-labels/blob/main/docs/report.md) | **Ink detection** | On 0846B the 50% blend scored 1.8 points below normal tuning, but 6.1 above the original. Their 0841 and 1447 tests are [not independent of the labels](related-work.md) |
 
 Model soups, Juneja and the medical paper average several tuned models with each other, which isn't quite our case.
 

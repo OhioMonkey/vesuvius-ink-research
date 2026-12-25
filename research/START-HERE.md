@@ -13,10 +13,12 @@
 | Run 01 | CodeBot's tutorial run. It made **Tephra v0** | Finished, $1.41, Pod terminated |
 | 1 | Reproduce Argus V3's two 1447 scores | **Done and checked.** 0.860 and 0.791, on the Mac, $0. [Results](../results/step-01/README.md) |
 | 2 | 30 runs on 1447 only | **Done and checked.** Prediction half right, $1.27. [Results](../results/step-02/README.md) · [my check](step2-check.md) |
-| 3 | Training length and harmful blends, on PHerc. 0846A | **Locked and approved, no runs yet.** 46 runs, limit $5. The code is written and is being reviewed. [Plan](step3-plan.md) |
+| 3 | Training length and harmful blends, on PHerc. 0846A | **Locked and approved, no runs yet.** 46 runs, limit $5. The code is written and reviewed. Waiting for the Tephra Pod to finish. [Plan](step3-plan.md) |
 | Later | One final test on 0841 | Not approved. 0841 stays closed |
 
 No Pods are running, and 0841 is still closed.
+
+**Related work, checked before renting:** [Jonathan8520 and brak](related-work.md). Neither stops step 3. **New limit to report:** the experts read the test letters from a map made by models trained on our practice sheets, so tuned models may look a little too good against the original.
 
 ## What step 2 showed
 - **With 1 letter, blending is safer than normal training, on both pages separately.** It beat normal training in 9 of 10 runs.
