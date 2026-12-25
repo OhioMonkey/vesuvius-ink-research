@@ -16,4 +16,4 @@
 
 The label masks in `tool/old-scrolls/` come from [reader-v2-labels](https://huggingface.co/datasets/domenicor046/reader-v2-labels) by domenicor046, under the MIT licence. We cut out small pieces.
 
-**Not settled:** whether models tuned on non-commercial labels can be released under a permissive licence. We haven't released any tuned weights.
+**Tuned models:** models tuned on these non-commercial labels can be released as CC BY-NC 4.0. We haven't released any tuned weights.
